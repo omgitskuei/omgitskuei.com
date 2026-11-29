@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 
 // Constants
 const MINUTE_IN_MS = 60 * 1000;
+const MAX_CLOCK_FORMATTER_CACHE_SIZE = 100;
 
 // Cache of formatters to avoid creating a new one on every render
 const formatterCache = new Map<string, Intl.DateTimeFormat>();
@@ -13,20 +14,66 @@ const formatterCache = new Map<string, Intl.DateTimeFormat>();
  * @param timeZone
  * @returns
  */
-function getFormatter(timeZone: string): Intl.DateTimeFormat {
-    let formatter = formatterCache.get(timeZone);
-    if (!formatter) {
-        formatter = new Intl.DateTimeFormat('en-US', {
-            timeZone,
-            day: '2-digit',
-            month: 'short',
-            hour: '2-digit',
-            minute: '2-digit',
-            hour12: true,
-        });
-        formatterCache.set(timeZone, formatter);
+function getFormatter(timeZone: string): Intl.DateTimeFormat | null {
+    const cached = formatterCache.get(timeZone);
+    if (cached) {
+        return cached;
+    } else {
+        // Check for invalid timezones here with try-catch keeps formatterCache free of invalid keys
+        try {
+            const formatter = new Intl.DateTimeFormat('en-US', {
+                timeZone,
+                day: '2-digit',
+                month: 'short',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true,
+            });
+
+            // FIFO cache eviction: if the cache is full, remove the oldest entry before adding a new one
+            if (formatterCache.size >= MAX_CLOCK_FORMATTER_CACHE_SIZE) {
+                const oldestKey = formatterCache.keys().next().value;
+                if (oldestKey !== undefined) {
+                    formatterCache.delete(oldestKey);
+                }
+            }
+
+            formatterCache.set(timeZone, formatter);
+            return formatter;
+        } catch {
+            return null;
+        }
     }
-    return formatter;
+}
+
+type ClockParts = {
+    month: string;
+    day: string;
+    hour: string;
+    minute: string;
+    dayPeriod: string;
+}
+
+/**
+ * Convert Intl.DateTimeFormatPart[] into an object with properties for month, day, hour, minute, and dayPeriod.* @param parts
+ * @returns ClockParts object with properties for month, day, hour, minute, and dayPeriod
+ */
+function toClockParts(parts: Intl.DateTimeFormatPart[]): ClockParts {
+    const clockPartsMap = new Map<Intl.DateTimeFormatPartTypes, string>();
+
+    for (const part of parts) {
+        if (!clockPartsMap.has(part.type)) {
+            clockPartsMap.set(part.type, part.value);
+        }
+    }
+
+    return {
+        month: clockPartsMap.get("month") ?? "",
+        day: clockPartsMap.get("day") ?? "",
+        hour: clockPartsMap.get("hour") ?? "",
+        minute: clockPartsMap.get("minute") ?? "",
+        dayPeriod: clockPartsMap.get("dayPeriod") ?? "",
+    };
 }
 
 /**
@@ -49,20 +96,19 @@ export const Clock = ({
     const isoDateTime = now === null ? undefined : new Date(now).toISOString();
 
     // Try to get a formatter for the given timezone, and fallback to undefined. Undefined will display "Invalid timezone".
-    let formatter: Intl.DateTimeFormat;
-    try {
-        formatter = getFormatter(timezone);
-    } catch {
-        formatter = undefined as unknown as Intl.DateTimeFormat; // Fallback to undefined if the timezone is invalid
-    }
+    let formatter: Intl.DateTimeFormat | null = getFormatter(timezone);
+
 
     // Returns a string "[Month(3)] [Day(2)], [Hour(2)]:[Mins(2)] [AM/PM]"
-    const timeString = useMemo(
-        () => (now === null ?
-            'Loading...' : formatter == undefined?
-                'Invalid timezone' : formatter.format(new Date(now))),
-        [now, timezone],
-    );
+    const time: "Loading..." | "Invalid timezone" | ClockParts = useMemo(() => {
+        if (now === null) {
+            return 'Loading...';
+        }
+        if (formatter == null) {
+            return 'Invalid timezone';
+        }
+        return toClockParts(formatter.formatToParts(new Date(now)));
+    }, [now, formatter]);
 
     useEffect(() => {
         // Store the timeout ID so we can clear it on unmount, and to avoid multiple timers running at once
@@ -86,14 +132,24 @@ export const Clock = ({
     }, []);
 
     return (
-        // Return only the time string, leaving formatting and layout to the parent component
+        // Return the time string, leaving most formatting and layout to the parent component
         <time aria-label={`${label} clock`}
             style={{
                 fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
-                fontVariantNumeric: "tabular-nums"
+                fontVariantNumeric: "tabular-nums",
+                fontWeight: "bold"
             }}
             dateTime={isoDateTime}>
-            {label}: {timeString}
+            {label}: {
+                time === 'Loading...' ? time :
+                    time === 'Invalid timezone' ? time :
+                        (
+                            <>
+                                {/* Month Day, HH:MM AM/PM */}
+                                {time.month} {time.day}, {time.hour}<span style={{ animation: "blink 1s step-end infinite" }}>:</span>{time.minute} {time.dayPeriod}
+                            </>
+                        )
+            }
         </time>
     )
 }
