@@ -28,8 +28,12 @@ export const PreferencesDialog = ({}: {}) => {
             label: "English (US)"
         },
         {
-            value: "zhTW",
+            value: "zhHant",
             label: "Mandarin (Trad.)"
+        },
+        {
+            value: "zhHans",
+            label: "Mandarin (Simp.)"
         },
     ];
     const themeOptions: Option[] = [

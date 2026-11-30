@@ -5,6 +5,7 @@ import '@/app/globals.css'
 import Link from "next/link";
 import Image from "next/image";
 import { Navbar } from "@/components/Navbar";
+import { LanguageButton } from "@/components/LanguageButton";
 
 const inter = Inter({
     subsets: ["latin"]
@@ -34,6 +35,7 @@ export default function RootLayout({
                 <Navbar></Navbar>
 
                 <main className={styles.main}>
+
                     <section style={{
                         display: "flex",
                         flexDirection: "column",
@@ -41,6 +43,18 @@ export default function RootLayout({
                         width: "99vw",
                         // border: "1px solid blue"
                     }}>
+                        <aside>
+                            {/* ├─ Page ONe
+                            └─ Page Two
+                            <h2>OmgItsKuei</h2> */}
+
+                            {/* Language switch */}
+                            <LanguageButton options={[
+                                { value: "enUS", label: "English (US)" },
+                                { value: "zhHant", label: "繁体中文" },
+                                { value: "zhHans", label: "简体中文" }
+                            ]} />
+                        </aside>
                         {children}
                     </section>
                 </main>
