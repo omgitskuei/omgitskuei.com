@@ -24,15 +24,15 @@ export const PreferencesDialog = ({}: {}) => {
     // Constant defining the select options
     const langOptions: Option[] = [
         {
-            value: "enUS",
+            value: "en-US",
             label: "English (US)"
         },
         {
-            value: "zhHant",
+            value: "zh-Hant",
             label: "Mandarin (Trad.)"
         },
         {
-            value: "zhHans",
+            value: "zh-Hans",
             label: "Mandarin (Simp.)"
         },
     ];

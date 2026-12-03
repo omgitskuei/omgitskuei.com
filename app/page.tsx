@@ -5,7 +5,6 @@ import Link from "next/link";
 import { Roboto, Nabla, Inter } from 'next/font/google'
 import { ExpandableBox } from "@/components/ExpandableBox";
 import { Overlay } from "@/components/Overlay/Overlay";
-import { PreferencesDialog } from "@/components/Overlay/PreferencesDialog";
 import { Clock } from "@/components/Clock";
 
 const inter = Inter({
@@ -85,14 +84,6 @@ export default function Page() {
                 paddingLeft: "10%",
                 paddingRight: "10%",
             }}>
-                <PreferencesDialog>
-                </PreferencesDialog>
-
-
-
-
-
-
                 {/* <h1>Welcome to OmgItsKuei</h1> */}
                 <section style={{
                     display: "flex",
