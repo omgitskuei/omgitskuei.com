@@ -5,5 +5,8 @@
         "instructions": "选择您偏好的显示语言。",
         "labelSave": "保存",
         "labelCancel": "取消"
+    },
+    "clock": {
+        "taipei": "台北"
     }
 }

@@ -88,6 +88,9 @@ export const I18nProvider = ({ children }: { children: ReactNode }) => {
         "instructions": "Loading...",
         "labelSave": "Loading...",
         "labelCancel": "Loading..."
+    },
+    "clock": {
+        "taipei": "Loading..."
     }
 });
 

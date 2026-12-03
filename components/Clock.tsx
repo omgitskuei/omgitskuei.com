@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from "react";
+import { useI18n } from "./Providers/I18nProvider";
 
 // Constants
 const MINUTE_IN_MS = 60 * 1000;
@@ -16,6 +17,7 @@ const formatterCache = new Map<string, Intl.DateTimeFormat>();
  */
 function getFormatter(timeZone: string): Intl.DateTimeFormat | null {
     const cached = formatterCache.get(timeZone);
+
     if (cached) {
         return cached;
     } else {
@@ -83,10 +85,8 @@ function toClockParts(parts: Intl.DateTimeFormatPart[]): ClockParts {
  * @returns JSX.Element
  */
 export const Clock = ({
-    label = "Taipei",
     timezone = "Asia/Taipei",
 }: {
-    label?: string,
     timezone?: string,
 }) => {
     // null until mounted, so the server and first client render match
@@ -98,6 +98,7 @@ export const Clock = ({
     // Try to get a formatter for the given timezone, and fallback to undefined. Undefined will display "Invalid timezone".
     let formatter: Intl.DateTimeFormat | null = getFormatter(timezone);
 
+    const { i18n } = useI18n();
 
     // Returns a string "[Month(3)] [Day(2)], [Hour(2)]:[Mins(2)] [AM/PM]"
     const time: "Loading..." | "Invalid timezone" | ClockParts = useMemo(() => {
@@ -133,14 +134,14 @@ export const Clock = ({
 
     return (
         // Return the time string, leaving most formatting and layout to the parent component
-        <time aria-label={`${label} clock`}
+        <time aria-label={`${i18n.clock.taipei} clock`}
             style={{
                 fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
                 fontVariantNumeric: "tabular-nums",
                 fontWeight: "bold"
             }}
             dateTime={isoDateTime}>
-            {label}: {
+            {i18n.clock.taipei}: {
                 time === 'Loading...' ? time :
                     time === 'Invalid timezone' ? time :
                         (

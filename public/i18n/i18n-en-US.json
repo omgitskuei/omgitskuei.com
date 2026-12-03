@@ -5,5 +5,8 @@
         "instructions": "Select your preferred display language.",
         "labelSave": "Save",
         "labelCancel": "Cancel"
+    },
+    "clock": {
+        "taipei": "Taipei"
     }
 }
