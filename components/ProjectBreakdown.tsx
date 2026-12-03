@@ -1,6 +1,7 @@
 'use client'
 
 import { ExpandableBox } from "./ExpandableBox";
+import { useI18n } from "./Providers/I18nProvider";
 
 export const ProjectBreakdown = ({
     projectName,
@@ -23,26 +24,28 @@ export const ProjectBreakdown = ({
 
 }) => {
 
+    const { i18n } = useI18n();
 
     return (
         <div style={{
             width: "100%",
-            // border: "1px solid red" 
         }}>
-            {/* <h2>Project Breakdown</h2> */}
+            {/* Details */}
             <br />
             <div>
-                <label htmlFor="projectName">Project Name: </label>
+                <label htmlFor="projectName">{i18n.projectBreakdown.projectName}: </label>
                 <span>{projectName}</span>
             </div>
             <div>
-                <label htmlFor="createDate">Created Date: </label>
+                <label htmlFor="createDate">{i18n.projectBreakdown.createDate}: </label>
                 <span>{createDate}</span>
             </div>
             <div>
-                <label htmlFor="updateDate">Last Updated: </label>
+                <label htmlFor="updateDate">{i18n.projectBreakdown.updateDate}: </label>
                 <span>{updateDate}</span>
             </div>
+
+            {/* Summary */}
             <br />
             <div>
                 {
@@ -53,12 +56,18 @@ export const ProjectBreakdown = ({
                     })
                 }
             </div>
+
+            {/* Goal */}
             <br />
-            <ExpandableBox header={"Goal"}>
+            <ExpandableBox header={i18n.projectBreakdown.goal}
+                defaultIsOpen={true}>
                 <p>{goal}</p>
             </ExpandableBox>
+
+            {/* Toolkit */}
             <br />
-            <ExpandableBox header={"Toolkit"}>
+            <ExpandableBox header={i18n.projectBreakdown.toolkit}
+                defaultIsOpen={true}>
                 <ul style={{ columnCount: 2, columnGap: "1em", listStylePosition: "inside" }}>
                     {
                         technologyUsed.map((item, index) => {
@@ -69,8 +78,10 @@ export const ProjectBreakdown = ({
                     }
                 </ul>
             </ExpandableBox>
+
+            {/* Scope */}
             <br />
-            <ExpandableBox header={"Scope"}>
+            <ExpandableBox header={i18n.projectBreakdown.scope} defaultIsOpen={true}>
                 {
                     scope.map((string, index) => {
                         return (
@@ -79,8 +90,10 @@ export const ProjectBreakdown = ({
                     })
                 }
             </ExpandableBox>
+
+            {/* Limitations */}
             <br />
-            <ExpandableBox header={"Limitations"}>
+            <ExpandableBox header={i18n.projectBreakdown.limitations} defaultIsOpen={true}>
                 {
                     limitations.map((string, index) => {
                         return (
