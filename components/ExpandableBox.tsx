@@ -24,13 +24,13 @@ export const ExpandableBox = ({
 
     return (
         <div
-            onClick={() => setIsOpen(!isOpen)}
+            // onClick={() => setIsOpen(!isOpen)}
             style={{
                 // border: "1px solid #e0e0e0",
                 boxSizing: "border-box",
                 // borderRadius: "8px",
                 // padding: "20px",
-                cursor: "pointer",
+                // cursor: "pointer",
                 // backgroundColor: isOpen ?  "#ffffff" : bgColor,
                 transition: "all 0.3s ease",
                 // marginBottom: "5px",
@@ -38,7 +38,9 @@ export const ExpandableBox = ({
             }}
         >
             {/* Header Container */}
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <div onClick={() => setIsOpen(!isOpen)} style={{ display: "flex", justifyContent: "space-between", alignItems: "center",
+                cursor: "pointer",
+             }}>
                 <h3 style={{ margin: 0, fontSize: "1.2rem" }}>{header}</h3>
                 <span style={{
                     transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
@@ -59,7 +61,7 @@ export const ExpandableBox = ({
                         borderTop: "1px solid #eaeaea",
                         paddingTop: "15px"
                     }}>
-                    <div style={{ margin: "0 0 15px 0", color: "#555", lineHeight: "1.5" }}>
+                    <div style={{ margin: "0 0 15px 0", color: "#949494", lineHeight: "1.5" }}>
                         {children}
                     </div>
                     {
