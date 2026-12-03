@@ -10,12 +10,14 @@ import {
     type ReactNode,
 } from 'react'
 
+import enUS from '@/public/i18n/i18n-en-US.json'
+
 const LOCALSTORAGE_LANG_KEY = 'prefLang';
 const DEFAULT_LANG: Lang = 'en-US';
 const FETCH_TIMEOUT_MS = 5_000;
 
 // Only languages that were actually used get fetched, so that each is fetched once
-const LANG_CACHE = new Map<Lang, Translations>();
+const LANG_CACHE = new Map<Lang, Translations>([['en-US', enUS]]);
 
 const isLang = (value: unknown): value is Lang => SUPPORTED_LANGS.includes(value as Lang);
 
@@ -39,10 +41,7 @@ function readStoredLang(): Lang {
 /**
  * Loads /public/i18n/i18n-<lang>.json. Resolves to null on failure or abort.
  */
-async function loadTranslations(
-    lang: Lang,
-    signal: AbortSignal,
-): Promise<Translations | null> {
+async function loadTranslations(lang: Lang, signal: AbortSignal): Promise<Translations | null> {
     const cached = LANG_CACHE.get(lang);
     if (cached) return cached;
 
@@ -70,7 +69,7 @@ const I18nContext = createContext<I18nContextValue | null>(null);
 
 // Type-only import: gives i18n.<key> autocomplete without bundling the JSON.
 // Needs "resolveJsonModule": true in tsconfig. Adjust the path to where this file lives.
-export type Translations = typeof import('@/public/i18n/i18n-en-US.json')
+export type Translations = typeof enUS;
 
 export const SUPPORTED_LANGS = ['en-US', 'zh-Hant', 'zh-Hans'] as const;
 
@@ -80,19 +79,8 @@ export const I18nProvider = ({ children }: { children: ReactNode }) => {
 
     // null until localStorage has been read, so we never fetch a JSON we'll immediately replace
     const [lang, setLangState] = useState<Lang | null>(null);
-    // Render empty until the first JSON arrives, so that translations shows nothing instead of crashing
-    const [i18n, setI18n] = useState<Translations>({
-    "test": "Loading...",
-    "languagePreferencesDialog": {
-        "title": "Loading...",
-        "instructions": "Loading...",
-        "labelSave": "Loading...",
-        "labelCancel": "Loading..."
-    },
-    "clock": {
-        "taipei": "Loading..."
-    }
-});
+    // Render English until the language JSON arrives
+    const [i18n, setI18n] = useState<Translations>(enUS);
 
     useEffect(() => {
         setLangState(readStoredLang());
