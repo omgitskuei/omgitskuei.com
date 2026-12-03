@@ -1,0 +1,9 @@
+{
+    "test": "测试",
+    "languagePreferencesDialog": {
+        "title": "语言",
+        "instructions": "选择您偏好的显示语言。",
+        "labelSave": "保存",
+        "labelCancel": "取消"
+    }
+}

@@ -5,7 +5,8 @@ import '@/app/globals.css'
 import Link from "next/link";
 import Image from "next/image";
 import { Navbar } from "@/components/Navbar";
-import { LanguageButton } from "@/components/LanguageButton";
+import { LanguagePreferencesDialog } from "@/components/LanguagePreferencesDialog";
+import { I18nProvider } from "@/components/Providers/I18nProvider";
 
 const inter = Inter({
     subsets: ["latin"]
@@ -29,58 +30,63 @@ export default function RootLayout({
 }: Readonly<{
     children: React.ReactNode;
 }>) {
+
+
+
     return (
-        <html lang="en">
-            <body style={{ padding: "2px " }}>
-                <Navbar></Navbar>
+        <I18nProvider>
+            <html lang="en">
+                <body style={{ padding: "2px " }}>
+                    <Navbar></Navbar>
 
-                <main className={styles.main}>
+                    <main className={styles.main}>
 
-                    <section style={{
-                        display: "flex",
-                        flexDirection: "column",
-                        alignItems: "center",
-                        width: "99vw",
-                        // border: "1px solid blue"
-                    }}>
-                        <aside>
-                            {/* ├─ Page ONe
+                        <section style={{
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "center",
+                            width: "99vw",
+                            // border: "1px solid blue"
+                        }}>
+                            <aside>
+                                {/* ├─ Page ONe
                             └─ Page Two
                             <h2>OmgItsKuei</h2> */}
 
-                            {/* Language switch */}
-                            <LanguageButton options={[
-                                { value: "enUS", label: "English (US)" },
-                                { value: "zhHant", label: "繁体中文" },
-                                { value: "zhHans", label: "简体中文" }
-                            ]} />
-                        </aside>
-                        {children}
-                    </section>
-                </main>
+                                {/* Language switch */}
+                                <LanguagePreferencesDialog options={[
+                                    { value: "en-US", label: "English (US)" },
+                                    { value: "zh-Hant", label: "繁体中文" },
+                                    { value: "zh-Hans", label: "简体中文" }
+                                ]} />
+                            </aside>
+                            {children}
+                        </section>
+                    </main>
 
-                {/* Footer */}
-                <footer className={styles.footer}>
-                    <Link href="/sitemap" className={styles.card}>
-                        <h4 style={{ color: "lime" }}>
-                            Sitemap
-                        </h4>
-                    </Link>
-                    <div style={{
-                        display: "flex",
-                        flexDirection: "column"
-                    }}>
-                        <FooterContact platform={"LINE ID"} username={"kueifengtung"} imgSrc={"/imgs/ui/line.svg"} imgAlt={"LINE"}></FooterContact>
-                        <FooterContact platform={"GitHub"} username={"omgitskuei"} imgSrc={"/imgs/ui/github.svg"} imgAlt={"GitHub"} imgInverse={true} link={"https://github.com/omgitskuei/"}></FooterContact>
-                        <FooterContact platform={"Discord"} username={"omgitskuei"} imgSrc={"/imgs/ui/discord.svg"} imgAlt={"Discord"}></FooterContact>
-                    </div>
-                    <div>
-                        <p>Copyright © 2026 Kuei Feng Tung.</p>
-                        <p>All Rights Reserved.</p>
-                    </div>
-                </footer>
-            </body>
-        </html>
+                    {/* Footer */}
+                    <footer className={styles.footer}>
+                        <Link href="/sitemap" className={styles.card}>
+                            <h4 style={{ color: "lime" }}>
+                                Sitemap
+                            </h4>
+                        </Link>
+                        <div style={{
+                            display: "flex",
+                            flexDirection: "column"
+                        }}>
+                            <FooterContact platform={"LINE ID"} username={"kueifengtung"} imgSrc={"/imgs/ui/line.svg"} imgAlt={"LINE"}></FooterContact>
+                            <FooterContact platform={"GitHub"} username={"omgitskuei"} imgSrc={"/imgs/ui/github.svg"} imgAlt={"GitHub"} imgInverse={true} link={"https://github.com/omgitskuei/"}></FooterContact>
+                            <FooterContact platform={"Discord"} username={"omgitskuei"} imgSrc={"/imgs/ui/discord.svg"} imgAlt={"Discord"}></FooterContact>
+                        </div>
+                        <div>
+                            <p>Copyright © 2026 Kuei Feng Tung.</p>
+                            <p>All Rights Reserved.</p>
+                        </div>
+                    </footer>
+                </body>
+            </html>
+        </I18nProvider>
     );
 };
 

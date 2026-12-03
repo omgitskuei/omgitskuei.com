@@ -255,3 +255,7 @@ dialog {
 * {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
+
+.language-dialog-close-btn:hover {
+  color: #7DF08A;
+}
