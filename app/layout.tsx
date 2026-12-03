@@ -5,7 +5,7 @@ import '@/app/globals.css'
 import Link from "next/link";
 import Image from "next/image";
 import { Navbar } from "@/components/Navbar";
-import { LanguagePreferencesDialog } from "@/components/LanguagePreferencesDialog";
+import { LanguagePreferencesDialog } from "@/components/i18n/LanguagePreferencesDialog";
 import { I18nProvider } from "@/components/Providers/I18nProvider";
 
 const inter = Inter({

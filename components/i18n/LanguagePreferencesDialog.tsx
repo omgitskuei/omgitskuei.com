@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { useI18n, type Lang } from "@/components/Providers/I18nProvider";
+import { FieldsetRadio } from "../inputs/FieldsetRadio";
 
 /**
  * One of the language options, value is formatted as lang (eg. en-US, zh-Hant, zh-Hans)
