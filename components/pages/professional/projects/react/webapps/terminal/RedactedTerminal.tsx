@@ -309,11 +309,11 @@ export default function RedactedTerminal() {
                 justifyContent: "space-between",
                 alignItems: "center"
             }}>
-                <span style={{}}>❖Redacted Terminal</span>
+                <span style={{ color: "black" }}>❖Terminal</span>
                 <button style={{
                     width: "20px",
                     height: "100%",
-                    backgroundColor: "lightgrey",
+                    backgroundColor: "grey",
                     border: "none",
                     cursor: "pointer"
                 }}

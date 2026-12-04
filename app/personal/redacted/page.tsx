@@ -1,4 +1,4 @@
-import RedactedTerminal from "@/components/Terminal/RedactedTerminal";
+import RedactedTerminal from "@/components/pages/professional/projects/react/webapps/terminal/RedactedTerminal";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CSSProperties } from "react";
 import { ProjectBreakdown } from "@/components/ProjectBreakdown";

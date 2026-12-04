@@ -24,8 +24,8 @@
                 "react": {
                     "webapps": {
                         "terminal": {
+                            "I18nWrapperProjectBreakdown": {
                             "title": "Faux Terminal",
-                            "description": "A web-based terminal emulator built with React and TypeScript. The project demonstrates the use of React hooks, state management, and event handling to create a responsive and interactive terminal experience.",
                             "goal": "Practice using frontend technologies to accurately recreate a linux terminal's appearance, behavior, and limited features in a webpage.",
                             "summary": [
                                 "The showcase is a highly accurate visual and behavioral replication of a Linux command-line interface (CLI) window inside a web browser.",

@@ -24,8 +24,8 @@
                 "react": {
                     "webapps": {
                         "terminal": {
+                            "I18nWrapperProjectBreakdown": {
                             "title": "模擬終端機",
-                            "description": "一個基於 Web 的終端機模擬器，使用 React 和 TypeScript 建構。該專案展示了 React hooks、狀態管理和事件處理的使用，以建立一個響應式且互動式的終端機體驗。",
                             "goal": "練習使用前端技術在網頁中精準還原 Linux 終端機的外觀、互動行為及部分核心功能。",
                             "summary": [
                                 "此展示專案在網頁瀏覽器中高度還原了 Linux 命令列介面（CLI）視窗的視覺樣式與互動行為。",

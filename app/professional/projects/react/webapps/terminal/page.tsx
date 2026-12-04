@@ -1,7 +1,7 @@
-import RedactedTerminal from "@/components/Terminal/RedactedTerminal";
+import RedactedTerminal from "@/components/pages/professional/projects/react/webapps/terminal/RedactedTerminal";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CSSProperties } from "react";
-import { PageTerminal } from "@/components/pages/professional/projects/react/webapps/terminal/PageTerminal";
+import { I18nWrapperProjectBreakdown } from "@/components/pages/professional/projects/react/webapps/terminal/I18nWrapperProjectBreakdown";
 
 const style: CSSProperties | undefined = {
     boxSizing: "border-box",
@@ -38,7 +38,7 @@ export default function Page() {
             </Breadcrumbs>
             <h1>Terminal</h1>
 
-            <PageTerminal></PageTerminal>
+            <I18nWrapperProjectBreakdown></I18nWrapperProjectBreakdown>
 
             <section style={{ marginLeft: "10%", marginRight: "10%", alignSelf: "stretch" }}>
                 <RedactedTerminal></RedactedTerminal>

@@ -3,7 +3,7 @@
 import { ProjectBreakdown } from "@/components/ProjectBreakdown";
 import { useI18n } from "@/components/Providers/I18nProvider";
 
-export const PageTerminal = ({
+export const I18nWrapperProjectBreakdown = ({
 
 } : {
 
@@ -14,7 +14,7 @@ export const PageTerminal = ({
         <section style={{
                 marginLeft: "10%", marginRight: "10%", alignSelf: "stretch",
             }}>
-                <ProjectBreakdown projectName={i18n.pages.professional.projects.react.webapps.terminal.title}
+                <ProjectBreakdown projectName={i18n.pages.professional.projects.react.webapps.terminal.I18nWrapperProjectBreakdown.title}
                     createDate="2026/06/25"
                     updateDate="2026/06/30"
                     technologyUsed={[
@@ -25,10 +25,10 @@ export const PageTerminal = ({
                         "React",
                         "Next.js"
                     ]}
-                    goal={i18n.pages.professional.projects.react.webapps.terminal.goal}
-                    summary={i18n.pages.professional.projects.react.webapps.terminal.summary}
-                    scope={i18n.pages.professional.projects.react.webapps.terminal.scope}
-                    limitations={i18n.pages.professional.projects.react.webapps.terminal.limitations}>
+                    goal={i18n.pages.professional.projects.react.webapps.terminal.I18nWrapperProjectBreakdown.goal}
+                    summary={i18n.pages.professional.projects.react.webapps.terminal.I18nWrapperProjectBreakdown.summary}
+                    scope={i18n.pages.professional.projects.react.webapps.terminal.I18nWrapperProjectBreakdown.scope}
+                    limitations={i18n.pages.professional.projects.react.webapps.terminal.I18nWrapperProjectBreakdown.limitations}>
                 </ProjectBreakdown>
             </section>
     )
