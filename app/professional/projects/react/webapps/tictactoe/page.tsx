@@ -1,7 +1,7 @@
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { I18nWrapperProjectBreakdown } from "@/components/pages/professional/projects/react/webapps/tictactoe/I18nWrapperProjectBreakdown";
 import { ProjectBreakdown } from "@/components/ProjectBreakdown";
-import TicTacToe from "@/components/TicTacToe";
+import TicTacToe from "@/components/pages/professional/projects/react/webapps/tictactoe/TicTacToe";
 import Link from "next/link";
 
 
