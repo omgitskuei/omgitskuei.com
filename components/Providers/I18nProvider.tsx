@@ -42,20 +42,41 @@ function readStoredLang(): Lang {
  * Loads /public/i18n/i18n-<lang>.json. Resolves to null on failure or abort.
  */
 async function loadTranslations(lang: Lang, signal: AbortSignal): Promise<Translations | null> {
+    // Return cached if already loaded
     const cached = LANG_CACHE.get(lang);
-    if (cached) return cached;
+    if (cached) {
+        return cached;
+    }
 
+    const controller = new AbortController();
+    const timeoutSignal = AbortSignal.timeout(FETCH_TIMEOUT_MS);
+
+    // Abort the fetch if either signal aborts
+    const onAbort = () => controller.abort(signal?.reason);
+    const onTimeout = () => controller.abort(timeoutSignal.reason);
+
+    // AbortSignal.timeout() is not supported in Safari, so we need to listen for the timeout signal and abort manually
+    signal?.addEventListener("abort", onAbort, { once: true });
+    timeoutSignal.addEventListener("abort", onTimeout, { once: true });
+
+    // Fetch the JSON file for the requested language
     try {
         const response = await fetch(`/i18n/i18n-${lang}.json`, {
-            signal: AbortSignal.any([signal, AbortSignal.timeout(FETCH_TIMEOUT_MS)]),
+            signal: controller.signal,
         });
         if (!response.ok) return null;
 
+        // Parse the JSON and cache it
         const data = (await response.json()) as Translations;
         LANG_CACHE.set(lang, data);
+
         return data;
     } catch {
         return null;
+    } finally {
+        // Clean up event listeners to avoid memory leaks
+        signal?.removeEventListener("abort", onAbort);
+        timeoutSignal.removeEventListener("abort", onTimeout);
     }
 }
 
