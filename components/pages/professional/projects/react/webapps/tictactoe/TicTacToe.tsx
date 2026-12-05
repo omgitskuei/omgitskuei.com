@@ -1,5 +1,6 @@
 'use client'
 
+import { useI18n } from "@/components/Providers/I18nProvider";
 // import styles from "./page.module.css";
 
 import { useState, useMemo, type CSSProperties } from "react";
@@ -249,6 +250,8 @@ export default function TicTacToe() {
         }
     }
 
+    const { i18n } = useI18n();
+
     return (
         <div style={{
             minWidth: "320px",
@@ -265,8 +268,7 @@ export default function TicTacToe() {
             <h2>🛡️ Tic Tac Toe 🗡️</h2>
             {/* Instructions */}
             <p style={{ fontSize: "0.9rem",  }}>
-                Tic-Tac-Toe is a two-player game on a 3×3 grid. One player is X, the other is O, and X goes first. Take turns putting your mark in an empty square. Once it's down, it stays. Get three of your marks in a row (across, down, or diagonal) and you win.
-                Every move does two jobs: building your own line and blocking theirs. The center square gives you the most possible lines, and corners can set up a fork, where you threaten two lines at once. If all nine squares fill up with no winner, it's a draw, also called a "cat's game." Clear the board and go again, usually swapping who starts.
+                {i18n.pages.professional.projects.react.webapps.tictactoe.tictactoe.instructions}
             </p>
             {/* Details */}
             <div style={{
