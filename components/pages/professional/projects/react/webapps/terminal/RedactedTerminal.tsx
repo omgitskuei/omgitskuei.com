@@ -293,101 +293,53 @@ export default function RedactedTerminal() {
     };
 
     return (
-        <div style={{
-            minWidth: "320px",
-            alignSelf: "stretch",
-            border: "1px solid grey",
-            // maxWidth: "320px",
-            boxShadow: "0px 10px 20px rgba(0,0,0,0.5)",
-        }}>
-            {/* Window top bar, window name, and close btn */}
-            <div style={{
-                backgroundColor: "white",
-                // border: "1px black solid",
-                paddingLeft: "5px",
-                paddingRight: "1px",
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center"
-            }}>
-                <span style={{ color: "black" }}>❖Terminal</span>
-                <button style={{
-                    width: "19px",
-                    height: "19px",
-                    backgroundColor: "grey",
-                    border: "none",
-                    cursor: "pointer",
-                    textAlign: "center",
-                    lineHeight: "18px",
-                    fontSize: "14px",
-                    fontWeight: "bold",
-                    color: "white",
-                }}
-                    onClick={clickClose}>
-                    ⨉
-                </button>
-            </div>
-            {/* Terminal */}
-            <div
-                onClick={focusInput}
-                style={{
-                    backgroundColor: colorTerminalBlack,
-                    color: colorTerminalGreen,
-                    fontFamily: "Courier New, monospace",
-                    minHeight: "300px",
-                    // maxHeight: "320px",
-                    scrollbarColor: `${colorTerminalGreen} ${colorTerminalBlack}`,
-                    scrollbarWidth: "thin",
-                    // overflowWrap: "break-word",
-                    wordBreak: "break-word"
-                }}
-                className={styles.terminalWindow}>
+        <div className={styles.terminal}>
+        {/* Window top bar, window name, and close btn */}
+        <div className={styles.titleBar}>
+            <span>❖Terminal</span>
+            <button type="button"
+                className={styles.closeButton}
+                aria-label="Close"
+                onClick={clickClose}>
+                <span aria-hidden="true">⨉</span>
+            </button>
+        </div>
+        {/* Terminal */}
+        <div onClick={focusInput}
+            className={`${styles.terminalWindow} ${styles.terminalBody}`}>
 
-                {/* Terminal History */}
-                {history.map((line, index) => (
-                    <div key={index}
-                        style={{
-                            marginBottom: "8px",
-                            whiteSpace: "pre-wrap",
-                        }}
-                    >
-                        {line.text}
-                    </div>
-                ))}
-
-                {/* Active Input Line */}
-                <div style={{ display: "flex", alignItems: "center" }}>
-
-                    <span style={{ position: "relative", color: colorTerminalWhite }}>
-                        {/* User header */}
-                        <span style={{ marginRight: "8px", color: colorTerminalGrey, flexShrink: "0" }}>{username}$</span>
-                        {/* Input */}
-                        {input}
-                        {/* Blinking cursor */}
-                        <span className={styles.inlineBlinkingCursor}
-                            style={{
-                                backgroundColor: colorTerminalGreen,
-                                marginLeft: "2px"
-                            }}>
-                            &nbsp;
-                        </span>
-                    </span>
-                    {/* Hidden Input to trap keystrokes */}
-                    <input
-                        ref={inputRef}
-                        type="text"
-                        value={input}
-                        onChange={(e) => setInput(e.target.value)}
-                        onKeyDown={(e) => handleKeyDown(e)}
-                        style={{
-                            position: "absolute",
-                            opacity: 0,
-                            pointerEvents: "none",
-                        }}
-                        // autoFocus
-                    />
+            {/* Terminal History */}
+            {history.map((line, index) => (
+                <div key={index} className={styles.line}>
+                    {line.text}
                 </div>
+            ))}
+
+            {/* Active Input Line */}
+            <div className={styles.inputLine}>
+                <span className={styles.typed}>
+                    {/* User header */}
+                    <span className={styles.prompt}>{username}$</span>
+                    {/* Input */}
+                    {input}
+                    {/* Blinking cursor */}
+                    <span className={styles.inlineBlinkingCursor}>
+                        &nbsp;
+                    </span>
+                </span>
+                {/* Hidden Input to trap keystrokes */}
+                <input ref={inputRef}
+                    className={styles.hiddenInput}
+                    type="text"
+                    aria-label="Terminal input"
+                    autoComplete="off"
+                    autoCapitalize="off"
+                    spellCheck={false}
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    onKeyDown={(e) => handleKeyDown(e)} />
             </div>
         </div>
+    </div>
     );
 }

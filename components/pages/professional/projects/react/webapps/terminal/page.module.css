@@ -18,5 +18,107 @@
     cursor: text;
     overflow-y: scroll;
     padding: 20px;
-    
+
+}
+
+.terminal {
+    /* Every colour and size the component uses, in one place */
+    --terminal-bg: #0d1117;
+    --terminal-fg: #00ff66;
+    --terminal-fg-muted: #bac2cc;
+    --terminal-fg-typed: #fff;
+    --terminal-font: "Courier New", Courier, monospace;
+    --terminal-gap: 0.5rem;
+
+    --chrome-bg: #fff;
+    --chrome-fg: #000;
+    --chrome-border: grey;
+    --chrome-control-bg: grey;
+    --chrome-control-fg: #fff;
+    --chrome-control-size: 1.2rem;
+    --chrome-shadow: 0 0.625rem 1.25rem rgb(0 0 0 / 0.5);
+
+    min-inline-size: 20rem;
+    align-self: stretch;
+    border: 1px solid var(--chrome-border);
+    box-shadow: var(--chrome-shadow);
+}
+
+.titleBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-inline: 0.3rem 1px;
+    background: var(--chrome-bg);
+    color: var(--chrome-fg);
+}
+
+.closeButton {
+    display: grid;
+    place-items: center;
+    inline-size: var(--chrome-control-size);
+    block-size: var(--chrome-control-size);
+    border: none;
+    background: var(--chrome-control-bg);
+    color: var(--chrome-control-fg);
+    font-size: 0.875rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.closeButton:hover {
+    background: color-mix(in oklab, var(--chrome-control-bg), black 25%);
+}
+
+/* Terminal screen. Used together with your existing .terminalWindow */
+.terminalBody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--terminal-gap); /* replaces marginBottom on every line */
+    min-block-size: 18.75rem;
+    background: var(--terminal-bg);
+    color: var(--terminal-fg);
+    font-family: var(--terminal-font);
+    overflow-wrap: anywhere;
+    scrollbar-color: var(--terminal-fg) var(--terminal-bg);
+
+    /* Always dark, so native scrollbars and selection UI match */
+    color-scheme: dark;
+}
+
+.line {
+    white-space: pre-wrap;
+}
+
+.inputLine {
+    display: flex;
+    align-items: center;
+}
+
+.typed {
+    position: relative;
+    color: var(--terminal-fg-typed);
+}
+
+.prompt {
+    margin-inline-end: 0.5rem;
+    color: var(--terminal-fg-muted);
+}
+
+.hiddenInput {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Add to your existing .inlineBlinkingCursor rule, then delete its inline style in the JSX */
+.inlineBlinkingCursor {
+    background: var(--terminal-fg);
+    margin-inline-start: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .inlineBlinkingCursor {
+        animation: none;
+    }
 }
