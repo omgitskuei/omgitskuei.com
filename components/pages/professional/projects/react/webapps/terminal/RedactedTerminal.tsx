@@ -303,19 +303,25 @@ export default function RedactedTerminal() {
             {/* Window top bar, window name, and close btn */}
             <div style={{
                 backgroundColor: "white",
-                border: "1px black solid",
+                // border: "1px black solid",
                 paddingLeft: "5px",
+                paddingRight: "1px",
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center"
             }}>
                 <span style={{ color: "black" }}>❖Terminal</span>
                 <button style={{
-                    width: "20px",
-                    height: "100%",
+                    width: "19px",
+                    height: "19px",
                     backgroundColor: "grey",
                     border: "none",
-                    cursor: "pointer"
+                    cursor: "pointer",
+                    textAlign: "center",
+                    lineHeight: "18px",
+                    fontSize: "14px",
+                    fontWeight: "bold",
+                    color: "white",
                 }}
                     onClick={clickClose}>
                     ⨉
