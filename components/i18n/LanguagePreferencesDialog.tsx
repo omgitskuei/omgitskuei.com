@@ -17,7 +17,7 @@ type LanguageOption = {
  */
 const DEFAULT_BUTTON_STYLE: React.CSSProperties = {
     height: "min-content",
-    fontSize: "12px",
+    fontSize: "1rem",
     fontWeight: "bold",
     backgroundColor: "#0B0F0C",
     borderRadius: "5px",
