@@ -2,7 +2,6 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { I18nWrapperProjectBreakdown } from "@/components/pages/professional/projects/react/webapps/tictactoe/I18nWrapperProjectBreakdown";
 import TicTacToe from "@/components/pages/professional/projects/react/webapps/tictactoe/TicTacToe";
 
-
 export default function Page() {
     return (
         <>
