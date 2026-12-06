@@ -1,14 +1,14 @@
 'use client'
 
 import { useI18n } from "@/components/Providers/I18nProvider";
-// import styles from "./page.module.css";
+import { useState, useMemo, type CSSProperties, useEffect, useCallback } from "react";
 
-import { useState, useMemo, type CSSProperties } from "react";
 
 type Player = {
     id: number,
     username: string,
-    symbol: string
+    symbol: string,
+    isBot: boolean,
 }
 
 type Square = {
@@ -25,8 +25,18 @@ type GameConfig = {
 
 // Used when no players have been set up yet
 const DEFAULT_PLAYERS: Player[] = [
-    { id: 1, username: "Player 1", symbol: "🛡️" },
-    { id: 2, username: "Player 2", symbol: "🗡️" },
+    {
+        id: 1,
+        username: "Player 1",
+        symbol: "🛡️",
+        isBot: false
+    },
+    {
+        id: 2,
+        username: "Player 2",
+        symbol: "🗡️",
+        isBot: true
+    },
 ];
 
 // [row step, column step]: horizontal, vertical, diagonal down-right, diagonal down-left
@@ -188,6 +198,49 @@ export const Board = ({
     )
 }
 
+
+/**
+ * Returns a new board where the square at row/col belongs to the player.
+ * Only the changed row is copied, the other rows are shared with the old board.
+ */
+function claimSquare(board: Board, row: number, col: number, player: Player): Board {
+    return board.map((squares, r) =>
+        r === row
+            ? squares.map((square, c) => (c === col ? { ...square, owner: player } : square))
+            : squares
+    );
+}
+
+/**
+ * Randomly claims one unowned square for the bot.
+ * @param board the board to play on (not modified)
+ * @param player who the claimed square will belong to
+ * @returns the new board plus the claimed square's row and col (needed for hasWon), or null if no square is free
+ */
+function botMove(board: Board, player: Player): { board: Board, row: number, col: number } | null {
+    // Collect the [row, col] of every unowned square
+    const freeSquares: [number, number][] = [];
+    board.forEach((squares, r) =>
+        squares.forEach((square, c) => {
+            if (!square.owner) freeSquares.push([r, c]);
+        })
+    );
+
+    if (freeSquares.length === 0) return null;
+
+    const [row, col] = freeSquares[Math.floor(Math.random() * freeSquares.length)];
+
+    return { board: claimSquare(board, row, col, player), row, col };
+}
+
+
+
+
+
+
+
+
+
 export default function TicTacToe() {
 
     // Game config
@@ -208,6 +261,10 @@ export default function TicTacToe() {
     const board: Board | undefined = history[turn];
     const currentPlayer: Player | undefined = playersOrder[turn % playersOrder.length];
 
+    /**
+     * Starts a new game with the current playersOrder and resets all other states.
+     * If playersOrder has fewer than 2 players, uses DEFAULT_PLAYERS instead.
+     */
     const startGame = () => {
         setPlayersOrder(playersOrder.length >= 2 ? playersOrder : DEFAULT_PLAYERS);
         setHistory([createBoard(gameConfig.boardRows, gameConfig.boardColumns)]);
@@ -216,28 +273,80 @@ export default function TicTacToe() {
         setState("ongoing");
     };
 
-    const handleCellClick = (_name: string, row: number, col: number) => {
-        if (state !== "ongoing" || !board || !currentPlayer) return;
-        if (board[row][col].owner) return;
+    // True while it's the bot's turn to play
+    const isBotTurn = state === "ongoing" && !!currentPlayer?.isBot;
+    const BOT_DELAY_MS = 600; // 0.6 seconds
 
-        // Copy only the changed row, the other rows are shared with the previous board
-        const nextBoard: Board = board.map((squares, r) =>
-            r === row
-                ? squares.map((square, c) => (c === col ? { ...square, owner: currentPlayer } : square))
-                : squares
-        );
+    /**
+     * Gives a square to a player, then checks for a win or a draw.
+     * Used for both human clicks and the bot's move.
+     */
+    const applyMove = useCallback((row: number, col: number, player: Player) => {
+        if (state !== "ongoing" || !board) {
+            return;
+        }
+        if (board[row][col].owner) {
+            return;
+        }
 
+        const nextBoard = claimSquare(board, row, col, player);
         // history[turn] is the board being shown, so anything after it is replaced
         setHistory([...history.slice(0, turn + 1), nextBoard]);
         setTurn(turn + 1);
-
         if (hasWon(nextBoard, row, col, gameConfig.winLength)) {
-            setWinner(currentPlayer);
+            setWinner(player);
             setState("ended");
         } else if (turn + 1 === gameConfig.boardRows * gameConfig.boardColumns) {
             setState("ended"); // board full, no winner
         }
+    }, [state, board, history, turn, gameConfig]);
+
+    const handleCellClick = (_name: string, row: number, col: number) => {
+        // ignore clicks while the bot is playing
+        if (!currentPlayer || isBotTurn) {
+            return;
+        }
+        applyMove(row, col, currentPlayer);
     };
+
+    // The bot plays on its own turn, after a short pause so the move is easy to follow
+    useEffect(() => {
+        if (!isBotTurn || !board || !currentPlayer) return;
+
+        const timeoutId = setTimeout(() => {
+            const move = botMove(board, currentPlayer);
+            if (move) applyMove(move.row, move.col, currentPlayer);
+        }, BOT_DELAY_MS);
+
+        // Cancels a pending bot move if the game is restarted or the page is left
+        return () => clearTimeout(timeoutId);
+    }, [isBotTurn, board, currentPlayer, applyMove]);
+
+
+
+
+    // const handleCellClick = (_name: string, row: number, col: number) => {
+    //     if (state !== "ongoing" || !board || !currentPlayer) return;
+    //     if (board[row][col].owner) return;
+
+    //     // Copy only the changed row, the other rows are shared with the previous board
+    //     const nextBoard: Board = board.map((squares, r) =>
+    //         r === row
+    //             ? squares.map((square, c) => (c === col ? { ...square, owner: currentPlayer } : square))
+    //             : squares
+    //     );
+
+    //     // history[turn] is the board being shown, so anything after it is replaced
+    //     setHistory([...history.slice(0, turn + 1), nextBoard]);
+    //     setTurn(turn + 1);
+
+    //     if (hasWon(nextBoard, row, col, gameConfig.winLength)) {
+    //         setWinner(currentPlayer);
+    //         setState("ended");
+    //     } else if (turn + 1 === gameConfig.boardRows * gameConfig.boardColumns) {
+    //         setState("ended"); // board full, no winner
+    //     }
+    // };
 
     let status = "Press New game to start.";
     if (state !== "empty") {
@@ -267,7 +376,7 @@ export default function TicTacToe() {
             {/* Title */}
             <h2>🛡️ Tic Tac Toe 🗡️</h2>
             {/* Instructions */}
-            <p style={{ fontSize: "0.9rem",  }}>
+            <p style={{ fontSize: "0.9rem", }}>
                 {i18n.pages.professional.projects.react.webapps.tictactoe.tictactoe.instructions}
             </p>
             {/* Details */}

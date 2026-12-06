@@ -84,19 +84,19 @@
                                 "goal": "Create a simple Tic Tac Toe game using React and TypeScript.",
                                 "summary": [
                                     "The game is built using React and TypeScript, and demonstrates the use of React hooks, state management, and event handling to create a responsive and interactive game experience.",
-                                    "The game allows a player to play against an AI opponent, and includes features such as 1) score tracking, 2) game reset, 3) turn history, and 4) player turn indication.",
-                                    "The game's rules player count, board size, etc, can be modified."
+                                    "The game allows a player to play against an AI opponent, and includes features such as 1) game start/reset, 3) turn history, and 4) player turn indication."
                                 ],
                                 "scope": [
-                                    "This game implements the rules and gameplay loop of the original Tic-Tac-Toe game, but also allows some of the rules to be modified.",
-                                    "The game includes an AI opponent that randomly claims available squares. More complex algorithms may be implemented in the future."
+                                    "This game implements the rules and gameplay loop of the original Tic-Tac-Toe game."
                                 ],
                                 "limitations": [
-                                    "The game will be hot-seat with no way to play with multiplayer over the network, no lobby, no matchmaking, no leaderboard, and turns can't be undone."
+                                    "The game will be single-player with no way to play with multiplayer over the network, no lobby, no matchmaking, no leaderboard, and turns can't be undone.",
+                                    "Currently, the AI opponent randomly claims available squares. More complex algorithms may require research to be implemented.",
+                                    "The game's rules player count, board size, etc, cannot be customized at this time."
                                 ]
                             },
                             "tictactoe": {
-                                "instructions": "Tic-Tac-Toe is a two-player game on a 3×3 grid. One player is X, the other is O, and X goes first. Take turns putting your mark in an empty square. Once it's down, it stays. Get three of your marks in a row (across, down, or diagonal) and you win. Every move does two jobs: building your own line and blocking theirs. The center square gives you the most possible lines, and corners can set up a fork, where you threaten two lines at once. If all nine squares fill up with no winner, it's a draw, also called a 'cat's game.' Clear the board and go again, usually swapping who starts."
+                                "instructions": "Tic-Tac-Toe is a two-player game on a 3×3 grid where players take turns claiming empty squares. Once a square is claimed, it stays claimed for the rest of the game. Claiming 3 squares in a row (across, down, or diagonal) wins the game. Every move does two jobs: building your own line and blocking theirs. The center square gives you the most possible lines, and corners can set up a fork, where you threaten two lines at once. If all nine squares fill up with no winner, then it's a draw."
                             }
                         }
                     }
