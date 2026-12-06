@@ -98,6 +98,25 @@
                             "tictactoe": {
                                 "instructions": "Tic-Tac-Toe is a two-player game on a 3×3 grid where players take turns claiming empty squares. Once a square is claimed, it stays claimed for the rest of the game. Claiming 3 squares in a row (across, down, or diagonal) wins the game. Every move does two jobs: building your own line and blocking theirs. The center square gives you the most possible lines, and corners can set up a fork, where you threaten two lines at once. If all nine squares fill up with no winner, then it's a draw."
                             }
+                        },
+                        "calculator": {
+                            "I18nWrapperProjectBreakdown": {
+                                "title": "Calculator",
+                                "goal": "Create a simple calculator application using React and TypeScript.",
+                                "summary": [
+                                    "The calculator is built using React and TypeScript, and demonstrates the use of React hooks, state management, and event handling to create a responsive and interactive calculator experience."
+                                ],
+                                "scope": [
+                                    "This calculator implements basic arithmetic operations: addition, subtraction, multiplication, and division."
+                                ],
+                                "limitations": [
+                                    "The calculator currently only supports basic arithmetic operations and does not include advanced functions such as trigonometric or logarithmic calculations.",
+                                    "The user interface is simple and does not include features like a history of calculations or the ability to save results."
+                                ]
+                            },
+                            "calculator": {
+                                "instructions": "Use the buttons to input numbers and perform arithmetic operations. The display will show the current value or the result of the calculation."
+                            }
                         }
                     }
                 }

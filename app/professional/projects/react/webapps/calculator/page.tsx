@@ -1,6 +1,6 @@
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import Link from "next/link";
-
+import { Calculator } from "@/components/pages/professional/projects/react/webapps/calculator/Calculator";
+import { I18nWrapperProjectBreakdown } from "@/components/pages/professional/projects/react/webapps/calculator/I18nWrapperProjectBreakdown";
 
 export default function Page() {
     return (
@@ -30,6 +30,13 @@ export default function Page() {
                 ]}>
             </Breadcrumbs>
             <h1>Calculator</h1>
+            <I18nWrapperProjectBreakdown></I18nWrapperProjectBreakdown>
+            <section style={{
+                marginLeft: "10%", marginRight: "10%", alignSelf: "stretch",
+                display: "flex", justifyContent: "center"
+            }}>
+                <Calculator></Calculator>
+            </section>
         </>
     );
 }
