@@ -294,52 +294,52 @@ export default function RedactedTerminal() {
 
     return (
         <div className={styles.terminal}>
-        {/* Window top bar, window name, and close btn */}
-        <div className={styles.titleBar}>
-            <span>❖Terminal</span>
-            <button type="button"
-                className={styles.closeButton}
-                aria-label="Close"
-                onClick={clickClose}>
-                <span aria-hidden="true">⨉</span>
-            </button>
-        </div>
-        {/* Terminal */}
-        <div onClick={focusInput}
-            className={`${styles.terminalWindow} ${styles.terminalBody}`}>
+            {/* Window top bar, window name, and close btn */}
+            <div className={styles.titleBar}>
+                <span>❖Terminal</span>
+                <button type="button"
+                    className={styles.closeButton}
+                    aria-label="Close"
+                    onClick={clickClose}>
+                    <span aria-hidden="true">⨉</span>
+                </button>
+            </div>
+            {/* Terminal */}
+            <div onClick={focusInput}
+                className={`${styles.terminalWindow} ${styles.terminalBody}`}>
 
-            {/* Terminal History */}
-            {history.map((line, index) => (
-                <div key={index} className={styles.line}>
-                    {line.text}
-                </div>
-            ))}
+                {/* Terminal History */}
+                {history.map((line, index) => (
+                    <div key={index} className={styles.line}>
+                        {line.text}
+                    </div>
+                ))}
 
-            {/* Active Input Line */}
-            <div className={styles.inputLine}>
-                <span className={styles.typed}>
-                    {/* User header */}
-                    <span className={styles.prompt}>{username}$</span>
-                    {/* Input */}
-                    {input}
-                    {/* Blinking cursor */}
-                    <span className={styles.inlineBlinkingCursor}>
-                        &nbsp;
+                {/* Active Input Line */}
+                <div className={styles.inputLine}>
+                    <span className={styles.typed}>
+                        {/* User header */}
+                        <span className={styles.prompt}>{username}$</span>
+                        {/* Input */}
+                        {input}
+                        {/* Blinking cursor */}
+                        <span className={styles.inlineBlinkingCursor}>
+                            &nbsp;
+                        </span>
                     </span>
-                </span>
-                {/* Hidden Input to trap keystrokes */}
-                <input ref={inputRef}
-                    className={styles.hiddenInput}
-                    type="text"
-                    aria-label="Terminal input"
-                    autoComplete="off"
-                    autoCapitalize="off"
-                    spellCheck={false}
-                    value={input}
-                    onChange={(e) => setInput(e.target.value)}
-                    onKeyDown={(e) => handleKeyDown(e)} />
+                    {/* Hidden Input to trap keystrokes */}
+                    <input ref={inputRef}
+                        className={styles.hiddenInput}
+                        type="text"
+                        aria-label="Terminal input"
+                        autoComplete="off"
+                        autoCapitalize="off"
+                        spellCheck={false}
+                        value={input}
+                        onChange={(e) => setInput(e.target.value)}
+                        onKeyDown={(e) => handleKeyDown(e)} />
+                </div>
             </div>
         </div>
-    </div>
     );
 }
