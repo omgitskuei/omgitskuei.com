@@ -16,7 +16,7 @@ export const I18nWrapperProjectBreakdown = ({
             }}>
                 <ProjectBreakdown projectName={i18n.pages.professional.projects.react.webapps.tictactoe.I18nWrapperProjectBreakdown.title}
                     createDate="2026/12/04"
-                    updateDate="2026/07/04"
+                    updateDate="2026/12/06"
                     technologyUsed={[
                         "HTML",
                         "CSS",
