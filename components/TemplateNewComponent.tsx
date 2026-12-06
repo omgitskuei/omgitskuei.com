@@ -1,5 +1,7 @@
 'use client'
 
+import { useI18n } from "./Providers/I18nProvider";
+
 export const NewComponent = ({
     exampleFunction,
     string = "false",
@@ -11,6 +13,9 @@ export const NewComponent = ({
     bool?: boolean,
     children: JSX.Element[] | JSX.Element
 }) => {
+
+    const { i18n } = useI18n();
+
     return (
         <div id="blurOverlay" style={{
             position: "fixed",
