@@ -25,7 +25,7 @@ export default function Page() {
                         href: "/professional/projects/react/webapps"
                     },
                     {
-                        label: "Dice Roll",
+                        label: "Tic Tac Toe",
                         href: "/professional/projects/react/webapps/tictactoe"
                     },
                 ]}>
