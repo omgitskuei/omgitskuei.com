@@ -23,6 +23,25 @@
             "projects": {
                 "react": {
                     "webapps": {
+                        "calculator": {
+                            "I18nWrapperProjectBreakdown": {
+                                "title": "Calculator",
+                                "goal": "Create a simple calculator application using React and TypeScript.",
+                                "summary": [
+                                    "The calculator is built using React and TypeScript, and demonstrates the use of React hooks, state management, and event handling to create a responsive and interactive calculator experience."
+                                ],
+                                "scope": [
+                                    "This calculator implements basic arithmetic operations: addition, subtraction, multiplication, and division."
+                                ],
+                                "limitations": [
+                                    "The calculator currently only supports basic arithmetic operations and does not include advanced functions such as trigonometric or logarithmic calculations.",
+                                    "The user interface is simple and does not include features like a history of calculations or the ability to save results."
+                                ]
+                            },
+                            "calculator": {
+                                "instructions": "Use the buttons to input numbers and perform arithmetic operations. The display will show the current value or the result of the calculation."
+                            }
+                        },
                         "terminal": {
                             "I18nWrapperProjectBreakdown": {
                                 "title": "Faux Terminal",
@@ -56,28 +75,6 @@
                                 ]
                             }
                         },
-                        "todolist": {
-                            "I18nWrapperProjectBreakdown": {
-                                "title": "To-Do List",
-                                "goal": "Familiar myself with storing and retrieving data from localStorage, practice UIUX design, and RWD webapp development.",
-                                "summary": [
-                                    "A to-do list webapp where users can CRUD lists and todos, sort todos, and the user data is persisted even after a page refresh.",
-                                    "By using browser localStorage, this data persistance is possible without using cookies nor database tables nor requiring login.",
-                                    "localStorage is not without drawbacks - see details under Limitations."
-                                ],
-                                "scope": [
-                                    "Maybe add a upload/download the data as json stored in .txt files so that the user can transfer data between browsers across devices, to combat the drawbacks of localStorage.",
-                                    "Initially I wanted to add a drag-drop feature to the todos in the list and this way forgo the up/down arrows, but this proved a bit difficult at the moment.",
-                                    "I need a separate project to familiarize and implement draggable in React. Perhaps the Chess project is a good candidate for implementing dragging and dropping. I wasn't in a hurry to figure out drag and drop here because to be honest drag and drop is not as mobile and accessibility friendly as just simply clicking.",
-                                    "I purposefully spaced out the UI hot-zones (eg. cluster of buttons) away frome each other to minimize user misclicking. Misclicking would be very frustrating because some buttons will delete data without confirmation."
-                                ],
-                                "limitations": [
-                                    "Storing data with a particular browser means users will not find their data if they swap browsers on the same device; eg. using Firefox and Chrome on the same laptop",
-                                    "Users also will not find their data if they use the same browser but on multiple devices; eg. using Chrome on a desktop and then on a laptop.",
-                                    "Lastly, localStorage isn't available when the webpage is accessed without a browser; eg. a user using terminal command CURL technically bypasses a browser and shouldn't have a localStorage."
-                                ]
-                            }
-                        },
                         "tictactoe": {
                             "I18nWrapperProjectBreakdown": {
                                 "title": "Tic Tac Toe",
@@ -99,23 +96,26 @@
                                 "instructions": "Tic-Tac-Toe is a two-player game on a 3×3 grid where players take turns claiming empty squares. Once a square is claimed, it stays claimed for the rest of the game. Claiming 3 squares in a row (across, down, or diagonal) wins the game. Every move does two jobs: building your own line and blocking theirs. The center square gives you the most possible lines, and corners can set up a fork, where you threaten two lines at once. If all nine squares fill up with no winner, then it's a draw."
                             }
                         },
-                        "calculator": {
+                        "todolist": {
                             "I18nWrapperProjectBreakdown": {
-                                "title": "Calculator",
-                                "goal": "Create a simple calculator application using React and TypeScript.",
+                                "title": "To-Do List",
+                                "goal": "Familiar myself with storing and retrieving data from localStorage, practice UIUX design, and RWD webapp development.",
                                 "summary": [
-                                    "The calculator is built using React and TypeScript, and demonstrates the use of React hooks, state management, and event handling to create a responsive and interactive calculator experience."
+                                    "A to-do list webapp where users can CRUD lists and todos, sort todos, and the user data is persisted even after a page refresh.",
+                                    "By using browser localStorage, this data persistance is possible without using cookies nor database tables nor requiring login.",
+                                    "localStorage is not without drawbacks - see details under Limitations."
                                 ],
                                 "scope": [
-                                    "This calculator implements basic arithmetic operations: addition, subtraction, multiplication, and division."
+                                    "Maybe add a upload/download the data as json stored in .txt files so that the user can transfer data between browsers across devices, to combat the drawbacks of localStorage.",
+                                    "Initially I wanted to add a drag-drop feature to the todos in the list and this way forgo the up/down arrows, but this proved a bit difficult at the moment.",
+                                    "I need a separate project to familiarize and implement draggable in React. Perhaps the Chess project is a good candidate for implementing dragging and dropping. I wasn't in a hurry to figure out drag and drop here because to be honest drag and drop is not as mobile and accessibility friendly as just simply clicking.",
+                                    "I purposefully spaced out the UI hot-zones (eg. cluster of buttons) away frome each other to minimize user misclicking. Misclicking would be very frustrating because some buttons will delete data without confirmation."
                                 ],
                                 "limitations": [
-                                    "The calculator currently only supports basic arithmetic operations and does not include advanced functions such as trigonometric or logarithmic calculations.",
-                                    "The user interface is simple and does not include features like a history of calculations or the ability to save results."
+                                    "Storing data with a particular browser means users will not find their data if they swap browsers on the same device; eg. using Firefox and Chrome on the same laptop",
+                                    "Users also will not find their data if they use the same browser but on multiple devices; eg. using Chrome on a desktop and then on a laptop.",
+                                    "Lastly, localStorage isn't available when the webpage is accessed without a browser; eg. a user using terminal command CURL technically bypasses a browser and shouldn't have a localStorage."
                                 ]
-                            },
-                            "calculator": {
-                                "instructions": "Use the buttons to input numbers and perform arithmetic operations. The display will show the current value or the result of the calculation."
                             }
                         }
                     }
