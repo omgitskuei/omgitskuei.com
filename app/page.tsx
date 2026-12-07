@@ -171,6 +171,20 @@ export default function Page() {
                                 Learn more
                             </Link>
                         </div>
+                        {/* Dice Roll 2026 */}
+                        <div>
+                            <Image src={"/imgs/companies/dofe-logo.png"} alt={"dofe"} width={300} height={300}></Image>
+                            <h4>Dice Roll (2026)</h4>
+                            <p style={{ marginTop: "0.5rem", fontSize: "0.875rem", color: "#A1A1AA" }}>
+                                A lightweight web app that animates a 3D six-sided die using CSS transforms and rolls unbiased numbers via crypto.getRandomValues() with rejection sampling instead of Math.random().
+                            </p>
+                            <Link href="professional/projects/react/webapps/diceroll"
+                                style={{
+                                    color: "#F4F4F5",
+                                }}>
+                                Learn more
+                            </Link>
+                        </div>
                         {/* Terminal (2026) */}
                         <div>
                             <Image src={"/imgs/companies/dofe-logo.png"} alt={"dofe"} width={300} height={300}></Image>
