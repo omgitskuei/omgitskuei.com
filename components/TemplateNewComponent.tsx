@@ -1,6 +1,6 @@
 'use client'
 
-import { useI18n } from "./Providers/I18nProvider";
+import { useI18n } from "@/components/Providers/I18nProvider";
 
 export const NewComponent = ({
     exampleFunction,
