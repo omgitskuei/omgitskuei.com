@@ -152,9 +152,6 @@ export const Calculator = ({
                 </output>
             </div>
             {/* Buttons */}
-            {/* <div style={{ display: "flex", flexDirection: "row", gap: "1rem" }}> */}
-            {/* Buttons #0 to #9 */}
-            {/* Buttons +, -, *, /, =, C */}
             <div className={styles.keys}>
                 {/* Row 1 */}
                 <button key={"C"}
@@ -172,8 +169,13 @@ export const Calculator = ({
                     className={[
                         styles.key,
                         styles.operator,
-                    ].filter(Boolean).join(" ")}>
-                    *
+                    ].filter(Boolean).join(" ")}
+                    style={{
+                        color: "#CCFF00",
+                        fontWeight: "800",
+                        fontSize: "1.1rem"
+                    }}>
+                    ⨉
                 </button>
                 <button key={"/"}
                     type="button"
@@ -181,7 +183,12 @@ export const Calculator = ({
                     className={[
                         styles.key,
                         styles.operator,
-                    ].filter(Boolean).join(" ")}>
+                    ].filter(Boolean).join(" ")}
+                    style={{
+                        color: "#ff6624",
+                        fontWeight: "800",
+                        fontSize: "1.2rem"
+                    }}>
                     /
                 </button>
                 {/* Row 2 */}
@@ -210,7 +217,11 @@ export const Calculator = ({
                         styles.key,
                         styles.operator,
                         styles.long
-                    ].filter(Boolean).join(" ")}>
+                    ].filter(Boolean).join(" ")}
+                    style={{
+                        color: "cyan",
+                        fontSize: "2rem"
+                    }}>
                     +
                 </button>
                 {/* Row 3 */}
@@ -258,7 +269,10 @@ export const Calculator = ({
                         styles.key,
                         styles.operator,
                         styles.long
-                    ].filter(Boolean).join(" ")}>
+                    ].filter(Boolean).join(" ")}
+                    style={{
+                        fontSize: "2.4rem"
+                    }}>
                     -
                 </button>
                 {/* Row 5 */}
@@ -281,7 +295,6 @@ export const Calculator = ({
                     =
                 </button>
             </div>
-            {/* </div> */}
         </div>
     )
 }
