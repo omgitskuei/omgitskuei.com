@@ -1,5 +1,6 @@
 'use client'
 
+import { useState } from "react";
 import { Inter } from "next/font/google";
 
 import Link from "next/link";
@@ -25,6 +26,13 @@ export const PorjectsShowcase = ({
     }) => {
 
     const { i18n } = useI18n();
+    const [selectedTags, setSelectedTags] = useState<string[]>([]);
+
+    const toggleTag = (tag: string) => {
+        setSelectedTags((prev) =>
+            prev.includes(tag) ? prev.filter((item) => item !== tag) : [...prev, tag]
+        );
+    };
 
     const ProjectCard = ({
         date,
@@ -157,16 +165,23 @@ export const PorjectsShowcase = ({
                     {/* Tags */}
                     <div style={{
                         display: "flex",
+                        flexWrap: "wrap",
                         gap: "0.5rem"
                     }}>
                         {
                             tags.map(tag => {
-                                return <button type="button" key={`${title}_${version}_${tag}`}
+                                const isSelected = selectedTags.includes(tag);
+                                return <button
+                                    type="button"
+                                    key={`${title}_${version}_${tag}`}
+                                    onClick={() => toggleTag(tag)}
                                     style={{
                                         border: "1px solid #2D313C",
                                         padding: "0.3rem 0.5rem",
-                                        background: "#0D0E11",
-                                        fontSize: "1.2rem"
+                                        backgroundColor: isSelected ? "#7DF08A" : "#0D0E11",
+                                        color: isSelected ? "#0B0F0C" : "#FFFFFF",
+                                        fontSize: "1.2rem",
+                                        cursor: "pointer"
                                     }}>
                                     {tag}
                                 </button>
