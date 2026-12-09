@@ -8,7 +8,7 @@ const SHAPE_COUNT = 2; // 0 = square, 1 = dot
 
 const IDLE_UNDULATION_DROP = 0.2;     // 0 to -20% size dip when no wave is pulsing
 const IDLE_UNDULATION_SPEED = 0.003;  // radians per ms
-const MAX_SIZE_FACTOR = 0.9;          // biggest square = cellSize * MAX_SIZE_FACTOR
+const MAX_SIZE_FACTOR = 0.8;          // biggest square = cellSize * MAX_SIZE_FACTOR
 const MIN_SIZE_FACTOR = 0.15;         // smallest dot/circle = cellSize * MIN_SIZE_FACTOR
 const FADE_CURVE = 0.8;
 
@@ -58,10 +58,17 @@ type Cells = {
     order: Uint32Array,
     splitIndex: number,
     noUndulate: Uint8Array,
+    colorIndex: Uint8Array,
     distance: Partial<Record<Origin, Float32Array>>,
 };
 
-function buildCells(width: number, height: number, cellSize: number, origins: Origin[]): Cells {
+function buildCells(
+    width: number,
+    height: number,
+    cellSize: number,
+    origins: Origin[],
+    colorCount: number,
+): Cells {
     const cols = Math.max(1, Math.ceil(width / cellSize));
     const rows = Math.max(1, Math.ceil(height / cellSize));
     const total = cols * rows;
@@ -71,9 +78,11 @@ function buildCells(width: number, height: number, cellSize: number, origins: Or
     const size = new Float32Array(total);
     const shape = new Uint8Array(total);
     const noUndulate = new Uint8Array(total);
+    const colorIndex = new Uint8Array(total);
 
     const safeW = width || 1;
     const safeH = height || 1;
+    const safeColorCount = Math.max(1, colorCount);
 
     for (let i = 0; i < total; i++) {
         const cx = ((i % cols) + 0.5) * cellSize;
@@ -93,6 +102,7 @@ function buildCells(width: number, height: number, cellSize: number, origins: Or
         size[i] = cellSize * (MAX_SIZE_FACTOR + (MIN_SIZE_FACTOR - MAX_SIZE_FACTOR) * t);
 
         shape[i] = fade >= CIRCLE_THRESHOLD ? 1 : 0;
+        colorIndex[i] = Math.floor(Math.random() * safeColorCount);
     }
 
     const distance: Partial<Record<Origin, Float32Array>> = {};
@@ -124,7 +134,7 @@ function buildCells(width: number, height: number, cellSize: number, origins: Or
         splitIndex++;
     }
 
-    return { x, y, size, order, splitIndex, noUndulate, distance };
+    return { x, y, size, order, splitIndex, noUndulate, colorIndex, distance };
 }
 
 function addShape(ctx: CanvasRenderingContext2D, shape: number, x: number, y: number, half: number) {
@@ -160,16 +170,16 @@ function drawFrame(
     config: PulseConfig,
     width: number,
     height: number,
-    color: string,
+    colors: string[],
 ) {
-    const { x, y, size, order, splitIndex, noUndulate } = cells;
+    const { x, y, size, order, splitIndex, noUndulate, colorIndex } = cells;
     const wave = getWave(clockMs, cells, config);
     const halfWidth = config.waveWidth / 2;
     const minScale = Math.sqrt(config.minArea);
     const phase = clockMs * IDLE_UNDULATION_SPEED;
+    const palette = colors.length ? colors : ["#FFFFFF"];
 
     ctx.clearRect(0, 0, width, height);
-    ctx.fillStyle = color;
 
     const ranges: [number, number][] = [
         [0, splitIndex],
@@ -180,37 +190,72 @@ function drawFrame(
         const [start, end] = ranges[shape];
         if (start >= end) continue;
 
-        ctx.beginPath();
+        const buckets: number[][] = Array.from({ length: palette.length }, () => []);
         for (let k = start; k < end; k++) {
             const i = order[k];
-            const idleDip = 0.5 - 0.5 * Math.cos(phase + i * 0.35);
-            let scale = noUndulate[i]
-                ? 1
-                : 1 - IDLE_UNDULATION_DROP * idleDip;
+            buckets[colorIndex[i] % palette.length].push(i);
+        }
 
-            if (wave) {
-                const offset = (wave.distance[i] - wave.center) / halfWidth;
-                if (offset > -1 && offset < 1) {
-                    const waveFactor = 0.5 + 0.5 * Math.cos(Math.PI * offset);
-                    const pulseScale = 1 - (1 - minScale) * waveFactor;
-                    scale = scale * (1 - waveFactor) + pulseScale * waveFactor;
+        for (let c = 0; c < buckets.length; c++) {
+            const indices = buckets[c];
+            if (indices.length === 0) continue;
+
+            ctx.fillStyle = palette[c];
+            ctx.beginPath();
+
+            for (let b = 0; b < indices.length; b++) {
+                const i = indices[b];
+                const idleDip = 0.5 - 0.5 * Math.cos(phase + i * 0.35);
+                let scale = noUndulate[i]
+                    ? 1
+                    : 1 - IDLE_UNDULATION_DROP * idleDip;
+
+                if (wave) {
+                    const offset = (wave.distance[i] - wave.center) / halfWidth;
+                    if (offset > -1 && offset < 1) {
+                        const waveFactor = 0.5 + 0.5 * Math.cos(Math.PI * offset);
+                        const pulseScale = 1 - (1 - minScale) * waveFactor;
+                        scale = scale * (1 - waveFactor) + pulseScale * waveFactor;
+                    }
                 }
+
+                addShape(ctx, shape, x[i], y[i], 0.5 * size[i] * scale);
             }
 
-            addShape(ctx, shape, x[i], y[i], 0.5 * size[i] * scale);
+            ctx.fill();
         }
-        ctx.fill();
     }
 }
 
 export const HalftonePulse = ({
     cellSize = 18,
-    shapeColor = "#7df08a6e",
+    shapeColors = [
+        "#7DF08A",
+        "#46834d",
+        "#46834d",
+        "#46834d",
+        "#CCFF00",
+        "#678100",
+        "#678100",
+        "#678100",
+        "#ff6624",
+        "#8f3b17",
+        "#8f3b17",
+        "#8f3b17",
+        "#00ccff",
+        "#00718d",
+        "#00718d",
+        "#00718d",
+        "#be04cf",
+        "#7f2288",
+        "#7f2288",
+        "#7f2288",
+    ],
     backgroundColor = "#0B0F0C",
     wave,
 }: {
     cellSize?: number,
-    shapeColor?: string,
+    shapeColors?: string[],
     backgroundColor?: string,
     wave?: PulsePreset | Partial<PulseConfig>
 }) => {
@@ -259,7 +304,7 @@ export const HalftonePulse = ({
 
         const render = () => {
             if (cells && width > 0 && height > 0) {
-                drawFrame(ctx, cells, clockRef.current, waveConfig, width, height, shapeColor);
+                drawFrame(ctx, cells, clockRef.current, waveConfig, width, height, shapeColors);
             }
         };
 
@@ -295,7 +340,7 @@ export const HalftonePulse = ({
             canvas.height = Math.round(height * dpr);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-            cells = buildCells(width, height, cellSize, waveConfig.sequence);
+            cells = buildCells(width, height, cellSize, waveConfig.sequence, shapeColors.length);
             sync();
         };
 
@@ -316,7 +361,7 @@ export const HalftonePulse = ({
             resizeObserver.disconnect();
             intersectionObserver.disconnect();
         };
-    }, [animate, cellSize, shapeColor, sequenceKey, sweepMs, gapMs, waveWidth, minArea]);
+    }, [animate, cellSize, shapeColors, sequenceKey, sweepMs, gapMs, waveWidth, minArea]);
 
     return (
         <div
