@@ -19,6 +19,44 @@
         "limitations": "限制"
     },
     "pages": {
+        "home": {
+            "projectsShowcase": {
+                "react": {
+                    "webapps": {
+                        "calculator": {
+                            "category": "(1) 生產力工具",
+                            "subtitle": "無資料儲存功能的四則運算計算機",
+                            "title": "計算機",
+                            "description": "此計算機實作了基本的四則運算功能：加法、減法、乘法與除法。"
+                        },
+                        "diceroll": {
+                            "category": "(2) 遊戲",
+                            "subtitle": "具備擲骰子動畫的真隨機骰子",
+                            "title": "擲骰子",
+                            "description": "一款輕量級網頁應用程式，使用 CSS 變形製作 3D 六面骰子動畫，並透過 crypto.getRandomValues() 搭配拒絕取樣（取代 Math.random()）產生無偏差的隨機點數。"
+                        },
+                        "terminal": {
+                            "category": "(3) 其他",
+                            "subtitle": "模擬命令提示字元（cmd）瀏覽目錄的偽終端機",
+                            "title": "終端機",
+                            "description": "此互動式 Shell 套件實作了可運作的模擬指令：cd、clear、help、login、ls、pwd 與 redirect。"
+                        },
+                        "tictactoe": {
+                            "category": "(2) 遊戲",
+                            "subtitle": "與電腦機器人對戰的井字遊戲",
+                            "title": "井字遊戲",
+                            "description": "在遵循經典井字遊戲規則與玩法循環的對局中，與人工智慧對手一較高下。"
+                        },
+                        "todolist": {
+                            "category": "(1) 生產力工具",
+                            "subtitle": "注重隱私的待辦事項清單管理應用程式",
+                            "title": "待辦事項清單",
+                            "description": "一款待辦事項網頁應用程式，讓使用者管理與整理任務清單，且無需將資料傳送至伺服器，即使重新整理頁面後資料仍會保留。"
+                        }
+                    }
+                }
+            }
+        },
         "professional": {
             "projects": {
                 "react": {

@@ -19,6 +19,44 @@
         "limitations": "Limitations"
     },
     "pages": {
+        "home": {
+            "projectsShowcase": {
+                "react": {
+                    "webapps": {
+                        "calculator": {
+                            "category": "(1) Productivity",
+                            "subtitle": "Arithmatic Calculator with no persistence",
+                            "title": "Calculator",
+                            "description": "This calculator implements basic arithmetic operations: addition, subtraction, multiplication, and division."
+                        },
+                        "diceroll": {
+                            "category": "(2) Game",
+                            "subtitle": "A truly random die with dice rolling animations",
+                            "title": "Dice Roll",
+                            "description": "A lightweight web app that animates a 3D six-sided die using CSS transforms and rolls unbiased numbers via crypto.getRandomValues() with rejection sampling instead of Math.random()."
+                        },
+                        "terminal": {
+                            "category": "(3) Other",
+                            "subtitle": "A faux terminal simulating cmd navigating directories",
+                            "title": "Terminal",
+                            "description": "This interactive Shell Suite implements functional mock commands: cd, clear, help, login, ls, pwd, and redirect."
+                        },
+                        "tictactoe": {
+                            "category": "(2) Game",
+                            "subtitle": "A game of Tic tac toe versus a bot",
+                            "title": "Tic Tac Toe",
+                            "description": "Play against an artificial opponent in this game following the rules and gameplay loop of the original Tic-Tac-Toe game."
+                        },
+                        "todolist": {
+                            "category": "(1) Productivity",
+                            "subtitle": "A privacy minded To-do list app for managing lists of tasks",
+                            "title": "To-do list",
+                            "description": "A to-do list webapp where users can manage lists of tasks, organize tasks, and the data is persisted even after a page refresh done without sending data to a server."
+                        }
+                    }
+                }
+            }
+        },
         "professional": {
             "projects": {
                 "react": {

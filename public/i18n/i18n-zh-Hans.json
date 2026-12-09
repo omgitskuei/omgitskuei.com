@@ -19,6 +19,44 @@
         "limitations": "限制"
     },
     "pages": {
+        "home": {
+            "projectsShowcase": {
+                "react": {
+                    "webapps": {
+                        "calculator": {
+                            "category": "(1) 效率工具",
+                            "subtitle": "无数据持久化功能的四则运算计算器",
+                            "title": "计算器",
+                            "description": "此计算器实现了基本的四则运算功能：加法、减法、乘法和除法。"
+                        },
+                        "diceroll": {
+                            "category": "(2) 游戏",
+                            "subtitle": "带有掷骰子动画的真随机骰子",
+                            "title": "掷骰子",
+                            "description": "一款轻量级网页应用，使用 CSS 变换实现 3D 六面骰子动画，并通过 crypto.getRandomValues() 结合拒绝采样（而非 Math.random()）生成无偏差的随机点数。"
+                        },
+                        "terminal": {
+                            "category": "(3) 其他",
+                            "subtitle": "模拟命令提示符（cmd）浏览目录的伪终端",
+                            "title": "终端",
+                            "description": "此交互式 Shell 套件实现了可用的模拟命令：cd、clear、help、login、ls、pwd 和 redirect。"
+                        },
+                        "tictactoe": {
+                            "category": "(2) 游戏",
+                            "subtitle": "与机器人对战的井字棋游戏",
+                            "title": "井字棋",
+                            "description": "在遵循经典井字棋规则与玩法循环的对局中，与人工智能对手展开对战。"
+                        },
+                        "todolist": {
+                            "category": "(1) 效率工具",
+                            "subtitle": "注重隐私的待办事项列表管理应用",
+                            "title": "待办事项列表",
+                            "description": "一款待办事项网页应用，用户可管理与整理任务列表，且无需将数据发送至服务器，即使刷新页面后数据依然保留。"
+                        }
+                    }
+                }
+            }
+        },
         "professional": {
             "projects": {
                 "react": {

@@ -5,6 +5,7 @@ import { Clock } from "@/components/Clock";
 import { HalftonePulse, PulsePreset } from "@/components/HalftonePulse";
 import Link from "next/link";
 import Image from "next/image";
+import { PorjectsShowcase } from "@/components/pages/ProjectsShowcase";
 
 export default function Page() {
 
@@ -25,7 +26,7 @@ export default function Page() {
                         inset: 0,
                         zIndex: 0,
                     }}>
-                        <HalftonePulse wave="corners" />
+                        <HalftonePulse wave={halftonePulseWave} />
                     </div>
 
                     <div style={{
@@ -146,91 +147,7 @@ export default function Page() {
                     </div>
                 </section>
 
-                <section id="projects"
-                    style={{
-                        marginInline: "auto",
-                        maxWidth: "72rem",
-                        paddingInline: "1.5rem",
-                        paddingBlock: "4rem"
-                    }}>
-                    <h2 style={{ fontSize: "1.5rem", fontWeight: 600, color: "#FFFFFF" }}>Projects</h2>
-
-                    <div>
-                        <h3>React Web apps</h3>
-                        {/* Calculator 2026 */}
-                        <div>
-                            <Image src={"/imgs/companies/dofe-logo.png"} alt={"dofe"} width={300} height={300}></Image>
-                            <h4>Calculator (2026)</h4>
-                            <p style={{ marginTop: "0.5rem", fontSize: "0.875rem", color: "#A1A1AA" }}>
-                                This calculator implements basic arithmetic operations: addition, subtraction, multiplication, and division.
-                            </p>
-                            <Link href="professional/projects/react/webapps/calculator"
-                                style={{
-                                    color: "#F4F4F5",
-                                }}>
-                                Learn more
-                            </Link>
-                        </div>
-                        {/* Dice Roll 2026 */}
-                        <div>
-                            <Image src={"/imgs/companies/dofe-logo.png"} alt={"dofe"} width={300} height={300}></Image>
-                            <h4>Dice Roll (2026)</h4>
-                            <p style={{ marginTop: "0.5rem", fontSize: "0.875rem", color: "#A1A1AA" }}>
-                                A lightweight web app that animates a 3D six-sided die using CSS transforms and rolls unbiased numbers via crypto.getRandomValues() with rejection sampling instead of Math.random().
-                            </p>
-                            <Link href="professional/projects/react/webapps/diceroll"
-                                style={{
-                                    color: "#F4F4F5",
-                                }}>
-                                Learn more
-                            </Link>
-                        </div>
-                        {/* Terminal (2026) */}
-                        <div>
-                            <Image src={"/imgs/companies/dofe-logo.png"} alt={"dofe"} width={300} height={300}></Image>
-                            <h4>Terminal (2026)</h4>
-                            <p style={{ marginTop: "0.5rem", fontSize: "0.875rem", color: "#A1A1AA" }}>
-                                This interactive Shell Suite implements functional mock commands: cd, clear, help, login, ls, pwd, and redirect.
-                            </p>
-                            <Link href="professional/projects/react/webapps/terminal"
-                                style={{
-                                    color: "#F4F4F5",
-                                }}>
-                                Learn more
-                            </Link>
-                        </div>
-                        {/* Tictactoe (2026) */}
-                        <div>
-                            <Image src={"/imgs/companies/dofe-logo.png"} alt={"dofe"} width={300} height={300}></Image>
-                            <h4>Tic Tac Toe (2026)</h4>
-                            <p style={{ marginTop: "0.5rem", fontSize: "0.875rem", color: "#A1A1AA" }}>
-                                Play against an artificial opponent in this game following the rules and gameplay loop of the original Tic-Tac-Toe game.
-                            </p>
-                            <Link href="professional/projects/react/webapps/tictactoe"
-                                style={{
-                                    color: "#F4F4F5",
-                                }}>
-                                Learn more
-                            </Link>
-                        </div>
-                        {/* To-do list (2026) */}
-                        <div>
-                            <Image src={"/imgs/companies/dofe-logo.png"} alt={"dofe"} width={300} height={300}></Image>
-                            <h4>To-do list (2026)</h4>
-                            <p style={{ marginTop: "0.5rem", fontSize: "0.875rem", color: "#A1A1AA" }}>
-                                A to-do list webapp where users can manage lists of tasks, sort tasks, and the user data is saved offline persisting even after revisiting the website later.
-                            </p>
-                            <Link href="professional/projects/react/webapps/todolist"
-                                style={{
-                                    color: "#F4F4F5",
-                                }}>
-                                Learn more
-                            </Link>
-                        </div>
-                    </div>
-                    <div>
-                    </div>
-                </section>
+                <PorjectsShowcase></PorjectsShowcase>
             </article >
 
 
@@ -261,7 +178,6 @@ export default function Page() {
                             </div>
                         </section>
 
-                        <HalftonePulse wave={halftonePulseWave}></HalftonePulse>
 
                         <div style={{
                             // width: "min-content",
