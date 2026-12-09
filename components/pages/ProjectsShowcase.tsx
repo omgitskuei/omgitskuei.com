@@ -49,7 +49,13 @@ export const PorjectsShowcase = ({
         date: string,
         category: string,
         version: string,
-        imgSrc?: string,
+        imgSrc: {
+            smallSrc: string,
+            mediumSrc: string,
+            largeSrc: string,
+            fileType: string,
+            fallbackSrc: string
+        },
         subtitle: string,
         title: string,
         description: string,
@@ -75,7 +81,8 @@ export const PorjectsShowcase = ({
             <section style={{
                 background: "#14161B",
                 padding: "0px",
-                display: "flex", flexDirection: "column", gap: "0px"
+                display: "flex", flexDirection: "column", gap: "0px",
+                maxWidth: "90vw"
             }}>
                 {/* First row */}
                 <div style={{
@@ -117,9 +124,15 @@ export const PorjectsShowcase = ({
                     display: "flex",
                     justifyContent: "center",
                 }}>
-                    {
-                        imgSrc && <MultiSrcImage fallbackSrc={imgSrc}></MultiSrcImage>
-                    }
+                    <MultiSrcImage
+                        multisizeSrc={{
+                            smallSrc: imgSrc.smallSrc,
+                            mediumSrc: imgSrc.mediumSrc,
+                            largeSrc: imgSrc.largeSrc,
+                            fileType: imgSrc.fileType,
+                        }}
+                        fallbackSrc={imgSrc.fallbackSrc}>
+                    </MultiSrcImage>
                 </div>
                 {/* Project details */}
                 <div style={{
@@ -239,7 +252,13 @@ export const PorjectsShowcase = ({
                     date={"2026"}
                     category={i18n.pages.home.projectsShowcase.react.webapps.calculator.category}
                     version={"1.0"}
-                    imgSrc={"/home/calculator_v1.gif"}
+                    imgSrc={{
+                        smallSrc: "/home/calculator_v1.gif",
+                        mediumSrc: "/home/calculator_v1.gif",
+                        largeSrc: "/home/calculator_v1.gif",
+                        fileType: "image/gif",
+                        fallbackSrc: "/home/calculator_v1.gif",
+                    }}
                     subtitle={i18n.pages.home.projectsShowcase.react.webapps.calculator.subtitle}
                     title={i18n.pages.home.projectsShowcase.react.webapps.calculator.title}
                     description={i18n.pages.home.projectsShowcase.react.webapps.calculator.description}
@@ -252,7 +271,13 @@ export const PorjectsShowcase = ({
                     date={"2026"}
                     category={i18n.pages.home.projectsShowcase.react.webapps.diceroll.category}
                     version={"1.0"}
-                    imgSrc={"/home/diceroll_v1.gif"}
+                    imgSrc={{
+                        smallSrc: "/home/diceroll_v1.gif",
+                        mediumSrc: "/home/diceroll_v1.gif",
+                        largeSrc: "/home/diceroll_v1.gif",
+                        fileType: "image/gif",
+                        fallbackSrc: "/home/diceroll_v1.gif",
+                    }}
                     subtitle={i18n.pages.home.projectsShowcase.react.webapps.diceroll.subtitle}
                     title={i18n.pages.home.projectsShowcase.react.webapps.diceroll.title}
                     description={i18n.pages.home.projectsShowcase.react.webapps.diceroll.description}
@@ -265,7 +290,13 @@ export const PorjectsShowcase = ({
                     date={"2026"}
                     category={i18n.pages.home.projectsShowcase.react.webapps.terminal.category}
                     version={"1.0"}
-                    imgSrc={"/imgs/companies/dofe-logo.png"}
+                    imgSrc={{
+                        smallSrc: "/home/terminal_v1_small.gif",
+                        mediumSrc: "/home/terminal_v1_medium.gif",
+                        largeSrc: "/home/terminal_v1.gif",
+                        fileType: "image/gif",
+                        fallbackSrc: "/home/terminal_v1.gif",
+                    }}
                     subtitle={i18n.pages.home.projectsShowcase.react.webapps.terminal.subtitle}
                     title={i18n.pages.home.projectsShowcase.react.webapps.terminal.title}
                     description={i18n.pages.home.projectsShowcase.react.webapps.terminal.description}
@@ -278,7 +309,13 @@ export const PorjectsShowcase = ({
                     date={"2026"}
                     category={i18n.pages.home.projectsShowcase.react.webapps.tictactoe.category}
                     version={"1.0"}
-                    imgSrc={"/home/tictactoe_v1.gif"}
+                    imgSrc={{
+                        smallSrc: "/home/tictactoe_v1.gif",
+                        mediumSrc: "/home/tictactoe_v1.gif",
+                        largeSrc: "/home/tictactoe_v1.gif",
+                        fileType: "image/gif",
+                        fallbackSrc: "/home/tictactoe_v1.gif",
+                    }}
                     subtitle={i18n.pages.home.projectsShowcase.react.webapps.tictactoe.subtitle}
                     title={i18n.pages.home.projectsShowcase.react.webapps.tictactoe.title}
                     description={i18n.pages.home.projectsShowcase.react.webapps.tictactoe.description}
@@ -291,7 +328,13 @@ export const PorjectsShowcase = ({
                     date={"2026"}
                     category={i18n.pages.home.projectsShowcase.react.webapps.todolist.category}
                     version={"1.0"}
-                    imgSrc={"/imgs/companies/dofe-logo.png"}
+                    imgSrc={{
+                        smallSrc: "/home/todolist_v1.gif",
+                        mediumSrc: "/home/todolist_v1.gif",
+                        largeSrc: "/home/todolist_v1.gif",
+                        fileType: "image/gif",
+                        fallbackSrc: "/home/todolist_v1.gif",
+                    }}
                     subtitle={i18n.pages.home.projectsShowcase.react.webapps.todolist.subtitle}
                     title={i18n.pages.home.projectsShowcase.react.webapps.todolist.title}
                     description={i18n.pages.home.projectsShowcase.react.webapps.todolist.description}
