@@ -14,6 +14,7 @@ export default function Page() {
     return (
         <>
             <article style={{ minHeight: "100vh", backgroundColor: "#0B0F0C", color: "#F4F4F5" }}>
+                {/* Hero */}
                 <section style={{
                     position: "relative",
                     minHeight: "75vh",
@@ -146,7 +147,7 @@ export default function Page() {
                         </div>
                     </div>
                 </section>
-
+                {/* Projects Showcase */}
                 <PorjectsShowcase></PorjectsShowcase>
             </article >
 
