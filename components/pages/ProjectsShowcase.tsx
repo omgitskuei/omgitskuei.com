@@ -329,7 +329,7 @@ export const PorjectsShowcase = ({
                     category={i18n.pages.home.projectsShowcase.react.webapps.todolist.category}
                     version={"1.0"}
                     imgSrc={{
-                        smallSrc: "/home/todolist_v1.gif",
+                        smallSrc: "/home/todolist_v1_small.gif",
                         mediumSrc: "/home/todolist_v1.gif",
                         largeSrc: "/home/todolist_v1.gif",
                         fileType: "image/gif",
