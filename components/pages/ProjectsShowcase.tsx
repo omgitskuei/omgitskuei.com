@@ -13,17 +13,7 @@ const inter = Inter({
     subsets: ["latin"]
 });
 
-export const ProjectsShowcase = ({
-    // exampleFunction,
-    // string = "false",
-    // bool = false,
-    // children
-}: {
-        // exampleFunction: Function,
-        // string?: string,
-        // bool?: boolean,
-        // children: JSX.Element[] | JSX.Element
-    }) => {
+export const ProjectsShowcase = ({}: {}) => {
 
     const { i18n } = useI18n();
     const [selectedTags, setSelectedTags] = useState<string[]>([]);
@@ -44,7 +34,6 @@ export const ProjectsShowcase = ({
         description,
         tags,
         hrefLink,
-
     }: {
         date: string,
         category: string,
@@ -240,7 +229,6 @@ export const ProjectsShowcase = ({
                 paddingBlock: "4rem",
             }}>
             <h2 style={{ fontSize: "1.5rem", fontWeight: 600, color: "#FFFFFF" }}>Projects</h2>
-
             <section style={{
                 display: "flex",
                 flexDirection: "column",
@@ -265,7 +253,6 @@ export const ProjectsShowcase = ({
                     tags={["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"]}
                     hrefLink={"professional/projects/react/webapps/calculator"}>
                 </ProjectCard>
-
                 {/* Dice Roll 2026 */}
                 <ProjectCard
                     date={"2026"}
@@ -284,7 +271,6 @@ export const ProjectsShowcase = ({
                     tags={["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"]}
                     hrefLink={"professional/projects/react/webapps/diceroll"}>
                 </ProjectCard>
-
                 {/* Terminal (2026) */}
                 <ProjectCard
                     date={"2026"}
@@ -303,7 +289,6 @@ export const ProjectsShowcase = ({
                     tags={["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"]}
                     hrefLink={"professional/projects/react/webapps/terminal"}>
                 </ProjectCard>
-
                 {/* Tic tac toe (2026) */}
                 <ProjectCard
                     date={"2026"}
@@ -322,7 +307,6 @@ export const ProjectsShowcase = ({
                     tags={["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"]}
                     hrefLink={"professional/projects/react/webapps/tictactoe"}>
                 </ProjectCard>
-
                 {/* To-do list (2026) */}
                 <ProjectCard
                     date={"2026"}
