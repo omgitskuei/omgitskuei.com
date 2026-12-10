@@ -216,11 +216,12 @@ export const PorjectsShowcase = ({
                             color: categoryColor,
                             fontSize: "1.2rem"
                         }}>
-                            Inspect build
+                            {i18n.projectsShowcase.inspectBuild}
                         </span>
                         <span style={{
                             color: categoryColor,
-                            fontSize: "1.2rem"
+                            fontSize: "1.2rem",
+                            fontWeight: "bolder"
                         }}>
                             ↗
                         </span>

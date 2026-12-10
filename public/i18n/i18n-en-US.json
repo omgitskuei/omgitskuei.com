@@ -18,6 +18,9 @@
         "scope": "Scope",
         "limitations": "Limitations"
     },
+    "projectsShowcase": {
+        "inspectBuild": "Inspect Build"
+    },
     "pages": {
         "home": {
             "projectsShowcase": {

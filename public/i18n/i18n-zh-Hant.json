@@ -18,6 +18,9 @@
         "scope": "範圍",
         "limitations": "限制"
     },
+    "projectsShowcase": {
+        "inspectBuild": "檢視建置"
+    },
     "pages": {
         "home": {
             "projectsShowcase": {
