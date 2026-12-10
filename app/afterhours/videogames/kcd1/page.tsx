@@ -13,16 +13,16 @@ export default function Page() {
         <section style={{ width: "960px" }}>
             <Breadcrumbs items={[
                 {
-                    label: "Personal",
-                    href: "/personal"
+                    label: "After hours",
+                    href: "/afterhours"
                 },
                 {
                     label: "Video Games",
-                    href: "/personal/videogames"
+                    href: "/afterhours/videogames"
                 },
                 {
                     label: "Kingdom Come: Deliverance",
-                    href: "/personal/videogames/kcd1"
+                    href: "/afterhours/videogames/kcd1"
                 }
             ]}>
             </Breadcrumbs>

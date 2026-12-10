@@ -60,7 +60,7 @@ export default function Page() {
                     landmark sporting the unique combination of
                     'realistic singleplayer swordplay historical RPG'.`,
                 rating: 4,
-                href: "/personal/videogames/kcd1"
+                href: "/afterhours/videogames/kcd1"
             },
             {
                 name: "Escape from Duckov",
@@ -114,7 +114,7 @@ export default function Page() {
                     and that recovery is not a massive detraction from your freedom to enjoy the game how you want.
                     We may not see another extraction shooter that is as accessible as Escape from Duckov for most players in a while.`,
                 rating: 5,
-                href: "/personal/videogames/escape-from-duckov"
+                href: "/afterhours/videogames/escapefromduckov"
             }
         ];
 
@@ -152,15 +152,16 @@ export default function Page() {
         <section style={{ width: "960px" }}>
             <Breadcrumbs items={[
                 {
-                    label: "Personal",
-                    href: "/personal"
+                    label: "After hours",
+                    href: "/afterhours"
                 },
                 {
                     label: "Video Games",
-                    href: "/personal/videogames"
+                    href: "/afterhours/videogames"
                 }
             ]}>
             </Breadcrumbs>
+
 
             <section style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
 

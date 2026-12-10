@@ -35,120 +35,152 @@ export default function Page() {
                         zIndex: 1,
                         marginInline: "auto",
                         display: "flex",
-                        minHeight: "75vh",
-                        minWidth: "80vw",
                         flexDirection: "column",
                         justifyContent: "space-between",
+                        gap: "0.7rem",
+                        minHeight: "75vh",
+                        minWidth: "80vw",
                         paddingInline: "1.5rem",
                         paddingBlock: "3rem",
                         // border: "1px red solid"
                     }}>
+                        {/* FAQ navigation */}
                         <header style={{
                             display: "flex",
                             alignItems: "center",
-                            justifyContent: "space-between",
+                            justifyContent: "right",
                         }}>
-                            <span style={{
-                                fontFamily: "monospace",
-                                fontSize: "0.875rem",
-                                letterSpacing: "0.08em",
-                                color: "#6EE7B7",
+                            <nav style={{
+                                display: "flex", gap: "1.2rem",
+                                backgroundColor: "#0B0F0C",
+                                padding: "5px 10px",
                             }}>
-                                DEV_LAB // SHOWCASE
-                            </span>
-                            <nav style={{ display: "flex", gap: "1.5rem", fontSize: "0.875rem", color: "#D4D4D8" }}>
-                                <a href="#projects" style={{ color: "inherit", textDecoration: "none" }}>
-                                    Projects
-                                </a>
-                                <Link href="/terminal" style={{ color: "inherit", textDecoration: "none" }}>
-                                    Terminal
+                                <Link href="/professional/contact" style={{ fontSize: "0.9rem", color: "white", }}>
+                                    Professional
+                                </Link>
+                                <Link href="/afterhours" style={{ fontSize: "0.9rem", color: "white", }}>
+                                    <i>After-hours</i>
                                 </Link>
                             </nav>
                         </header>
+                        <br />
 
-                        <div
-                            style={{
+                        <div style={{
                                 marginBlock: "auto",
-                                maxWidth: "42rem",
+                            maxWidth: "60rem",
+                            padding: "2rem",
+                            backgroundColor: "rgba(11, 15, 12, 0.75)",
+                            backdropFilter: "blur(3px)",
                                 borderRadius: "1rem",
                                 border: "none",
-                                backgroundColor: "rgba(11, 15, 12, 0.75)",
-                                padding: "2rem",
-                                backdropFilter: "blur(3px)",
-                            }}
-                        >
-                            <p
-                                style={{
+                            // border: "1px solid red",
+                        }}>
+                            <p style={{
                                     marginBottom: "0.5rem",
                                     fontFamily: "monospace",
                                     fontSize: "0.75rem",
                                     textTransform: "uppercase",
                                     letterSpacing: "0.1em",
                                     color: "rgba(110, 231, 183, 0.9)",
-                                }}
-                            >
-                                React • TypeScript • i18n
+                            }}>
+                                <Clock></Clock>
                             </p>
-                            <h1
-                                style={{
-                                    fontSize: "2.5rem",
+                            <h1 style={{
+                                fontSize: "2rem",
                                     fontWeight: 600,
-                                    lineHeight: 1.15,
+                                // lineHeight: 1.15,
                                     letterSpacing: "-0.025em",
                                     color: "#FFFFFF",
-                                }}
-                            >
-                                Interactive utilities &amp; tactile UI experiments.
+                            }}>
+                                {`[ FULLSTACK ENGINEER • KUEI-FENG TUNG (CHRIS) ]`}
                             </h1>
-                            <p
-                                style={{
+                            <p style={{
                                     marginTop: "1rem",
                                     fontSize: "1rem",
                                     lineHeight: 1.625,
                                     color: "#D4D4D8",
-                                }}
-                            >
-                                A collection of focused web tools—from a command terminal and task list to
-                                classic games—backed by a custom 30 FPS canvas halftone field.
+                            }}>
+                                Full-stack software engineer with deep <span style={{ color: "#6ee7b7e6", fontWeight: "800" }}>Fintech</span> experience,
+                                building secure, high-uptime systems using <span style={{ color: "#6ee7b7e6", fontWeight: "800" }}>Spring</span>, <span style={{ color: "#6ee7b7e6", fontWeight: "800" }}>Next.js</span>, <span style={{ color: "#6ee7b7e6", fontWeight: "800" }}>SQL</span>, and <span style={{ color: "#6ee7b7e6", fontWeight: "800" }}>React</span>.
+                                I partner with <span style={{ color: "#6ee7b7e6", fontWeight: "800" }}>global and local Agile teams</span> to ship scalable, maintainable software. <br />
+                                Let’s connect.
                             </p>
                             <div style={{ marginTop: "1.5rem", display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
-                                <a
-                                    href="#projects"
+
+                                <Link href="/professional"
                                     style={{
                                         borderRadius: "0.5rem",
-                                        backgroundColor: "#7DF08A",
+                                        backgroundColor: "#75ff85",
                                         paddingInline: "1rem",
                                         paddingBlock: "0.625rem",
                                         fontSize: "0.875rem",
-                                        fontWeight: 500,
+                                        // fontWeight: 800,
                                         color: "#0B0F0C",
-                                        textDecoration: "none",
-                                    }}
-                                >
-                                    Browse Projects
-                                </a>
-                                <Link
-                                    href="/tictactoe"
+                                        textAlign: "center",
+                                    }}>
+                                    _about
+                                </Link>
+                                <Link href="/professional/projects"
                                     style={{
                                         borderRadius: "0.5rem",
-                                        border: "1px solid #3F3F46",
-                                        backgroundColor: "rgba(24, 24, 27, 0.8)",
+                                        backgroundColor: "#faf172",
                                         paddingInline: "1rem",
                                         paddingBlock: "0.625rem",
                                         fontSize: "0.875rem",
-                                        fontWeight: 500,
-                                        color: "#F4F4F5",
-                                        textDecoration: "none",
-                                    }}
-                                >
-                                    Play Tic-Tac-Toe
+                                        // fontWeight: 800,
+                                        color: "#0B0F0C",
+                                        textAlign: "center",
+                                    }}>
+                                    _projects
+                                </Link>
+                                <Link href="/professional/resume"
+                                    style={{
+                                        borderRadius: "0.5rem",
+                                        backgroundColor: "#fdad6b",
+                                        paddingInline: "1rem",
+                                        paddingBlock: "0.625rem",
+                                        fontSize: "0.875rem",
+                                        // fontWeight: 800,
+                                        color: "#0B0F0C",
+                                        textAlign: "center",
+                                    }}>
+                                    _resume
+                                </Link>
+                                <Link href="/professional/contact"
+                                    style={{
+                                        borderRadius: "0.5rem",
+                                        backgroundColor: "#6eedfd",
+                                        paddingInline: "1rem",
+                                        paddingBlock: "0.625rem",
+                                        fontSize: "0.875rem",
+                                        // fontWeight: 800,
+                                        color: "#0B0F0C",
+                                        textAlign: "center",
+                                    }}>
+                                    _contact
+                                </Link>
+                                <Link href="https://github.com/omgitskuei"
+                                    style={{
+                                        borderRadius: "0.5rem",
+                                        backgroundColor: "#f479ff",
+                                        paddingInline: "1rem",
+                                        paddingBlock: "0.625rem",
+                                        fontSize: "0.875rem",
+                                        color: "#0B0F0C",
+                                        // padding: "0.7rem 1rem",
+                                        // display: "flex", justifyContent: "space-between", alignItems: "center",
+                                        // textTransform: "uppercase",
+                                    }}>
+                                    _github ↗
                                 </Link>
                             </div>
                         </div>
                     </div>
                 </section>
+                <hr />
                 {/* Projects Showcase */}
                 <ProjectsShowcase></ProjectsShowcase>
+                {/* TODO - add See all ^ */}
             </article >
 
 
