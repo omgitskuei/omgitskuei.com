@@ -13,7 +13,7 @@ const inter = Inter({
     subsets: ["latin"]
 });
 
-export const PorjectsShowcase = ({
+export const ProjectsShowcase = ({
     // exampleFunction,
     // string = "false",
     // bool = false,
@@ -238,16 +238,15 @@ export const PorjectsShowcase = ({
                 maxWidth: "72rem",
                 paddingInline: "1.5rem",
                 paddingBlock: "4rem",
-
             }}>
             <h2 style={{ fontSize: "1.5rem", fontWeight: 600, color: "#FFFFFF" }}>Projects</h2>
 
-            <div style={{
+            <section style={{
                 display: "flex",
                 flexDirection: "column",
                 gap: "1rem",
             }}>
-                <h3>React Web webapps</h3>
+                <h3>React web apps</h3>
                 {/* Calculator 2026 */}
                 <ProjectCard
                     date={"2026"}
@@ -342,9 +341,7 @@ export const PorjectsShowcase = ({
                     tags={["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"]}
                     hrefLink={"professional/projects/react/webapps/todolist"}>
                 </ProjectCard>
-            </div>
-            <div>
-            </div>
+            </section>
         </section>
     )
 }

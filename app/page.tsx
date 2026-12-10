@@ -5,7 +5,7 @@ import { Clock } from "@/components/Clock";
 import { HalftonePulse, PulsePreset } from "@/components/HalftonePulse";
 import Link from "next/link";
 import Image from "next/image";
-import { PorjectsShowcase } from "@/components/pages/ProjectsShowcase";
+import { ProjectsShowcase } from "@/components/pages/ProjectsShowcase";
 
 export default function Page() {
 
@@ -148,7 +148,7 @@ export default function Page() {
                     </div>
                 </section>
                 {/* Projects Showcase */}
-                <PorjectsShowcase></PorjectsShowcase>
+                <ProjectsShowcase></ProjectsShowcase>
             </article >
 
 
