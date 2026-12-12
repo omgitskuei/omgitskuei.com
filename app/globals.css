@@ -259,3 +259,7 @@ dialog {
 .language-dialog-close-btn:hover {
   color: #7DF08A;
 }
+
+ul {
+    list-style-position: inside;
+}
