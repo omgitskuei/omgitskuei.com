@@ -6,6 +6,7 @@ import { HalftonePulse, PulsePreset } from "@/components/HalftonePulse";
 import Link from "next/link";
 import Image from "next/image";
 import { ProjectsShowcase } from "@/components/pages/ProjectsShowcase";
+import { Marquee } from "@/components/pages/Marquee";
 
 export default function Page() {
 
@@ -14,6 +15,7 @@ export default function Page() {
     return (
         <>
             <article style={{ minHeight: "100vh", backgroundColor: "#0B0F0C", color: "#F4F4F5" }}>
+
                 {/* Hero */}
                 <section style={{
                     position: "relative",
@@ -66,39 +68,39 @@ export default function Page() {
                         <br />
 
                         <div style={{
-                                marginBlock: "auto",
+                            marginBlock: "auto",
                             maxWidth: "60rem",
                             padding: "2rem",
                             backgroundColor: "rgba(11, 15, 12, 0.75)",
                             backdropFilter: "blur(3px)",
-                                borderRadius: "1rem",
-                                border: "none",
+                            borderRadius: "1rem",
+                            border: "none",
                             // border: "1px solid red",
                         }}>
                             <p style={{
-                                    marginBottom: "0.5rem",
-                                    fontFamily: "monospace",
-                                    fontSize: "0.75rem",
-                                    textTransform: "uppercase",
-                                    letterSpacing: "0.1em",
-                                    color: "rgba(110, 231, 183, 0.9)",
+                                marginBottom: "0.5rem",
+                                fontFamily: "monospace",
+                                fontSize: "0.75rem",
+                                textTransform: "uppercase",
+                                letterSpacing: "0.1em",
+                                color: "rgba(110, 231, 183, 0.9)",
                             }}>
                                 <Clock></Clock>
                             </p>
                             <h1 style={{
                                 fontSize: "2rem",
-                                    fontWeight: 600,
+                                fontWeight: 600,
                                 // lineHeight: 1.15,
-                                    letterSpacing: "-0.025em",
-                                    color: "#FFFFFF",
+                                letterSpacing: "-0.025em",
+                                color: "#FFFFFF",
                             }}>
                                 {`[ FULLSTACK ENGINEER • KUEI-FENG TUNG (CHRIS) ]`}
                             </h1>
                             <p style={{
-                                    marginTop: "1rem",
-                                    fontSize: "1rem",
-                                    lineHeight: 1.625,
-                                    color: "#D4D4D8",
+                                marginTop: "1rem",
+                                fontSize: "1rem",
+                                lineHeight: 1.625,
+                                color: "#D4D4D8",
                             }}>
                                 Full-stack software engineer with deep <span style={{ color: "#6ee7b7e6", fontWeight: "800" }}>Fintech</span> experience,
                                 building secure, high-uptime systems using <span style={{ color: "#6ee7b7e6", fontWeight: "800" }}>Spring</span>, <span style={{ color: "#6ee7b7e6", fontWeight: "800" }}>Next.js</span>, <span style={{ color: "#6ee7b7e6", fontWeight: "800" }}>SQL</span>, and <span style={{ color: "#6ee7b7e6", fontWeight: "800" }}>React</span>.
@@ -106,7 +108,6 @@ export default function Page() {
                                 Let’s connect.
                             </p>
                             <div style={{ marginTop: "1.5rem", display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
-
                                 <Link href="/professional"
                                     style={{
                                         borderRadius: "0.5rem",
@@ -175,6 +176,116 @@ export default function Page() {
                                 </Link>
                             </div>
                         </div>
+                    </div>
+                </section>
+                <hr />
+                {/* Tech Stack Marquee and Details */}
+                <section style={{
+                    background: "#14161B",
+                    padding: "0px",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "1rem",
+                    maxWidth: "90vw",
+                    alignItems: "center",
+                    paddingTop: "1rem",
+                    paddingBottom: "1rem",
+                }}>
+                    <h2>Tech Stack</h2>
+                    {/* Marquee */}
+                    <Marquee></Marquee>
+                    {/* Details */}
+                    <div>
+                        <h3>Database</h3>
+                        <div>
+                            <ul style={{
+                                listStylePosition: "inside",
+                            }}>
+                                <li>SQL</li>
+                                <li>Neon</li>
+                                <li>Postgres</li>
+                                <li>SQLite</li>
+                                <li>Stored Procedure</li>
+                                <li>IBM Db2</li>
+                                <li>Informix</li>
+                                <li>H2</li>
+                                <li>ElasticSearch</li>
+                                <li>Microsoft SQL Server</li>
+                                <li>T-SQL</li>
+                            </ul>
+                        </div>
+                        <br />
+                        <h3>Concept</h3>
+                        <div>
+                            <ul>
+                                <li>RESTful API</li>
+                            </ul>
+                        </div>
+                        <br />
+                        <h3>Frontend</h3>
+                        <div>
+                            <ul>
+                                <li>HTML</li>
+                                <li>CSS</li>
+                                <li>JavaScript</li>
+                                <li>TypeScript</li>
+                                <li>React 19</li>
+                                <li>Next.js 15, App Router</li>
+                                <li>LocalStorage API</li>
+                                <li>Vue 3</li>
+                                <li>Google Material UI (MUI)</li>
+                                <li>JSP</li>
+                                <li>JSTL</li>
+                                <li>EL</li>
+                                <li>Thymeleaf</li>
+                                <li>Vue 2</li>
+                                <li>Bootstrap</li>
+                                <li>jQuery</li>
+                                <li>Prototype JS</li>
+                                <li>Cookies</li>
+                            </ul>
+                        </div>
+                        <br />
+                        <h3>Backend</h3>
+                        <div>
+                            <ul>
+                                <li>Express.js</li>
+                                <li>Node.js</li>
+                                <li>Fetch API</li>
+                                <li>Java 16</li>
+                                <li>Spring Boot</li>
+                                <li>Spring Security</li>
+                                <li>Spring Data JPA</li>
+                                <li>Spring gRPC</li>
+                                <li>Spring Actuator</li>
+                                <li>SpringDoc OpenAPI</li>
+                                <li>gRPC</li>
+                                <li>Apollo GraphQL</li>
+                                <li>Java 8</li>
+                                <li>Spring MVC</li>
+                                <li>Swagger UI</li>
+                                <li>AJAX</li>
+                            </ul>
+                        </div>
+                        <br />
+                        <h3>Tooling</h3>
+                        <div>
+                            <ul>
+                                <li>Vite</li>
+                                <li>npm</li>
+                                <li>nvm</li>
+                                <li>VSCode</li>
+                                <li>Spring Tools for Eclipse</li>
+                                <li>JUnit</li>
+                                <li>Intellij (Community)</li>
+                                <li>Selenium</li>
+                                <li>Maven</li>
+                                <li>Ant</li>
+                                <li>Eclipse</li>
+                            </ul>
+                        </div>
+                        <br />
+                        And more!
                     </div>
                 </section>
                 <hr />

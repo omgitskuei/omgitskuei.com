@@ -23,6 +23,14 @@
     },
     "pages": {
         "home": {
+            "marquee": {
+                "categories": "分类",
+                "database": "数据库",
+                "concept": "概念",
+                "frontend": "前端",
+                "backend": "后端",
+                "tooling": "工具"
+            },
             "projectsShowcase": {
                 "react": {
                     "webapps": {

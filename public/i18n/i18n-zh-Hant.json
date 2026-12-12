@@ -23,6 +23,14 @@
     },
     "pages": {
         "home": {
+            "marquee": {
+                "categories": "分類",
+                "database": "資料庫",
+                "concept": "概念",
+                "frontend": "前端",
+                "backend": "後端",
+                "tooling": "工具"
+            },
             "projectsShowcase": {
                 "react": {
                     "webapps": {

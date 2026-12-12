@@ -23,6 +23,14 @@
     },
     "pages": {
         "home": {
+            "marquee": {
+                "categories": "Categories",
+                "database": "Database",
+                "concept": "Concept",
+                "frontend": "Frontend",
+                "backend": "Backend",
+                "tooling": "Tooling"
+            },
             "projectsShowcase": {
                 "react": {
                     "webapps": {
