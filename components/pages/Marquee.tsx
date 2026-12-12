@@ -187,8 +187,6 @@ export function Marquee({
         return () => window.clearInterval(timer);
     }, [coloredStream, visibleChars, speed, paused]);
 
-    const rootClassName = [styles.marquee, className].filter(Boolean).join(" ");
-
     return (
         <div style={{
             width: "100%",
@@ -227,8 +225,7 @@ export function Marquee({
                         fontWeight: 500,
                     }}
                         onClick={(btn) => {
-                            alert(CATEGORY_META.database.label + " show the relevant expandible box section below - TODO");
-                            // TODO
+                            // TODO expand or highlight the Database section
                         }}>
                         <span aria-hidden="true"
                             style={{
@@ -253,8 +250,7 @@ export function Marquee({
                         fontWeight: 500,
                     }}
                         onClick={(btn) => {
-                            alert(CATEGORY_META.concept.label + " show the relevant expandible box section below - TODO");
-                            // TODO
+                            // TODO expand or highlight the Concept section
                         }}>
                         <span aria-hidden="true"
                             style={{
@@ -279,8 +275,7 @@ export function Marquee({
                         fontWeight: 500,
                     }}
                         onClick={(btn) => {
-                            alert(CATEGORY_META.frontend.label + " show the relevant expandible box section below - TODO");
-                            // TODO
+                            // TODO expand or highlight the Frontend section
                         }}>
                         <span aria-hidden="true"
                             style={{
@@ -305,8 +300,7 @@ export function Marquee({
                         fontWeight: 500,
                     }}
                         onClick={(btn) => {
-                            alert(CATEGORY_META.backend.label + " show the relevant expandible box section below - TODO");
-                            // TODO
+                            // TODO expand or highlight the Backend section
                         }}>
                         <span aria-hidden="true"
                             style={{
@@ -331,8 +325,7 @@ export function Marquee({
                         fontWeight: 500,
                     }}
                         onClick={(btn) => {
-                            alert(CATEGORY_META.tooling.label + " show the relevant expandible box section below - TODO");
-                            // TODO
+                            // TODO expand or highlight the Tooling section
                         }}>
                         <span aria-hidden="true"
                             style={{
@@ -344,8 +337,6 @@ export function Marquee({
                         </span>
                         {i18n.pages.home.marquee.tooling}
                     </button>
-
-
                 </div>
                 {/* Speed controls panel */}
                 <div role="group"
@@ -355,36 +346,36 @@ export function Marquee({
                         alignItems: "center",
                         gap: "0.35rem",
                     }}>
-                    <span style={{ opacity: 0.75, marginRight: "0.25rem" }}>Speed</span>
-                    {(["slow", "normal", "fast"] as SpeedPreset[]).map((preset) => {
-                        const active = speed === preset && !paused;
-                        return (
-                            <button
-                                key={preset}
-                                type="button"
-                                onClick={() => {
-                                    setPaused(false);
-                                    setSpeed(preset);
-                                }}
-                                aria-pressed={active}
-                                style={{
-                                    padding: "0.25rem 0.6rem",
-                                    borderRadius: "0.375rem",
-                                    border: active
-                                        ? "1px solid currentColor"
-                                        : "1px solid rgba(255, 255, 255, 0.2)",
-                                    backgroundColor: active
-                                        ? "rgba(255, 255, 255, 0.14)"
-                                        : "transparent",
-                                    color: "inherit",
-                                    cursor: "pointer",
-                                    textTransform: "capitalize",
-                                }}
-                            >
-                                {preset}
-                            </button>
-                        );
-                    })}
+                    <span style={{ opacity: 0.75, marginRight: "0.25rem" }}>Speed:</span>
+                    {
+                        (["slow", "normal", "fast"] as SpeedPreset[]).map((speedPreset) => {
+                            const active = speed === speedPreset && !paused;
+                            return (
+                                <button key={speedPreset}
+                                    type="button"
+                                    onClick={() => {
+                                        setPaused(false);
+                                        setSpeed(speedPreset);
+                                    }}
+                                    aria-pressed={active}
+                                    style={{
+                                        padding: "0.25rem 0.6rem",
+                                        borderRadius: "0.375rem",
+                                        border: active
+                                            ? "1px solid currentColor"
+                                            : "1px solid rgba(255, 255, 255, 0.2)",
+                                        backgroundColor: active
+                                            ? "rgba(255, 255, 255, 0.14)"
+                                            : "transparent",
+                                        color: "inherit",
+                                        cursor: "pointer",
+                                        textTransform: "capitalize",
+                                    }}>
+                                    {speedPreset}
+                                </button>
+                            );
+                        })
+                    }
                     <button
                         type="button"
                         onClick={() => setPaused((prev) => !prev)}
@@ -434,19 +425,22 @@ export function Marquee({
                     }}>
                     M
                 </span>
+                {/* TODO change this into button, but no longer create a span per character, instead creating a button per word (not including the separators) */}
                 <span style={{
                     display: "inline-block",
                     whiteSpace: "pre",
                 }}>
-                    {displayedChars.map((entry, idx) => (
-                        <span key={idx}
-                            style={{
-                                color: entry.color,
-                                fontFamily: "monospace"
-                            }}>
-                            {entry.char}
-                        </span>
-                    ))}
+                    {
+                        displayedChars.map((entry, idx) => (
+                            <span key={idx}
+                                style={{
+                                    color: entry.color,
+                                    fontFamily: "monospace"
+                                }}>
+                                {entry.char}
+                            </span>
+                        ))
+                    }
                 </span>
             </div>
         </div>
