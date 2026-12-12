@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Roboto, Nabla } from "next/font/google";
+// import { Inter, Roboto, Nabla } from "next/font/google";
 import styles from "./page.module.css";
 import '@/app/globals.css'
 import Link from "next/link";
@@ -8,17 +8,17 @@ import { Navbar } from "@/components/Navbar";
 import { LanguagePreferencesDialog } from "@/components/i18n/LanguagePreferencesDialog";
 import { I18nProvider } from "@/components/Providers/I18nProvider";
 
-const inter = Inter({
-    subsets: ["latin"]
-});
-const nabla = Nabla({
-    weight: "400",
-    subsets: ["latin"]
-});
-const roboto = Roboto({
-    weight: '400',
-    subsets: ['latin'],
-});
+// const inter = Inter({
+//     subsets: ["latin"]
+// });
+// const nabla = Nabla({
+//     weight: "400",
+//     subsets: ["latin"]
+// });
+// const roboto = Roboto({
+//     weight: '400',
+//     subsets: ['latin'],
+// });
 
 export const metadata: Metadata = {
     title: "omgitsKuei",
