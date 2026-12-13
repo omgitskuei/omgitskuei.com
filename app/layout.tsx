@@ -48,18 +48,6 @@ export default function RootLayout({
                             width: "99vw",
                             // border: "1px solid blue"
                         }}>
-                            <aside>
-                                {/* ├─ Page ONe
-                            └─ Page Two
-                            <h2>OmgItsKuei</h2> */}
-
-                                {/* Language switch */}
-                                <LanguagePreferencesDialog options={[
-                                    { value: "en-US", label: "English (US)" },
-                                    { value: "zh-Hant", label: "繁体中文" },
-                                    { value: "zh-Hans", label: "简体中文" }
-                                ]} />
-                            </aside>
                             {children}
                         </section>
                     </main>

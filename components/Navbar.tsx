@@ -4,6 +4,7 @@ import { Nabla, Roboto } from "next/font/google"
 import Image from "next/image"
 import Link from "next/link"
 import { useState } from "react";
+import { LanguagePreferencesDialog } from "./i18n/LanguagePreferencesDialog";
 
 const nabla = Nabla({
     weight: "400",
@@ -15,11 +16,12 @@ const roboto = Roboto({
 });
 
 const Style: { [key: string]: React.CSSProperties } = {
-    navbarItem: { 
-        display: "flex", 
-        justifyContent: "center", 
-        alignItems: "center", 
-        gap: "5px" }
+    navbarItem: {
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        gap: "5px"
+    }
 }
 
 export const Navbar = ({ }: {}) => {
@@ -58,7 +60,7 @@ export const Navbar = ({ }: {}) => {
             alignItems: "center",
             position: "fixed",
             width: "100%",
-            height: "70px",
+            height: "3rem",
             zIndex: "10",
             background: "linear-gradient(to bottom, rgba(var(--themeColor1), 0.1), rgba(var(--callout-rgb), 0.1))",
             borderRadius: "0px",
@@ -71,86 +73,26 @@ export const Navbar = ({ }: {}) => {
             inset: "0 0 auto",
         }}>
             {/* Logo */}
-            <Link href="/">
-                <Image src={"/imgs/logo/icon_website_black.png"} alt={"Notes"} width={100} height={70} style={{ background: "rgb(50, 205, 50)" }}></Image>
-            </Link>
-
-            <div style={{ display: "flex", alignItems: "center" }}>
-
-
-                {/* Nav */}
-                {
-                    !showNav ?
-                        <button
-                            style={{
-                                display: "flex",
-                                justifyContent: "center",
-                                alignItems: "center",
-                                background: "none",
-                                border: "none"
-                            }}
-                            onClick={() => {
-                                setShowSettings(false);
-                                setShowNav(true);
-                            }
-                            }>
-                            <Image src={"/imgs/ui/hamburger-menu.svg"} alt={"Nav menu"}
-                                width={50} height={50}
-                                style={{ filter: "var(--button_filter)" }}>
-                            </Image>
-                        </button>
-                        :
-                        <div style={{ display: "flex", gap: "20px" }}>
-                            {/* <NavbarItem hrefLink={"/professional/resume"} imgSrc={"/imgs/ui/graduate-cap.svg"} label={"Resume"}>
-                            </NavbarItem> */}
-                            <NavbarItem hrefLink={"/portfolio"} imgSrc={"/imgs/ui/medal.svg"} label={"Portfolio"}>
-                            </NavbarItem>
-                            <NavbarItem hrefLink={"/notes"} imgSrc={"/imgs/ui/inspiration.svg"} label={"Notes"}>
-                            </NavbarItem>
-                            {/* <NavbarItem hrefLink={"/blog"} imgSrc={"/imgs/ui/chat-bubble.svg"} label={"Blog"}>
-                            </NavbarItem> */}
-                            <NavbarItem hrefLink={"/about"} imgSrc={"/imgs/ui/magnifying-glass.svg"} label={"About"}>
-                            </NavbarItem>
-                            {/* <NavbarItem hrefLink={"/professional/contact"} imgSrc={"/imgs/ui/envelope.svg"} label={"Contact"}>
-                            </NavbarItem> */}
-                        </div>
-                }
-
-                {/* Divider */}
-                <div style={{ width: "4px", background: 'lime', height: "50px", marginLeft: "40px", marginRight: "40px", filter: "var(--button_filter)" }}></div>
-
-                {/* Settings */}
-                {
-                    !showSettings ?
-                        <button
-                            style={{
-                                display: "flex",
-                                justifyContent: "center",
-                                alignItems: "center",
-                                background: "none",
-                                border: "none"
-                            }}
-                            onClick={() => {
-                                setShowSettings(true);
-                                setShowNav(false);
-                            }
-                            }>
-                            <Image src={"/imgs/ui/settings-knobs.svg"} alt={"Settings"}
-                                width={50} height={50}
-                                style={{ filter: "var(--button_filter)" }}>
-                            </Image>
-                        </button>
-                        :
-                        <div style={{ display: "flex", gap: "20px" }}>
-                            <NavbarItem hrefLink={"/settings#language"} imgSrc={"/imgs/ui/wireframe-globe.svg"} label={"Language"}>
-                            </NavbarItem>
-                            <NavbarItem hrefLink={"/settings#theme"} imgSrc={"/imgs/ui/moon.svg"} label={"Theme"}>
-                            </NavbarItem>
-                        </div>
-                }
+            {/* <Link href="/" style={{ color: "black", backgroundColor: "lightgrey", marginLeft: "20px", padding: "10px 7px" }}> */}
+                {/* <Image src={"/imgs/logo/icon_website_black.png"} alt={"Notes"} width={100} height={70} style={{ background: "rgb(50, 205, 50)" }}></Image> */}
+                {/* Kuei-Feng Tung */}
+            {/* </Link> */}
+            <div></div>
 
 
-            </div>
+            {/* Language switch */}
+            <LanguagePreferencesDialog options={[
+                { value: "en-US", label: "English (US)" },
+                { value: "zh-Hant", label: "繁体中文" },
+                { value: "zh-Hans", label: "简体中文" }
+            ]}
+                languageButtonStyle={{
+                    background: "none",
+                    border: "none",
+                    color: `light-dark(#000000, #ffffff)`,
+                    // fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace'
+                }} />
+
         </nav>
     )
 }

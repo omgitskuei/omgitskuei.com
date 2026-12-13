@@ -61,7 +61,8 @@ export const LanguagePreferencesDialog = ({
     return (
         <div>
             {/* Button to open dialog */}
-            <button type="button" aria-controls={`${uid}-language-preferences-dialog`}
+            <button type="button"
+                aria-controls={`${uid}-language-preferences-dialog`}
                 aria-haspopup="dialog"
                 style={{
                     ...DEFAULT_BUTTON_STYLE,
@@ -72,7 +73,20 @@ export const LanguagePreferencesDialog = ({
                     setDraftLang(savedLang);
                     dialogRef.current?.showModal();
                 }}>
-                🌐 {i18n.languagePreferencesDialog.title}
+                <span style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    width: "1rem",
+                    height: "1rem",
+                    borderRadius: "50%",
+                    backgroundColor: "#393c42",
+                    lineHeight: 1,
+                }}>
+                    🌐
+                </span>
+                &nbsp;
+                {i18n.languagePreferencesDialog.title}
             </button>
 
             {/* Language Preference selection Dialog */}
@@ -173,7 +187,9 @@ export const LanguagePreferencesDialog = ({
                         border: "none",
                     }}>
                         {/* Instructions */}
-                        <legend>
+                        <legend style={{
+                            color: "white"
+                        }}>
                             {i18n.languagePreferencesDialog.instructions}
                         </legend>
                         {/* Language options */}
@@ -230,8 +246,9 @@ export const LanguagePreferencesDialog = ({
                                 height: "2.5rem",
                                 flexGrow: "1",
                                 fontSize: "1rem",
-                                backgroundColor: "#0B0F0C",
-                                borderRadius: "5px", border: "1px solid grey",
+                                background: "#0B0F0C",
+                                borderRadius: "5px",
+                                border: "1px solid grey",
                                 color: "white"
                             }}>
                             {i18n.languagePreferencesDialog.labelCancel}
