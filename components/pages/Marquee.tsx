@@ -19,10 +19,10 @@ const SPEED_MS: Record<SpeedPreset, number> = {
 
 const CATEGORY_META: Record<string, { label: string; color: string }> = {
     database: { label: "Database", color: "#74efff" },
-    concept: { label: "Concept", color: "#ffb477" },
-    frontend: { label: "Frontend", color: "#faf170" },
-    backend: { label: "Backend", color: "#77fd87" },
-    tooling: { label: "Tooling", color: "#ef7afa" },
+    frontend: { label: "Frontend", color: "#ffb477" },
+    backend: { label: "Backend", color: "#faf170" },
+    tooling: { label: "Tooling", color: "#77fd87" },
+    concept: { label: "Concept", color: "#ef7afa" },
 };
 
 const fullTechStack: TechStackItem[] = [
@@ -237,31 +237,6 @@ export function Marquee({
                         </span>
                         {i18n.pages.home.marquee.database}
                     </button>
-                    {/* Concept */}
-                    <button style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "0.35rem",
-                        padding: "0.2rem 0.6rem",
-                        borderRadius: "10px",
-                        border: `1px solid ${CATEGORY_META.concept.color}55`,
-                        backgroundColor: `${CATEGORY_META.concept.color}18`,
-                        color: `${CATEGORY_META.concept.color}`,
-                        fontWeight: 500,
-                    }}
-                        onClick={(btn) => {
-                            // TODO expand or highlight the Concept section
-                        }}>
-                        <span aria-hidden="true"
-                            style={{
-                                width: "0.45rem",
-                                height: "0.45rem",
-                                borderRadius: "50%",
-                                backgroundColor: `${CATEGORY_META.concept.color}`,
-                            }}>
-                        </span>
-                        {i18n.pages.home.marquee.concept}
-                    </button>
                     {/* Frontend */}
                     <button style={{
                         display: "flex",
@@ -336,6 +311,31 @@ export function Marquee({
                             }}>
                         </span>
                         {i18n.pages.home.marquee.tooling}
+                    </button>
+                    {/* Concept */}
+                    <button style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.35rem",
+                        padding: "0.2rem 0.6rem",
+                        borderRadius: "10px",
+                        border: `1px solid ${CATEGORY_META.concept.color}55`,
+                        backgroundColor: `${CATEGORY_META.concept.color}18`,
+                        color: `${CATEGORY_META.concept.color}`,
+                        fontWeight: 500,
+                    }}
+                        onClick={(btn) => {
+                            // TODO expand or highlight the Concept section
+                        }}>
+                        <span aria-hidden="true"
+                            style={{
+                                width: "0.45rem",
+                                height: "0.45rem",
+                                borderRadius: "50%",
+                                backgroundColor: `${CATEGORY_META.concept.color}`,
+                            }}>
+                        </span>
+                        {i18n.pages.home.marquee.concept}
                     </button>
                 </div>
                 {/* Speed controls panel */}

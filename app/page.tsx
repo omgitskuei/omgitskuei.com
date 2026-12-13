@@ -7,6 +7,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ProjectsShowcase } from "@/components/pages/ProjectsShowcase";
 import { Marquee } from "@/components/pages/Marquee";
+import { ExpandableBox } from "@/components/ExpandableBox";
 
 export default function Page() {
 
@@ -192,97 +193,109 @@ export default function Page() {
                     {/* Marquee */}
                     <Marquee></Marquee>
                     {/* Details */}
-                    <div>
-                        <h3>Database</h3>
-                        <div>
-                            <ul style={{
-                                listStylePosition: "inside",
-                            }}>
-                                <li>SQL</li>
-                                <li>Neon</li>
-                                <li>Postgres</li>
-                                <li>SQLite</li>
-                                <li>Stored Procedure</li>
-                                <li>IBM Db2</li>
-                                <li>Informix</li>
-                                <li>H2</li>
-                                <li>ElasticSearch</li>
-                                <li>Microsoft SQL Server</li>
-                                <li>T-SQL</li>
-                            </ul>
-                        </div>
+                    <div style={{
+                        width: "90%",
+                        // minWidth: "70%",
+                        // border: "red 1px solid"
+                    }}>
+                        <ExpandableBox header={"Database"}>
+                            <div>
+                                <ul style={{
+                                    listStylePosition: "inside",
+                                }}>
+                                    <li>SQL</li>
+                                    <li>Neon</li>
+                                    <li>Postgres</li>
+                                    <li>SQLite</li>
+                                    <li>Stored Procedure</li>
+                                    <li>IBM Db2</li>
+                                    <li>Informix</li>
+                                    <li>H2</li>
+                                    <li>ElasticSearch</li>
+                                    <li>Microsoft SQL Server</li>
+                                    <li>T-SQL</li>
+                                </ul>
+                            </div>
+                        </ExpandableBox>
                         <br />
-                        <h3>Concept</h3>
-                        <div>
-                            <ul>
-                                <li>RESTful API</li>
-                            </ul>
-                        </div>
+
+                        <ExpandableBox header={"Frontend"}>
+                            <div>
+                                <ul>
+                                    <li>HTML</li>
+                                    <li>CSS</li>
+                                    <li>JavaScript</li>
+                                    <li>TypeScript</li>
+                                    <li>React 19</li>
+                                    <li>Next.js 15, App Router</li>
+                                    <li>LocalStorage API</li>
+                                    <li>Vue 3</li>
+                                    <li>Google Material UI (MUI)</li>
+                                    <li>JSP</li>
+                                    <li>JSTL</li>
+                                    <li>EL</li>
+                                    <li>Thymeleaf</li>
+                                    <li>Vue 2</li>
+                                    <li>Bootstrap</li>
+                                    <li>jQuery</li>
+                                    <li>Prototype JS</li>
+                                    <li>Cookies</li>
+                                </ul>
+                            </div>
+                        </ExpandableBox>
                         <br />
-                        <h3>Frontend</h3>
-                        <div>
-                            <ul>
-                                <li>HTML</li>
-                                <li>CSS</li>
-                                <li>JavaScript</li>
-                                <li>TypeScript</li>
-                                <li>React 19</li>
-                                <li>Next.js 15, App Router</li>
-                                <li>LocalStorage API</li>
-                                <li>Vue 3</li>
-                                <li>Google Material UI (MUI)</li>
-                                <li>JSP</li>
-                                <li>JSTL</li>
-                                <li>EL</li>
-                                <li>Thymeleaf</li>
-                                <li>Vue 2</li>
-                                <li>Bootstrap</li>
-                                <li>jQuery</li>
-                                <li>Prototype JS</li>
-                                <li>Cookies</li>
-                            </ul>
-                        </div>
+
+                        <ExpandableBox header={"Backend"}>
+                            <div>
+                                <ul>
+                                    <li>Express.js</li>
+                                    <li>Node.js</li>
+                                    <li>Fetch API</li>
+                                    <li>Java 16</li>
+                                    <li>Spring Boot</li>
+                                    <li>Spring Security</li>
+                                    <li>Spring Data JPA</li>
+                                    <li>Spring gRPC</li>
+                                    <li>Spring Actuator</li>
+                                    <li>SpringDoc OpenAPI</li>
+                                    <li>gRPC</li>
+                                    <li>Apollo GraphQL</li>
+                                    <li>Java 8</li>
+                                    <li>Spring MVC</li>
+                                    <li>Swagger UI</li>
+                                    <li>AJAX</li>
+                                </ul>
+                            </div>
+                        </ExpandableBox>
                         <br />
-                        <h3>Backend</h3>
-                        <div>
-                            <ul>
-                                <li>Express.js</li>
-                                <li>Node.js</li>
-                                <li>Fetch API</li>
-                                <li>Java 16</li>
-                                <li>Spring Boot</li>
-                                <li>Spring Security</li>
-                                <li>Spring Data JPA</li>
-                                <li>Spring gRPC</li>
-                                <li>Spring Actuator</li>
-                                <li>SpringDoc OpenAPI</li>
-                                <li>gRPC</li>
-                                <li>Apollo GraphQL</li>
-                                <li>Java 8</li>
-                                <li>Spring MVC</li>
-                                <li>Swagger UI</li>
-                                <li>AJAX</li>
-                            </ul>
-                        </div>
+
+                        <ExpandableBox header={"Tooling"}>
+                            <div>
+                                <ul>
+                                    <li>Vite</li>
+                                    <li>npm</li>
+                                    <li>nvm</li>
+                                    <li>VSCode</li>
+                                    <li>Spring Tools for Eclipse</li>
+                                    <li>JUnit</li>
+                                    <li>Intellij (Community)</li>
+                                    <li>Selenium</li>
+                                    <li>Maven</li>
+                                    <li>Ant</li>
+                                    <li>Eclipse</li>
+                                </ul>
+                            </div>
+                        </ExpandableBox>
                         <br />
-                        <h3>Tooling</h3>
-                        <div>
-                            <ul>
-                                <li>Vite</li>
-                                <li>npm</li>
-                                <li>nvm</li>
-                                <li>VSCode</li>
-                                <li>Spring Tools for Eclipse</li>
-                                <li>JUnit</li>
-                                <li>Intellij (Community)</li>
-                                <li>Selenium</li>
-                                <li>Maven</li>
-                                <li>Ant</li>
-                                <li>Eclipse</li>
-                            </ul>
-                        </div>
+
+                        <ExpandableBox header={"Concept"}>
+                            <div>
+                                <ul>
+                                    <li>RESTful API</li>
+                                </ul>
+                            </div>
+                        </ExpandableBox>
                         <br />
-                        And more!
                     </div>
                 </section>
                 <hr />
