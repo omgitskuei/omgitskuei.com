@@ -82,6 +82,7 @@ export const LanguagePreferencesDialog = ({
                     borderRadius: "50%",
                     backgroundColor: "#393c42",
                     lineHeight: 1,
+                    filter: "hue-rotate(-70deg)",
                 }}>
                     🌐
                 </span>
@@ -131,9 +132,22 @@ export const LanguagePreferencesDialog = ({
                             display: "flex",
                             flexDirection: "row",
                             alignItems: "center",
-                            gap: "0.5rem"
+                            gap: "0.5rem",
                         }}>
-                        <span aria-hidden="true">🌐</span>{i18n.languagePreferencesDialog.title}
+                        <span style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            width: "1rem",
+                            height: "1rem",
+                            borderRadius: "50%",
+                            backgroundColor: "#393c42",
+                            lineHeight: 1,
+                            filter: "hue-rotate(-70deg)",
+                        }}>
+                            🌐
+                        </span>
+                        {i18n.languagePreferencesDialog.title}
                     </h2>
                     {/* Close button */}
                     <button type="button"
