@@ -11,16 +11,6 @@
 
 /* Desktop */
 @media (min-width: 1120px) {
-    .main {
-        padding-top: 70px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        align-items: center;
-        min-height: calc(100vh - 74px);
-        z-index: 1;
-    }
-
     .page {
         width: 100%;
         display: flex;
@@ -114,7 +104,7 @@
 
     .center::after {
         /* background: radial-gradient(
-            rgba(1, 255, 65, 0.4), 
+            rgba(1, 255, 65, 0.4),
             rgba(43, 255, 1, 0)); */
         width: 240px;
         height: 180px;

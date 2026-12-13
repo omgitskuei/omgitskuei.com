@@ -98,7 +98,7 @@ body {
 }
 
 main {
-    padding-top: 70px;
+    padding-top: 3rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;

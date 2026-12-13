@@ -14,14 +14,12 @@ export default function Page() {
 
     return (
         <>
-            <article style={{ minHeight: "100vh", backgroundColor: "#0B0F0C", color: "#F4F4F5" }}>
-
+            <article style={{ width: "90vw", minHeight: "100vh", backgroundColor: "#0B0F0C", color: "#F4F4F5" }}>
                 {/* Hero */}
                 <section style={{
                     position: "relative",
                     minHeight: "75vh",
                     overflow: "hidden",
-                    borderBottom: "1px solid rgba(52, 211, 153, 0.15)",
                 }}>
                     <div style={{
                         pointerEvents: "none",
@@ -57,7 +55,7 @@ export default function Page() {
                                 backgroundColor: "#0B0F0C",
                                 padding: "5px 10px",
                             }}>
-                                <Link href="/professional/contact" style={{ fontSize: "0.9rem", color: "white", }}>
+                                <Link href="/professional" style={{ fontSize: "0.9rem", color: "white", }}>
                                     Professional
                                 </Link>
                                 <Link href="/afterhours" style={{ fontSize: "0.9rem", color: "white", }}>
@@ -186,10 +184,9 @@ export default function Page() {
                     display: "flex",
                     flexDirection: "column",
                     gap: "1rem",
-                    maxWidth: "90vw",
                     alignItems: "center",
-                    paddingTop: "1rem",
-                    paddingBottom: "1rem",
+                    paddingTop: "3rem",
+                    paddingBottom: "3rem",
                 }}>
                     <h2>Tech Stack</h2>
                     {/* Marquee */}
@@ -289,9 +286,25 @@ export default function Page() {
                     </div>
                 </section>
                 <hr />
-                {/* Projects Showcase */}
-                <ProjectsShowcase></ProjectsShowcase>
-                {/* TODO - add See all ^ */}
+                {/* Projects Showcase & See all projects */}
+                <section id="projects"
+                    style={{
+                        // background: "#14161B",
+                        padding: "3rem",
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "1rem",
+                        alignItems: "center",
+                        paddingTop: "3rem",
+                        paddingBottom: "3rem",
+                    }}>
+                    <h2 style={{ fontSize: "1.5rem", fontWeight: 600, color: "#FFFFFF" }}>Projects</h2>
+                    {/* Projects Showcase */}
+                    <ProjectsShowcase></ProjectsShowcase>
+                    {/* TODO - add See all ^ */}
+
+                </section>
+                {/* <hr /> */}
             </article >
 
 

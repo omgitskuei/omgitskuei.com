@@ -13,7 +13,7 @@ const inter = Inter({
     subsets: ["latin"]
 });
 
-export const ProjectsShowcase = ({}: {}) => {
+export const ProjectsShowcase = ({ }: {}) => {
 
     const { i18n } = useI18n();
     const [selectedTags, setSelectedTags] = useState<string[]>([]);
@@ -71,7 +71,9 @@ export const ProjectsShowcase = ({}: {}) => {
                 background: "#14161B",
                 padding: "0px",
                 display: "flex", flexDirection: "column", gap: "0px",
-                maxWidth: "90vw"
+                marginLeft: "0.5rem",
+                marginRight: "0.5rem",
+                width: "100%"
             }}>
                 {/* First row */}
                 <div style={{
@@ -221,111 +223,103 @@ export const ProjectsShowcase = ({}: {}) => {
     };
 
     return (
-        <section id="projects"
-            style={{
-                marginInline: "auto",
-                maxWidth: "72rem",
-                paddingInline: "1.5rem",
-                paddingBlock: "4rem",
-            }}>
-            <h2 style={{ fontSize: "1.5rem", fontWeight: 600, color: "#FFFFFF" }}>Projects</h2>
-            <section style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "1rem",
-            }}>
-                <h3>React web apps</h3>
-                {/* Calculator 2026 */}
-                <ProjectCard
-                    date={"2026"}
-                    category={i18n.pages.home.projectsShowcase.react.webapps.calculator.category}
-                    version={"1.0"}
-                    imgSrc={{
-                        smallSrc: "/home/calculator_v1.gif",
-                        mediumSrc: "/home/calculator_v1.gif",
-                        largeSrc: "/home/calculator_v1.gif",
-                        fileType: "image/gif",
-                        fallbackSrc: "/home/calculator_v1.gif",
-                    }}
-                    subtitle={i18n.pages.home.projectsShowcase.react.webapps.calculator.subtitle}
-                    title={i18n.pages.home.projectsShowcase.react.webapps.calculator.title}
-                    description={i18n.pages.home.projectsShowcase.react.webapps.calculator.description}
-                    tags={["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"]}
-                    hrefLink={"professional/projects/react/webapps/calculator"}>
-                </ProjectCard>
-                {/* Dice Roll 2026 */}
-                <ProjectCard
-                    date={"2026"}
-                    category={i18n.pages.home.projectsShowcase.react.webapps.diceroll.category}
-                    version={"1.0"}
-                    imgSrc={{
-                        smallSrc: "/home/diceroll_v1.gif",
-                        mediumSrc: "/home/diceroll_v1.gif",
-                        largeSrc: "/home/diceroll_v1.gif",
-                        fileType: "image/gif",
-                        fallbackSrc: "/home/diceroll_v1.gif",
-                    }}
-                    subtitle={i18n.pages.home.projectsShowcase.react.webapps.diceroll.subtitle}
-                    title={i18n.pages.home.projectsShowcase.react.webapps.diceroll.title}
-                    description={i18n.pages.home.projectsShowcase.react.webapps.diceroll.description}
-                    tags={["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"]}
-                    hrefLink={"professional/projects/react/webapps/diceroll"}>
-                </ProjectCard>
-                {/* Terminal (2026) */}
-                <ProjectCard
-                    date={"2026"}
-                    category={i18n.pages.home.projectsShowcase.react.webapps.terminal.category}
-                    version={"1.0"}
-                    imgSrc={{
-                        smallSrc: "/home/terminal_v1_small.gif",
-                        mediumSrc: "/home/terminal_v1_medium.gif",
-                        largeSrc: "/home/terminal_v1.gif",
-                        fileType: "image/gif",
-                        fallbackSrc: "/home/terminal_v1.gif",
-                    }}
-                    subtitle={i18n.pages.home.projectsShowcase.react.webapps.terminal.subtitle}
-                    title={i18n.pages.home.projectsShowcase.react.webapps.terminal.title}
-                    description={i18n.pages.home.projectsShowcase.react.webapps.terminal.description}
-                    tags={["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"]}
-                    hrefLink={"professional/projects/react/webapps/terminal"}>
-                </ProjectCard>
-                {/* Tic tac toe (2026) */}
-                <ProjectCard
-                    date={"2026"}
-                    category={i18n.pages.home.projectsShowcase.react.webapps.tictactoe.category}
-                    version={"1.0"}
-                    imgSrc={{
-                        smallSrc: "/home/tictactoe_v1.gif",
-                        mediumSrc: "/home/tictactoe_v1.gif",
-                        largeSrc: "/home/tictactoe_v1.gif",
-                        fileType: "image/gif",
-                        fallbackSrc: "/home/tictactoe_v1.gif",
-                    }}
-                    subtitle={i18n.pages.home.projectsShowcase.react.webapps.tictactoe.subtitle}
-                    title={i18n.pages.home.projectsShowcase.react.webapps.tictactoe.title}
-                    description={i18n.pages.home.projectsShowcase.react.webapps.tictactoe.description}
-                    tags={["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"]}
-                    hrefLink={"professional/projects/react/webapps/tictactoe"}>
-                </ProjectCard>
-                {/* To-do list (2026) */}
-                <ProjectCard
-                    date={"2026"}
-                    category={i18n.pages.home.projectsShowcase.react.webapps.todolist.category}
-                    version={"1.0"}
-                    imgSrc={{
-                        smallSrc: "/home/todolist_v1_small.gif",
-                        mediumSrc: "/home/todolist_v1.gif",
-                        largeSrc: "/home/todolist_v1.gif",
-                        fileType: "image/gif",
-                        fallbackSrc: "/home/todolist_v1.gif",
-                    }}
-                    subtitle={i18n.pages.home.projectsShowcase.react.webapps.todolist.subtitle}
-                    title={i18n.pages.home.projectsShowcase.react.webapps.todolist.title}
-                    description={i18n.pages.home.projectsShowcase.react.webapps.todolist.description}
-                    tags={["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"]}
-                    hrefLink={"professional/projects/react/webapps/todolist"}>
-                </ProjectCard>
-            </section>
+        <section style={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: "2rem",
+        }}>
+            {/* Calculator 2026 */}
+            <ProjectCard
+                date={"2026"}
+                category={i18n.pages.home.projectsShowcase.react.webapps.calculator.category}
+                version={"1.0"}
+                imgSrc={{
+                    smallSrc: "/home/calculator_v1.gif",
+                    mediumSrc: "/home/calculator_v1.gif",
+                    largeSrc: "/home/calculator_v1.gif",
+                    fileType: "image/gif",
+                    fallbackSrc: "/home/calculator_v1.gif",
+                }}
+                subtitle={i18n.pages.home.projectsShowcase.react.webapps.calculator.subtitle}
+                title={i18n.pages.home.projectsShowcase.react.webapps.calculator.title}
+                description={i18n.pages.home.projectsShowcase.react.webapps.calculator.description}
+                tags={["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"]}
+                hrefLink={"professional/projects/react/webapps/calculator"}>
+            </ProjectCard>
+            {/* Dice Roll 2026 */}
+            <ProjectCard
+                date={"2026"}
+                category={i18n.pages.home.projectsShowcase.react.webapps.diceroll.category}
+                version={"1.0"}
+                imgSrc={{
+                    smallSrc: "/home/diceroll_v1.gif",
+                    mediumSrc: "/home/diceroll_v1.gif",
+                    largeSrc: "/home/diceroll_v1.gif",
+                    fileType: "image/gif",
+                    fallbackSrc: "/home/diceroll_v1.gif",
+                }}
+                subtitle={i18n.pages.home.projectsShowcase.react.webapps.diceroll.subtitle}
+                title={i18n.pages.home.projectsShowcase.react.webapps.diceroll.title}
+                description={i18n.pages.home.projectsShowcase.react.webapps.diceroll.description}
+                tags={["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"]}
+                hrefLink={"professional/projects/react/webapps/diceroll"}>
+            </ProjectCard>
+            {/* Terminal (2026) */}
+            <ProjectCard
+                date={"2026"}
+                category={i18n.pages.home.projectsShowcase.react.webapps.terminal.category}
+                version={"1.0"}
+                imgSrc={{
+                    smallSrc: "/home/terminal_v1_small.gif",
+                    mediumSrc: "/home/terminal_v1_medium.gif",
+                    largeSrc: "/home/terminal_v1.gif",
+                    fileType: "image/gif",
+                    fallbackSrc: "/home/terminal_v1.gif",
+                }}
+                subtitle={i18n.pages.home.projectsShowcase.react.webapps.terminal.subtitle}
+                title={i18n.pages.home.projectsShowcase.react.webapps.terminal.title}
+                description={i18n.pages.home.projectsShowcase.react.webapps.terminal.description}
+                tags={["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"]}
+                hrefLink={"professional/projects/react/webapps/terminal"}>
+            </ProjectCard>
+            {/* Tic tac toe (2026) */}
+            <ProjectCard
+                date={"2026"}
+                category={i18n.pages.home.projectsShowcase.react.webapps.tictactoe.category}
+                version={"1.0"}
+                imgSrc={{
+                    smallSrc: "/home/tictactoe_v1.gif",
+                    mediumSrc: "/home/tictactoe_v1.gif",
+                    largeSrc: "/home/tictactoe_v1.gif",
+                    fileType: "image/gif",
+                    fallbackSrc: "/home/tictactoe_v1.gif",
+                }}
+                subtitle={i18n.pages.home.projectsShowcase.react.webapps.tictactoe.subtitle}
+                title={i18n.pages.home.projectsShowcase.react.webapps.tictactoe.title}
+                description={i18n.pages.home.projectsShowcase.react.webapps.tictactoe.description}
+                tags={["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"]}
+                hrefLink={"professional/projects/react/webapps/tictactoe"}>
+            </ProjectCard>
+            {/* To-do list (2026) */}
+            <ProjectCard
+                date={"2026"}
+                category={i18n.pages.home.projectsShowcase.react.webapps.todolist.category}
+                version={"1.0"}
+                imgSrc={{
+                    smallSrc: "/home/todolist_v1_small.gif",
+                    mediumSrc: "/home/todolist_v1.gif",
+                    largeSrc: "/home/todolist_v1.gif",
+                    fileType: "image/gif",
+                    fallbackSrc: "/home/todolist_v1.gif",
+                }}
+                subtitle={i18n.pages.home.projectsShowcase.react.webapps.todolist.subtitle}
+                title={i18n.pages.home.projectsShowcase.react.webapps.todolist.title}
+                description={i18n.pages.home.projectsShowcase.react.webapps.todolist.description}
+                tags={["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js"]}
+                hrefLink={"professional/projects/react/webapps/todolist"}>
+            </ProjectCard>
         </section>
     )
 }
