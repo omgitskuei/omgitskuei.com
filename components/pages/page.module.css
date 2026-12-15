@@ -33,8 +33,6 @@ article.projectCard {
     flex-direction: row;
     justify-content: center;
     width: 100%;
-    /* align-items: center; */
-    /* border: 1px solid red; */
   }
 
   .projectCardRWD div.projectCardRWDImage {
