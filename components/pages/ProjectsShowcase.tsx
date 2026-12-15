@@ -1,5 +1,7 @@
 'use client'
 
+import styles from "./page.module.css";
+
 import { useState } from "react";
 import { Inter } from "next/font/google";
 
@@ -67,14 +69,15 @@ export const ProjectsShowcase = ({ }: {}) => {
         }
 
         return (
-            <section style={{
-                background: "#14161B",
-                padding: "0px",
-                display: "flex", flexDirection: "column", gap: "0px",
-                marginLeft: "0.5rem",
-                marginRight: "0.5rem",
-                width: "100%"
-            }}>
+            <article className={styles.projectCard}
+                style={{
+                    // background: "#14161B",
+                    // padding: "0px",
+                    // display: "flex", flexDirection: "column", gap: "0px",
+                    // marginLeft: "0.5rem",
+                    // marginRight: "0.5rem",
+                    // width: "100%"
+                }}>
                 {/* First row */}
                 <div style={{
                     border: "1px solid #2D313C",
@@ -107,90 +110,95 @@ export const ProjectsShowcase = ({ }: {}) => {
                         {category}
                     </div>
                 </div>
-                {/* Image */}
-                <div style={{
-                    background: "#0D0E11",
-                    borderLeft: "1px solid #2D313C",
-                    borderRight: "1px solid #2D313C",
-                    display: "flex",
-                    justifyContent: "center",
-                }}>
-                    <MultiSrcImage
-                        multisizeSrc={{
-                            smallSrc: imgSrc.smallSrc,
-                            mediumSrc: imgSrc.mediumSrc,
-                            largeSrc: imgSrc.largeSrc,
-                            fileType: imgSrc.fileType,
-                        }}
-                        fallbackSrc={imgSrc.fallbackSrc}>
-                    </MultiSrcImage>
-                </div>
-                {/* Project details */}
-                <div style={{
-                    borderTop: "1px solid #2D313C",
-                    borderLeft: "1px solid #2D313C",
-                    borderRight: "1px solid #2D313C",
-                    padding: "0.7rem 1rem",
-                }}>
-                    {/* Subtitle */}
-                    <div style={{
-                        marginTop: "0.3rem",
-                        marginBottom: "0.3rem",
-                    }}>
-                        <span className={`${inter.className}`}
+                {/* Image and Project details - RWD col/row */}
+                <div className={styles.projectCardRWD}>
+                    {/* Image */}
+                    <div className={styles.projectCardRWDImage}
+                        style={{
+                            background: "#0D0E11",
+                            borderLeft: "1px solid #2D313C",
+                            borderRight: "1px solid #2D313C",
+                            display: "flex",
+                            justifyContent: "center",
+                        }}>
+                        <MultiSrcImage
+                            multisizeSrc={{
+                                smallSrc: imgSrc.smallSrc,
+                                mediumSrc: imgSrc.mediumSrc,
+                                largeSrc: imgSrc.largeSrc,
+                                fileType: imgSrc.fileType,
+                            }}
+                            fallbackSrc={imgSrc.fallbackSrc}>
+                        </MultiSrcImage>
+                    </div>
+                    {/* Project details */}
+                    <div className={styles.projectCardRWDDetails}
+                        style={{
+                            borderTop: "1px solid #2D313C",
+                            borderLeft: "1px solid #2D313C",
+                            borderRight: "1px solid #2D313C",
+                            padding: "0.7rem 1rem",
+                        }}>
+                        {/* Subtitle */}
+                        <div style={{
+                            marginTop: "0.3rem",
+                            marginBottom: "0.3rem",
+                        }}>
+                            <span className={`${inter.className}`}
+                                style={{
+                                    textTransform: "uppercase",
+                                    fontSize: "0.9rem",
+                                    color: "#8E95A5",
+                                }}>
+                                {subtitle}
+                            </span>
+                        </div>
+                        {/* Title */}
+                        <h3 className={`${inter.className}`}
                             style={{
                                 textTransform: "uppercase",
-                                fontSize: "0.9rem",
-                                color: "#8E95A5",
+                                fontSize: "1.8rem",
+                                color: "white",
+                                fontWeight: "800",
+                                marginBottom: "0.7rem",
                             }}>
-                            {subtitle}
-                        </span>
-                    </div>
-                    {/* Title */}
-                    <h3 className={`${inter.className}`}
-                        style={{
-                            textTransform: "uppercase",
-                            fontSize: "1.8rem",
-                            color: "white",
-                            fontWeight: "800",
-                            marginBottom: "0.7rem",
+                            {title}
+                        </h3>
+                        {/* Description */}
+                        <p className={`${inter.className}`}
+                            style={{
+                                color: "#8E95A5",
+                                marginBottom: "1.2rem",
+                                fontSize: "1.2rem"
+                            }}>
+                            {description}
+                        </p>
+                        {/* Tags */}
+                        <div style={{
+                            display: "flex",
+                            flexWrap: "wrap",
+                            gap: "0.5rem"
                         }}>
-                        {title}
-                    </h3>
-                    {/* Description */}
-                    <p className={`${inter.className}`}
-                        style={{
-                            color: "#8E95A5",
-                            marginBottom: "1.2rem",
-                            fontSize: "1.2rem"
-                        }}>
-                        {description}
-                    </p>
-                    {/* Tags */}
-                    <div style={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                        gap: "0.5rem"
-                    }}>
-                        {
-                            tags.map(tag => {
-                                const isSelected = selectedTags.includes(tag);
-                                return <button
-                                    type="button"
-                                    key={`${title}_${version}_${tag}`}
-                                    onClick={() => toggleTag(tag)}
-                                    style={{
-                                        border: "1px solid #2D313C",
-                                        padding: "0.3rem 0.5rem",
-                                        backgroundColor: isSelected ? "#7DF08A" : "#0D0E11",
-                                        color: isSelected ? "#0B0F0C" : "#FFFFFF",
-                                        fontSize: "1.2rem",
-                                        cursor: "pointer"
-                                    }}>
-                                    {tag}
-                                </button>
-                            })
-                        }
+                            {
+                                tags.map(tag => {
+                                    const isSelected = selectedTags.includes(tag);
+                                    return <button
+                                        type="button"
+                                        key={`${title}_${version}_${tag}`}
+                                        onClick={() => toggleTag(tag)}
+                                        style={{
+                                            border: "1px solid #2D313C",
+                                            padding: "0.3rem 0.5rem",
+                                            backgroundColor: isSelected ? "#7DF08A" : "#0D0E11",
+                                            color: isSelected ? "#0B0F0C" : "#FFFFFF",
+                                            fontSize: "1.2rem",
+                                            cursor: "pointer"
+                                        }}>
+                                        {tag}
+                                    </button>
+                                })
+                            }
+                        </div>
                     </div>
                 </div>
                 {/* Navigate */}
@@ -218,7 +226,7 @@ export const ProjectsShowcase = ({ }: {}) => {
                         </span>
                     </Link>
                 </div>
-            </section>
+            </article>
         )
     };
 

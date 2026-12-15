@@ -12,3 +12,36 @@
     scroll-behavior: auto;
   }
 }
+
+article.projectCard {
+  container-type: inline-size;
+  container-name: projectCard;
+  /* border: 1px solid blue; */
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  padding: 0px;
+  background-color: #14161B;
+  width: 80vw;
+  margin-left: 0.5rem;
+  margin-right: 0.5rem;
+}
+
+@container projectCard (min-width: 800px) {
+  .projectCardRWD {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    width: 100%;
+    /* align-items: center; */
+    /* border: 1px solid red; */
+  }
+
+  .projectCardRWD div.projectCardRWDImage {
+    width: 50%;
+  }
+
+  .projectCardRWD div.projectCardRWDDetails {
+    width: 50%;
+  }
+}
