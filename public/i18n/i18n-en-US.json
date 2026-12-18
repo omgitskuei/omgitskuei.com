@@ -21,6 +21,11 @@
     "projectsShowcase": {
         "inspectBuild": "Inspect Build"
     },
+    "marqueeSpeedControl": {
+        "slow": "Slow",
+        "normal": "Normal",
+        "fast": "Fast"
+    },
     "pages": {
         "home": {
             "marquee": {

@@ -21,6 +21,11 @@
     "projectsShowcase": {
         "inspectBuild": "检视构建"
     },
+    "marqueeSpeedControl": {
+        "slow": "慢",
+        "normal": "中",
+        "fast": "快"
+    },
     "pages": {
         "home": {
             "marquee": {

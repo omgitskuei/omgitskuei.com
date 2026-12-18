@@ -180,13 +180,16 @@ export default function Page() {
                 <section id="techstack"
                     style={{
                         background: "#14161B",
-                        padding: "3rem",
+                        // padding: "3rem",
                         display: "flex",
                         flexDirection: "column",
                         gap: "1rem",
                         alignItems: "center",
                         paddingTop: "3rem",
-                        paddingBottom: "3rem",
+                        paddingBottom: "2rem",
+                        paddingLeft: "1rem",
+                        paddingRight: "1rem",
+                        // border: "1px solid red",
                     }}>
                     <h2>Tech Stack</h2>
                     {/* Tech Stack Showcase */}

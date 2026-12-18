@@ -12,11 +12,11 @@ type TechStackItem = {
     color: string
 };
 
-const colorDatabase = "#74efff";
-const colorFrontend = "#ffb477";
-const colorBackend = "#faf170";
-const colorTooling = "#77fd87";
-const colorConcept = "#ef7afa";
+const colorDatabase = "#ef7afa";
+const colorFrontend = "#74efff";
+const colorBackend = "#77fd87";
+const colorTooling = "#faf170";
+const colorConcept = "#ffb477";
 const defaultSpeed = "normal";
 const btnHeight = "28px";
 
@@ -99,6 +99,7 @@ export const TechStackShowcase = ({ }: {}) => {
             alignItems: "center",
             gap: "2rem",
             width: "100%",
+            // border: "1px solid red",
         }}>
             <article style={{
                 // border: "1px solid red",
@@ -108,12 +109,14 @@ export const TechStackShowcase = ({ }: {}) => {
                 {/* Marquee Categories link and Speed control panel */}
                 <div style={{
                     display: "flex",
+                    flexDirection: "column",
                     flexWrap: "wrap",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: "0.75rem",
-                    padding: "0 1rem 0.65rem",
+                    alignItems: "start",
+                    gap: "2rem",
+                    paddingTop: "1rem",
+                    paddingBottom: "2rem",
                     fontSize: "0.875rem",
+                    // border: "1px solid red"
                 }}>
                     <div style={{
                         display: "flex",
@@ -141,14 +144,14 @@ export const TechStackShowcase = ({ }: {}) => {
                             onClick={(btn) => {
                                 // TODO expand or highlight the Database section
                             }}>
-                            <span aria-hidden="true"
+                            {/* <span aria-hidden="true"
                                 style={{
                                     width: "0.45rem",
                                     height: "0.45rem",
                                     borderRadius: "50%",
                                     backgroundColor: `${colorDatabase}`,
                                 }}>
-                            </span>
+                            </span> */}
                             {i18n.pages.home.marquee.database}
                         </button>
                         {/* Frontend */}
@@ -167,14 +170,14 @@ export const TechStackShowcase = ({ }: {}) => {
                             onClick={(btn) => {
                                 // TODO expand or highlight the Frontend section
                             }}>
-                            <span aria-hidden="true"
+                            {/* <span aria-hidden="true"
                                 style={{
                                     width: "0.45rem",
                                     height: "0.45rem",
                                     borderRadius: "50%",
                                     backgroundColor: `${colorFrontend}`,
                                 }}>
-                            </span>
+                            </span> */}
                             {i18n.pages.home.marquee.frontend}
                         </button>
                         {/* Backend */}
@@ -193,14 +196,14 @@ export const TechStackShowcase = ({ }: {}) => {
                             onClick={(btn) => {
                                 // TODO expand or highlight the Backend section
                             }}>
-                            <span aria-hidden="true"
+                            {/* <span aria-hidden="true"
                                 style={{
                                     width: "0.45rem",
                                     height: "0.45rem",
                                     borderRadius: "50%",
                                     backgroundColor: `${colorBackend}`,
                                 }}>
-                            </span>
+                            </span> */}
                             {i18n.pages.home.marquee.backend}
                         </button>
                         {/* Tooling */}
@@ -219,14 +222,14 @@ export const TechStackShowcase = ({ }: {}) => {
                             onClick={(btn) => {
                                 // TODO expand or highlight the Tooling section
                             }}>
-                            <span aria-hidden="true"
+                            {/* <span aria-hidden="true"
                                 style={{
                                     width: "0.45rem",
                                     height: "0.45rem",
                                     borderRadius: "50%",
                                     backgroundColor: `${colorTooling}`,
                                 }}>
-                            </span>
+                            </span> */}
                             {i18n.pages.home.marquee.tooling}
                         </button>
                         {/* Concept */}
@@ -245,14 +248,14 @@ export const TechStackShowcase = ({ }: {}) => {
                             onClick={(btn) => {
                                 // TODO expand or highlight the Concept section
                             }}>
-                            <span aria-hidden="true"
+                            {/* <span aria-hidden="true"
                                 style={{
                                     width: "0.45rem",
                                     height: "0.45rem",
                                     borderRadius: "50%",
                                     backgroundColor: `${colorConcept}`,
                                 }}>
-                            </span>
+                            </span> */}
                             {i18n.pages.home.marquee.concept}
                         </button>
                     </div>

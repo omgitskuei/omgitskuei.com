@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/components/Providers/I18nProvider";
 import { Dispatch, SetStateAction } from "react";
 import { SpeedPreset } from "./MarqueeDisplay";
 
@@ -16,6 +17,8 @@ export function MarqueeSpeedControl({
     paused: boolean,
     setPaused: Dispatch<SetStateAction<boolean>>
 }) {
+
+    const { i18n } = useI18n();
 
     return (
         <div role="group"
@@ -47,7 +50,7 @@ export function MarqueeSpeedControl({
                     cursor: "pointer",
                     height: btnHeight
                 }}>
-                Slow
+                {i18n.marqueeSpeedControl.slow}
             </button>
             {/* Normal btn */}
             <button type="button"
@@ -69,7 +72,7 @@ export function MarqueeSpeedControl({
                     cursor: "pointer",
                     height: btnHeight
                 }}>
-                Normal
+                {i18n.marqueeSpeedControl.normal}
             </button>
             {/* Fast btn */}
             <button type="button"
@@ -91,7 +94,7 @@ export function MarqueeSpeedControl({
                     cursor: "pointer",
                     height: btnHeight
                 }}>
-                Fast
+                {i18n.marqueeSpeedControl.fast}
             </button>
             {/* Pause btn */}
             <button aria-label={paused ? "Resume marquee" : "Pause marquee"}
