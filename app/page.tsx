@@ -6,8 +6,7 @@ import { HalftonePulse, PulsePreset } from "@/components/HalftonePulse";
 import Link from "next/link";
 import Image from "next/image";
 import { ProjectsShowcase } from "@/components/pages/ProjectsShowcase";
-import { Marquee } from "@/components/pages/Marquee";
-import { ExpandableBox } from "@/components/ExpandableBox";
+import { TechStackShowcase } from "@/components/pages/TechStackShowcase";
 
 export default function Page() {
 
@@ -30,7 +29,7 @@ export default function Page() {
                     }}>
                         <HalftonePulse wave={halftonePulseWave} />
                     </div>
-
+                    {/* Text and links overlaying canvas background */}
                     <div style={{
                         position: "relative",
                         zIndex: 1,
@@ -43,7 +42,6 @@ export default function Page() {
                         minWidth: "80vw",
                         paddingInline: "1.5rem",
                         paddingBlock: "3rem",
-                        // border: "1px red solid"
                     }}>
                         {/* FAQ navigation */}
                         <header style={{
@@ -179,124 +177,20 @@ export default function Page() {
                 </section>
                 <hr />
                 {/* Tech Stack Marquee and Details */}
-                <section style={{
-                    background: "#14161B",
-                    padding: "0px",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "1rem",
-                    alignItems: "center",
-                    paddingTop: "3rem",
-                    paddingBottom: "3rem",
-                }}>
-                    <h2>Tech Stack</h2>
-                    {/* Marquee */}
-                    <Marquee></Marquee>
-                    {/* Details */}
-                    <div style={{
-                        width: "90%",
-                        // minWidth: "70%",
-                        // border: "red 1px solid"
+                <section id="techstack"
+                    style={{
+                        background: "#14161B",
+                        padding: "3rem",
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "1rem",
+                        alignItems: "center",
+                        paddingTop: "3rem",
+                        paddingBottom: "3rem",
                     }}>
-                        <ExpandableBox header={"Database"}>
-                            <div>
-                                <ul style={{
-                                    listStylePosition: "inside",
-                                }}>
-                                    <li>SQL</li>
-                                    <li>Neon</li>
-                                    <li>Postgres</li>
-                                    <li>SQLite</li>
-                                    <li>Stored Procedure</li>
-                                    <li>IBM Db2</li>
-                                    <li>Informix</li>
-                                    <li>H2</li>
-                                    <li>ElasticSearch</li>
-                                    <li>Microsoft SQL Server</li>
-                                    <li>T-SQL</li>
-                                </ul>
-                            </div>
-                        </ExpandableBox>
-                        <br />
-
-                        <ExpandableBox header={"Frontend"}>
-                            <div>
-                                <ul>
-                                    <li>HTML</li>
-                                    <li>CSS</li>
-                                    <li>JavaScript</li>
-                                    <li>TypeScript</li>
-                                    <li>React 19</li>
-                                    <li>Next.js 15, App Router</li>
-                                    <li>LocalStorage API</li>
-                                    <li>Vue 3</li>
-                                    <li>Google Material UI (MUI)</li>
-                                    <li>JSP</li>
-                                    <li>JSTL</li>
-                                    <li>EL</li>
-                                    <li>Thymeleaf</li>
-                                    <li>Vue 2</li>
-                                    <li>Bootstrap</li>
-                                    <li>jQuery</li>
-                                    <li>Prototype JS</li>
-                                    <li>Cookies</li>
-                                </ul>
-                            </div>
-                        </ExpandableBox>
-                        <br />
-
-                        <ExpandableBox header={"Backend"}>
-                            <div>
-                                <ul>
-                                    <li>Express.js</li>
-                                    <li>Node.js</li>
-                                    <li>Fetch API</li>
-                                    <li>Java 16</li>
-                                    <li>Spring Boot</li>
-                                    <li>Spring Security</li>
-                                    <li>Spring Data JPA</li>
-                                    <li>Spring gRPC</li>
-                                    <li>Spring Actuator</li>
-                                    <li>SpringDoc OpenAPI</li>
-                                    <li>gRPC</li>
-                                    <li>Apollo GraphQL</li>
-                                    <li>Java 8</li>
-                                    <li>Spring MVC</li>
-                                    <li>Swagger UI</li>
-                                    <li>AJAX</li>
-                                </ul>
-                            </div>
-                        </ExpandableBox>
-                        <br />
-
-                        <ExpandableBox header={"Tooling"}>
-                            <div>
-                                <ul>
-                                    <li>Vite</li>
-                                    <li>npm</li>
-                                    <li>nvm</li>
-                                    <li>VSCode</li>
-                                    <li>Spring Tools for Eclipse</li>
-                                    <li>JUnit</li>
-                                    <li>Intellij (Community)</li>
-                                    <li>Selenium</li>
-                                    <li>Maven</li>
-                                    <li>Ant</li>
-                                    <li>Eclipse</li>
-                                </ul>
-                            </div>
-                        </ExpandableBox>
-                        <br />
-
-                        <ExpandableBox header={"Concept"}>
-                            <div>
-                                <ul>
-                                    <li>RESTful API</li>
-                                </ul>
-                            </div>
-                        </ExpandableBox>
-                        <br />
-                    </div>
+                    <h2>Tech Stack</h2>
+                    {/* Tech Stack Showcase */}
+                    <TechStackShowcase></TechStackShowcase>
                 </section>
                 <hr />
                 {/* Projects Showcase & See all projects */}
