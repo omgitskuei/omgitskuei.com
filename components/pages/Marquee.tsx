@@ -3,10 +3,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./page.module.css";
 import { useI18n } from "@/components/Providers/I18nProvider";
+import { MarqueeDisplay } from "./MarqueeDisplay";
 
 type TechStackItem = {
-    category: string;
-    name: string;
+    category: string,
+    name: string,
 };
 
 type SpeedPreset = "slow" | "normal" | "fast";
@@ -419,50 +420,8 @@ export function Marquee({
                 </div>
             </div>
             {/* Marquee items */}
-            <div ref={containerRef}
-                className={"marquee"}
-                role="region"
-                aria-label={ariaLabel}
-                tabIndex={0}
-                onMouseEnter={() => setPaused(true)}
-                onMouseLeave={() => setPaused(false)}
-                onFocus={() => setPaused(true)}
-                onBlur={() => setPaused(false)}
-                style={{
-                    position: "relative",
-                    width: "100%",
-                    maxWidth: "100vw",
-                    overflow: "hidden",
-                }}>
-                <span ref={sampleCharRef}
-                    aria-hidden="true"
-                    style={{
-                        position: "absolute",
-                        visibility: "hidden",
-                        pointerEvents: "none",
-                        whiteSpace: "pre",
-                        fontFamily: "monospace"
-                    }}>
-                    M
-                </span>
-                {/* TODO change this into button, but no longer create a span per character, instead creating a button per word (not including the separators) */}
-                <span style={{
-                    display: "inline-block",
-                    whiteSpace: "pre",
-                }}>
-                    {
-                        displayedChars.map((entry, idx) => (
-                            <span key={idx}
-                                style={{
-                                    color: entry.color,
-                                    fontFamily: "monospace"
-                                }}>
-                                {entry.char}
-                            </span>
-                        ))
-                    }
-                </span>
-            </div>
+            <MarqueeDisplay separator={" • "} ariaLabel={"Tech stack"} items={fullTechStack} speed={speed} paused={paused}>
+            </MarqueeDisplay>
         </div>
     );
 }
