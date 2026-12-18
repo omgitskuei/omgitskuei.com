@@ -131,12 +131,10 @@ export function Marquee({
     defaultSpeed = "normal",
     separator = "   •   ",
     ariaLabel = "Tech stack",
-    className = "",
 }: {
     defaultSpeed?: SpeedPreset;
     separator?: string;
     ariaLabel?: string;
-    className?: string;
 }) {
     const containerRef = useRef<HTMLDivElement>(null);
     const sampleCharRef = useRef<HTMLSpanElement>(null);
@@ -155,17 +153,40 @@ export function Marquee({
     const { i18n } = useI18n();
 
     useEffect(() => {
+        const container = containerRef.current;
+        // Exit if the container ref isn't attached yet.
+        if (!container) return;
+
+        let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
         const updateCapacity = () => {
-            const width = containerRef.current?.clientWidth ?? window.innerWidth;
+            // Skip hidden or collapsed containers.
+            const width = container.clientWidth;
+            if (!width) return;
+
+            // Fall back to 10px if the sample character isn't rendered yet.
             const charWidth =
                 sampleCharRef.current?.getBoundingClientRect().width || 10;
             const count = Math.max(1, Math.floor(width / charWidth));
             setVisibleChars(count);
         };
 
+        const debouncedUpdate = () => {
+            // Debounce rapid resize events by 100ms.
+            clearTimeout(timeoutId);
+            timeoutId = setTimeout(updateCapacity, 100);
+        };
+
+        // Measure immediately on mount; ResizeObserver handles later changes.
         updateCapacity();
-        window.addEventListener("resize", updateCapacity);
-        return () => window.removeEventListener("resize", updateCapacity);
+
+        const observer = new ResizeObserver(debouncedUpdate);
+        observer.observe(container);
+
+        return () => {
+            clearTimeout(timeoutId);
+            observer.disconnect();
+        };
     }, []);
 
     useEffect(() => {
@@ -376,11 +397,10 @@ export function Marquee({
                             );
                         })
                     }
-                    <button
+                    <button aria-label={paused ? "Resume marquee" : "Pause marquee"}
+                        aria-pressed={paused}
                         type="button"
                         onClick={() => setPaused((prev) => !prev)}
-                        aria-pressed={paused}
-                        aria-label={paused ? "Resume marquee" : "Pause marquee"}
                         style={{
                             padding: "0.25rem 0.6rem",
                             borderRadius: "0.375rem",
