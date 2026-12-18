@@ -29,7 +29,9 @@ export function MarqueeSpeedControl({
                 gap: "0.35rem",
             }
             }>
-            <span style={{ opacity: 0.75, marginRight: "0.25rem" }}>Speed:</span>
+            <span style={{ opacity: 0.90, marginRight: "0.25rem" }}>
+                {i18n.marqueeSpeedControl.speed}:
+            </span>
             {/* Slow btn */}
             <button type="button"
                 aria-pressed={speed === "slow"}

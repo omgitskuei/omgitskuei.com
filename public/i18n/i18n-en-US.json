@@ -22,6 +22,7 @@
         "inspectBuild": "Inspect Build"
     },
     "marqueeSpeedControl": {
+        "speed": "Speed",
         "slow": "Slow",
         "normal": "Normal",
         "fast": "Fast"

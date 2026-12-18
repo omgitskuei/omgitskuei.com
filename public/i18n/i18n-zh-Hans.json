@@ -22,6 +22,7 @@
         "inspectBuild": "检视构建"
     },
     "marqueeSpeedControl": {
+        "speed": "倍速",
         "slow": "慢",
         "normal": "中",
         "fast": "快"

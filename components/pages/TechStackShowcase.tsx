@@ -125,7 +125,7 @@ export const TechStackShowcase = ({ }: {}) => {
                         gap: "0.5rem",
                     }}
                         aria-label="Category legend">
-                        <span style={{ opacity: 0.75, marginRight: "0.25rem" }}>
+                        <span style={{ opacity: 0.90, marginRight: "0.25rem" }}>
                             {i18n.pages.home.marquee.categories}:
                         </span>
                         {/* Database */}
