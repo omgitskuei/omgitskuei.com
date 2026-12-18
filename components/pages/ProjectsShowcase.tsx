@@ -69,15 +69,7 @@ export const ProjectsShowcase = ({ }: {}) => {
         }
 
         return (
-            <article className={styles.projectCard}
-                style={{
-                    // background: "#14161B",
-                    // padding: "0px",
-                    // display: "flex", flexDirection: "column", gap: "0px",
-                    // marginLeft: "0.5rem",
-                    // marginRight: "0.5rem",
-                    // width: "100%"
-                }}>
+            <article className={styles.projectCard}>
                 {/* First row */}
                 <div style={{
                     border: "1px solid #2D313C",
