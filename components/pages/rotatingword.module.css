@@ -1,0 +1,71 @@
+/* components/RotatingWord.module.css */
+.wrapper {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+.columns {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.slot {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  min-width: 0.62em;
+  height: 1.15em;
+  overflow: hidden;
+  perspective: 600px;
+}
+
+.glyphUp,
+.glyphDown {
+  display: inline-block;
+  line-height: 1.15em;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-delay: var(--delay, 0ms);
+  animation-fill-mode: both;
+}
+
+.glyphUp {
+  animation-name: enterFromBelow;
+}
+
+.glyphDown {
+  animation-name: enterFromAbove;
+}
+
+@keyframes enterFromBelow {
+  from {
+    opacity: 0;
+    transform: translateY(90%) rotateX(-65deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0%) rotateX(0deg);
+  }
+}
+
+@keyframes enterFromAbove {
+  from {
+    opacity: 0;
+    transform: translateY(-90%) rotateX(65deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0%) rotateX(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glyphUp,
+  .glyphDown {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

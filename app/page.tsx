@@ -7,6 +7,7 @@ import Link from "next/link";
 // import Image from "next/image";
 import { ProjectsShowcase } from "@/components/pages/ProjectsShowcase";
 import { TechStackShowcase } from "@/components/pages/TechStackShowcase";
+import { RotatingWord } from "@/components/pages/RotatingWord";
 
 export default function Page() {
 
@@ -91,7 +92,14 @@ export default function Page() {
                                 letterSpacing: "-0.025em",
                                 color: "#FFFFFF",
                             }}>
-                                {`[ FULLSTACK ENGINEER • KUEI-FENG TUNG (CHRIS) ]`}
+                                {`[ `}
+                                <RotatingWord words={[
+                                    "FULLSTACK ENGINEER",
+                                    "FRONTEND DEVELOPER",
+                                    "BACKEND PROGRAMMER",
+                                    "UIUX DESIGN EXPERT"
+                                ]}/>
+                                {` • KUEI-FENG TUNG (CHRIS) ]`}
                             </h1>
                             <p style={{
                                 marginTop: "1rem",
