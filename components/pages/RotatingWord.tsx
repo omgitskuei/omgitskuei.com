@@ -1,7 +1,7 @@
 // components/RotatingWord.tsx
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, CSSProperties } from 'react';
 import styles from './rotatingword.module.css';
 
 interface RotatingWordProps {
@@ -38,7 +38,7 @@ export function RotatingWord({ words, intervalMs = 2400 }: RotatingWordProps) {
           <span
             key={colIdx}
             className={styles.slot}
-            style={{ '--delay': `${colIdx * 35}ms` } as React.CSSProperties}
+            style={{ '--delay': `${colIdx * 35}ms` } as CSSProperties}
           >
             <span
               key={`${index}-${char}-${direction}`}
