@@ -7,6 +7,7 @@ import Image from "next/image";
 import { Navbar } from "@/components/Navbar";
 import { LanguagePreferencesDialog } from "@/components/i18n/LanguagePreferencesDialog";
 import { I18nProvider } from "@/components/Providers/I18nProvider";
+import { Footer } from "@/components/Footer";
 
 // const inter = Inter({
 //     subsets: ["latin"]
@@ -37,10 +38,10 @@ export default function RootLayout({
         <I18nProvider>
             <html lang="en">
                 <body style={{ padding: "2px " }}>
+                    {/* Navbar */}
                     <Navbar></Navbar>
-
+                    {/* Main */}
                     <main className={styles.main}>
-
                         <section style={{
                             display: "flex",
                             flexDirection: "column",
@@ -51,88 +52,12 @@ export default function RootLayout({
                             {children}
                         </section>
                     </main>
-
                     {/* Footer */}
-                    <footer className={styles.footer}>
-                        <Link href="/sitemap" className={styles.card}>
-                            <h4 style={{ color: "lime" }}>
-                                Sitemap
-                            </h4>
-                        </Link>
-                        <div style={{
-                            display: "flex",
-                            flexDirection: "column"
-                        }}>
-                            <FooterContact platform={"LINE ID"} username={"kueifengtung"} imgSrc={"/imgs/ui/line.svg"} imgAlt={"LINE"}></FooterContact>
-                            <FooterContact platform={"GitHub"} username={"omgitskuei"} imgSrc={"/imgs/ui/github.svg"} imgAlt={"GitHub"} imgInverse={true} link={"https://github.com/omgitskuei/"}></FooterContact>
-                            <FooterContact platform={"Discord"} username={"omgitskuei"} imgSrc={"/imgs/ui/discord.svg"} imgAlt={"Discord"}></FooterContact>
-                        </div>
-                        <div>
-                            <p>Copyright © 2026 Kuei Feng Tung.</p>
-                            <p>All Rights Reserved.</p>
-                        </div>
-                    </footer>
+                    <Footer></Footer>
                 </body>
             </html>
         </I18nProvider>
     );
 };
 
-const FooterContact = ({
-    platform,
-    username,
-    imgSrc,
-    imgAlt,
-    imgInverse = false,
-    link = ""
-}: {
-    platform: string,
-    username: string,
-    imgSrc: string,
-    imgAlt: string,
-    imgInverse?: boolean,
-    link?: string
-}) => {
-    if (link != "") {
-        return (
-            <Link href={link}>
-                <div style={{
-                    display: "flex",
-                }}>
-                    <span style={{
-                        width: "100px",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "5px"
-                    }}>
-                        <Image src={imgSrc} alt={imgAlt} width={15} height={15} style={{
-                            filter: imgInverse ? "invert(1)" : "none"
-                        }}>
-                        </Image>{platform}:
-                    </span>
-                    <span style={{ color: "lime" }}>
-                        {username}
-                    </span>
-                </div>
-            </Link>
-        );
-    } else {
-        return (
-            <div style={{
-                display: "flex",
-            }}>
-                <span style={{
-                    width: "100px",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "5px"
-                }}>
-                    <Image src={imgSrc} alt={imgAlt} width={15} height={15} style={{ filter: imgInverse ? "invert(1)" : "none" }}></Image>{platform}:
-                </span>
-                <span>
-                    {username}
-                </span>
-            </div>
-        );
-    }
-};
+

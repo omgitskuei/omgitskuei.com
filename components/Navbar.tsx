@@ -3,7 +3,6 @@
 import { Nabla, Roboto } from "next/font/google"
 import Image from "next/image"
 import Link from "next/link"
-import { useState } from "react";
 import { LanguagePreferencesDialog } from "./i18n/LanguagePreferencesDialog";
 
 const nabla = Nabla({
@@ -26,32 +25,6 @@ const Style: { [key: string]: React.CSSProperties } = {
 
 export const Navbar = ({ }: {}) => {
 
-    const [showNav, setShowNav] = useState<boolean>(false);
-    const [showSettings, setShowSettings] = useState<boolean>(false);
-
-    const NavbarItem = ({
-        hrefLink,
-        imgSrc,
-        label,
-    }: {
-        hrefLink: string,
-        imgSrc: string,
-        label: string,
-    }) => {
-        return (
-            <Link href={hrefLink}>
-                <h2 className={roboto.className}
-                    style={Style.navbarItem}>
-                    <Image src={imgSrc} alt={label}
-                        width={30} height={30}
-                        style={{ filter: "var(--button_filter)" }}>
-                    </Image>
-                    {label}
-                </h2>
-            </Link>
-        )
-    };
-
     return (
         <nav style={{
             display: "flex",
@@ -62,7 +35,6 @@ export const Navbar = ({ }: {}) => {
             height: "3rem",
             background: "linear-gradient(to bottom, rgba(var(--themeColor1), 0.1), rgba(var(--callout-rgb), 0.1))",
             borderBottom: "1px solid rgba(var(--callout-border-rgb), 0.80)",
-            // paddingLeft: "10px",
             paddingRight: "10px",
         }}>
             {/* Logo */}

@@ -216,51 +216,6 @@ export default function Page() {
                 </section>
                 {/* <hr /> */}
             </article >
-
-
-
-
-            {/* <article style={{
-                paddingLeft: "10%",
-                paddingRight: "10%",
-            }}>
-                <section style={{
-                    display: "flex",
-                    flexDirection: "row",
-                }}>
-                    <aside>
-
-
-                        <section className="relative min-h-[70vh] overflow-hidden">
-                            <div className="pointer-events-none absolute inset-0 z-0">
-                                <HalftonePulse wave="corners" />
-                            </div>
-
-                            <div className="relative z-10 mx-auto max-w-5xl px-6 py-16">
-                                <div className="max-w-xl rounded-xl bg-black/55 p-6 backdrop-blur-[2px]">
-                                    <h1>Your Showcase Title</h1>
-                                    <p>Intro copy and links stay in real DOM elements.</p>
-                                    <a href="/projects">Explore projects</a>
-                                </div>
-                            </div>
-                        </section>
-
-
-                        <div style={{
-                            // width: "min-content",
-                            height: "min-content",
-                            padding: "10px 7px",
-                            backgroundColor: "#0B0F0C",
-                            borderRadius: "5px",
-                            border: "2px solid color-mix(in oklab, #0B0F0C, white 20%)",
-                            color: "#7DF08A",
-                            fontSize: "12px",
-                        }}>
-                            <Clock></Clock>
-                        </div>
-
-                </section>
-            </article> */}
         </>
     );
 }
