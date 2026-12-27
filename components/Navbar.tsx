@@ -1,8 +1,8 @@
 'use client'
 
 import { Nabla, Roboto } from "next/font/google"
-import Image from "next/image"
-import Link from "next/link"
+// import Image from "next/image"
+// import Link from "next/link"
 import { LanguagePreferencesDialog } from "./i18n/LanguagePreferencesDialog";
 
 const nabla = Nabla({
@@ -55,7 +55,6 @@ export const Navbar = ({ }: {}) => {
                     background: "none",
                     border: "none",
                     color: `light-dark(#000000, #ffffff)`,
-                    // fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace'
                 }} />
 
         </nav>

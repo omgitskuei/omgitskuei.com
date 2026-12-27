@@ -1,10 +1,10 @@
 
-import styles from "./page.module.css";
+// import styles from "./page.module.css";
 
 import { Clock } from "@/components/Clock";
 import { HalftonePulse, PulsePreset } from "@/components/HalftonePulse";
 import Link from "next/link";
-import Image from "next/image";
+// import Image from "next/image";
 import { ProjectsShowcase } from "@/components/pages/ProjectsShowcase";
 import { TechStackShowcase } from "@/components/pages/TechStackShowcase";
 
