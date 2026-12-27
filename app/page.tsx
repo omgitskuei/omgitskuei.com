@@ -41,7 +41,7 @@ export default function Page() {
                         gap: "0.7rem",
                         minHeight: "75vh",
                         minWidth: "80vw",
-                        paddingInline: "1.5rem",
+                        paddingInline: "1.2rem",
                         paddingBlock: "3rem",
                     }}>
                         {/* FAQ navigation */}
@@ -68,9 +68,9 @@ export default function Page() {
                         <div style={{
                             marginBlock: "auto",
                             maxWidth: "60rem",
-                            padding: "2rem",
-                            backgroundColor: "rgba(11, 15, 12, 0.75)",
-                            backdropFilter: "blur(3px)",
+                            padding: "1.6rem",
+                            backgroundColor: "rgba(11, 15, 12, 0.8)",
+                            backdropFilter: "blur(4px)",
                             borderRadius: "1rem",
                             border: "none",
                             // border: "1px solid red",
@@ -92,14 +92,13 @@ export default function Page() {
                                 letterSpacing: "-0.025em",
                                 color: "#FFFFFF",
                             }}>
-                                {`[ `}
+                                {`KUEI-FENG TUNG (CHRIS) • `}
                                 <RotatingWord words={[
-                                    "FULLSTACK ENGINEER",
-                                    "FRONTEND DEVELOPER",
-                                    "BACKEND PROGRAMMER",
-                                    "UIUX DESIGN EXPERT"
-                                ]}/>
-                                {` • KUEI-FENG TUNG (CHRIS) ]`}
+                                    "FULLSTACK",
+                                    "BACKEND",
+                                    "FRONTEND",
+                                    "UIUX"
+                                ]} />
                             </h1>
                             <p style={{
                                 marginTop: "1rem",
