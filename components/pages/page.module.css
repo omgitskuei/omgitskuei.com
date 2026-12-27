@@ -43,3 +43,29 @@ article.projectCard {
     width: 50%;
   }
 }
+
+
+
+
+
+ul.techStackExpandRWDList {
+    column-count: 1;
+    column-gap: 2rem;
+    padding-left: 1.25rem;
+}
+
+@media (min-width: 640px) {
+    ul.techStackExpandRWDList {
+        column-count: 2;
+    }
+}
+
+@media (min-width: 1024px) {
+    ul.techStackExpandRWDList {
+        column-count: 3;
+    }
+}
+
+ul.techStackExpandRWDList li {
+    break-inside: avoid;
+}

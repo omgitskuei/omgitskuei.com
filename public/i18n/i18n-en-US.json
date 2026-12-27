@@ -37,6 +37,11 @@
                 "backend": "Backend",
                 "tooling": "Tooling"
             },
+            "techstackShowcase": {
+                "techstackDetailsDialog": {
+                    "labelCancel": "Cancel"
+                }
+            },
             "projectsShowcase": {
                 "react": {
                     "webapps": {

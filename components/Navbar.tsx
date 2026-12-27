@@ -58,19 +58,12 @@ export const Navbar = ({ }: {}) => {
             flexDirection: "row",
             justifyContent: "space-between",
             alignItems: "center",
-            position: "fixed",
             width: "100%",
             height: "3rem",
-            zIndex: "10",
             background: "linear-gradient(to bottom, rgba(var(--themeColor1), 0.1), rgba(var(--callout-rgb), 0.1))",
-            borderRadius: "0px",
             borderBottom: "1px solid rgba(var(--callout-border-rgb), 0.80)",
-            backgroundClip: "padding-box",
-            backdropFilter: "blur(24px)",
-            WebkitBackdropFilter: "blur(24px)",
-            paddingLeft: "0px",
-            paddingRight: "20px",
-            inset: "0 0 auto",
+            // paddingLeft: "10px",
+            paddingRight: "10px",
         }}>
             {/* Logo */}
             {/* <Link href="/" style={{ color: "black", backgroundColor: "lightgrey", marginLeft: "20px", padding: "10px 7px" }}> */}
