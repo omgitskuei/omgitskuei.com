@@ -6,7 +6,7 @@ const FRAME_MS = 1000 / 30;
 const CIRCLE_THRESHOLD = 0.90;
 const SHAPE_COUNT = 2; // 0 = square, 1 = dot
 
-const IDLE_UNDULATION_DROP = 0.2;     // 0 to -20% size dip when no wave is pulsing
+const IDLE_UNDULATION_DROP = 0.3;     // 0 to -30% size dip when no wave is pulsing
 const IDLE_UNDULATION_SPEED = 0.003;  // radians per ms
 const MAX_SIZE_FACTOR = 0.8;          // biggest square = cellSize * MAX_SIZE_FACTOR
 const MIN_SIZE_FACTOR = 0.15;         // smallest dot/circle = cellSize * MIN_SIZE_FACTOR
