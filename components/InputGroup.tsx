@@ -41,7 +41,7 @@ export const InputGroup = ({
                         onChange();
                     }
                 }}
-                defaultChecked={checked} 
+                defaultChecked={checked}
                 value={value}
                 disabled={true}/>
         </span>
