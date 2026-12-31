@@ -57,6 +57,12 @@ export default function Page() {
         );
     };
 
+    // Navigation > Breadcrumbs
+    const [breadcrumbsItems, setBreadcrumbsItems] = useState<string>("Professional, Projects, React, Components");
+    const [breadcrumbsSeparator, setBreadcrumbsSeparator] = useState<string>(" / ");
+    const [breadcrumbsMaxlinks, setBreadcrumbsMaxlinks] = useState<string>("3");
+
+
     return (
         <>
             {/* Breadcrumbs */}
@@ -269,12 +275,50 @@ export default function Page() {
                 <h2 id="navigation">Navigation</h2>
                 {/* Table of contents */}
                 <section id="navigation_table_of_contents" style={{ display: "flex", flexDirection: "column" }}>
-                    <Link href="#navigation_???">???</Link>
+                    <Link href="#navigation_breadcrumbs">Breadcrumbs</Link>
                     {/* Back */}
                     <div style={backToTopWrapperStyle}>
                         <Link href={'#table_of_contents'}>Back to Top</Link>
                     </div>
                 </section>
+                {/* Breadcrumbs */}
+                <ComponentShowcase name={"Breadcrumbs"} id={"navigation_breadcrumbs"}
+                    version={"2.0"}
+                    lastUpdated={"Dec 2026"}
+                    description={"Breadcrumbs renders a hierarchical trail using an accessible <nav> and ordered list. When items props aren't provided, it derives segments from window.location.pathname, prepends Home, and collapses deep trails behind an ellipsis based on maxLinks."}
+                    controls={
+                        <div style={controlsWrapperStyle}>
+                            {/* Separator */}
+                            <InputGroup label={"Items (comma-delimited)"} type={"text"}
+                                value={breadcrumbsItems}
+                                onChange={(e) => setBreadcrumbsItems(e.target.value)}
+                                maxLength={100}
+                                inputStyle={{ width: "100%" }}>
+                            </InputGroup>
+                            {/* Separator */}
+                            <InputGroup label={"Separator"} type={"text"}
+                                value={breadcrumbsSeparator}
+                                placeholder=" / "
+                                onChange={(e) => setBreadcrumbsSeparator(e.target.value)}
+                                maxLength={5}>
+                            </InputGroup>
+                            {/* MaxLinks */}
+                            <InputGroup label={"Max links"} type={"number"}
+                                value={breadcrumbsMaxlinks}
+                                onChange={(e) => setBreadcrumbsMaxlinks(e.target.value)}
+                                maxLength={5}>
+                            </InputGroup>
+                        </div>
+                    }>
+                    <Breadcrumbs items={breadcrumbsItems.split(", ").map(
+                        (segment, index) => ({
+                            label: segment.charAt(0).toUpperCase() + segment.slice(1).replace(/-/g, ' '),
+                            href: `/${breadcrumbsItems.split(", ").filter(Boolean).slice(0, index + 1).join('/').toLowerCase()}`,
+                        })
+                    )} separator={breadcrumbsSeparator} maxLinks={parseInt(breadcrumbsMaxlinks)}></Breadcrumbs>
+                </ComponentShowcase>
+
+
 
                 {/* ADD COMPONENTSHOWCASE HERE */}
                 <hr />

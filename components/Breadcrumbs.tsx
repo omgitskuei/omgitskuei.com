@@ -14,7 +14,8 @@ interface BreadcrumbsProps {
 }
 
 const TEXT_STYLE: React.CSSProperties = {
-    fontFamily: 'sans-serif',
+    fontFamily: 'monospace',
+    fontSize: "0.9rem",
     overflow: 'hidden',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
@@ -39,7 +40,7 @@ function getVisibleItems(activeItems: BreadcrumbItem[], maxLinks: number): Bread
 
 export const Breadcrumbs = ({
     items = [],
-    separator = '/',
+    separator = ' / ',
     maxLinks = 3,
 }: BreadcrumbsProps) => {
     const [itemsFromURL, setItemsFromURL] = useState<BreadcrumbItem[]>([]);
@@ -57,7 +58,7 @@ export const Breadcrumbs = ({
     return (
         <nav aria-label="Breadcrumb"
             style={{
-                padding: '10px 0',
+                padding: '0px 0px',
                 maxWidth: '100%',
                 minWidth: 0,
             }}>
@@ -65,63 +66,61 @@ export const Breadcrumbs = ({
                 display: 'flex',
                 flexWrap: 'wrap',
                 alignItems: 'center',
-                gap: '4px',
                 listStyle: 'none',
-                margin: 0,
-                padding: 0,
-                minWidth: 0,
+                margin: "0px",
+                padding: "0px",
             }}>
-                {visibleItems.map((item, index) => {
-                    const isLast = index === visibleItems.length - 1;
-                    const isPlain = isLast || item.label === '...';
+                {
+                    visibleItems.map((item, index) => {
+                        const isLast = index === visibleItems.length - 1;
+                        const isPlain = isLast || item.label === '...';
 
-                    return (
-                        <li key={`${item.href}_${index}`}
-                            style={{
-                                display: 'flex',
-                                alignItems: 'center',
-                                minWidth: 0,
-                                maxWidth: '100%',
-                            }}>
-                            {
-                                isPlain ? (
-                                    <span title={item.label}
-                                        aria-current={isLast ? 'page' : undefined}
-                                        style={{
-                                            ...TEXT_STYLE,
-                                            color: '#666',
-                                            fontWeight: 'bold',
-                                        }}>
-                                        {item.label}
-                                    </span>
-                                ) : (
-                                    <a href={item.href}
-                                        title={item.label}
-                                        style={{
-                                            ...TEXT_STYLE,
-                                            textDecoration: 'none',
-                                            color: '#0066cc',
-                                        }}>
-                                        {item.label}
-                                    </a>
-                                )
-                            }
-                            {
-                                !isLast && (
-                                    <span aria-hidden="true"
-                                        style={{
-                                            margin: '0 8px',
-                                            color: '#ccc',
-                                            userSelect: 'none',
-                                            flexShrink: 0,
-                                        }}>
-                                        {separator}
-                                    </span>
-                                )
-                            }
-                        </li>
-                    );
-                })}
+                        return (
+                            <li key={`${item.href}_${index}`}
+                                style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    maxWidth: '100%',
+                                }}>
+                                {
+                                    isPlain ? (
+                                        <span title={item.label}
+                                            aria-current={isLast ? 'page' : undefined}
+                                            style={{
+                                                ...TEXT_STYLE,
+                                                color: '#666',
+                                                fontWeight: 'bold',
+                                            }}>
+                                            {item.label}
+                                        </span>
+                                    ) : (
+                                        <a href={item.href}
+                                            title={item.label}
+                                            style={{
+                                                ...TEXT_STYLE,
+                                                textDecoration: 'none',
+                                                color: 'lime',
+                                            }}>
+                                            {item.label}
+                                        </a>
+                                    )
+                                }
+                                {
+                                    !isLast && (
+                                        <span aria-hidden="true"
+                                            style={{
+                                                margin: '0px 0px',
+                                                color: '#ccc',
+                                                userSelect: 'none',
+                                                flexShrink: 0,
+                                                whiteSpace: "pre"
+                                            }}>{separator}</span>
+                                    )
+                                }
+                            </li>
+                        );
+                    })
+                }
             </ol>
         </nav>
     );
