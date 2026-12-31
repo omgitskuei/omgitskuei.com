@@ -2,25 +2,17 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 
-type TechStackItem = {
-    category: string;
-    name: string;
+export type MarqueeItem = {
+    text: string;
+    color: string;
 };
 
 export type SpeedPreset = "slow" | "normal" | "fast";
 
 const SPEED_MS: Record<SpeedPreset, number> = {
-    slow: 180,
-    normal: 110,
-    fast: 45,
-};
-
-const CATEGORY_META: Record<string, { label: string; color: string }> = {
-    database: { label: "Database", color: "#74efff" },
-    frontend: { label: "Frontend", color: "#ffb477" },
-    backend: { label: "Backend", color: "#faf170" },
-    tooling: { label: "Tooling", color: "#77fd87" },
-    concept: { label: "Concept", color: "#ef7afa" },
+    slow: 360,
+    normal: 240,
+    fast: 120,
 };
 
 type ColoredChar = {
@@ -28,30 +20,27 @@ type ColoredChar = {
     color?: string;
 };
 
-function buildColoredStream(
-    items: TechStackItem[],
-    separator: string
+function sliceCircularColoredStream(
+    items: readonly MarqueeItem[],
+    separator: string,
+    start: number,
+    length: number
 ): ColoredChar[] {
+    if (!items.length || length <= 0) return [];
+
     const stream: ColoredChar[] = [];
     for (const item of items) {
-        const color = CATEGORY_META[item.category].color;
-        for (const ch of item.name) {
-            stream.push({ char: ch, color });
+        for (const ch of item.text) {
+            stream.push({ char: ch, color: item.color });
         }
         for (const sepCh of separator) {
             stream.push({ char: sepCh, color: undefined });
         }
     }
-    return stream;
-}
 
-function sliceCircularColored(
-    stream: ColoredChar[],
-    start: number,
-    length: number
-): ColoredChar[] {
-    if (!stream.length || length <= 0) return [];
     const n = stream.length;
+    if (!n) return [];
+
     const normalizedStart = ((start % n) + n) % n;
     const out: ColoredChar[] = [];
     for (let i = 0; i < length; i++) {
@@ -65,13 +54,13 @@ export function MarqueeDisplay({
     ariaLabel,
     items,
     speed,
-    paused
+    paused,
 }: {
-    separator: string,
-    ariaLabel: string,
-    items: TechStackItem[],
-    speed: SpeedPreset,
-    paused: boolean
+    separator: string;
+    ariaLabel: string;
+    items: MarqueeItem[];
+    speed: SpeedPreset;
+    paused: boolean;
 }) {
     const containerRef = useRef<HTMLDivElement>(null);
     const sampleCharRef = useRef<HTMLSpanElement>(null);
@@ -81,24 +70,24 @@ export function MarqueeDisplay({
     const [visibleChars, setVisibleChars] = useState<number>(40);
     const [mouseOverPaused, setMouseOverPaused] = useState(false);
 
-    const coloredStream = useMemo(
-        () => buildColoredStream(items, separator),
-        [items, separator]
-    );
+    const streamLength = useMemo(() => {
+        if (!items.length) return 0;
+        return items.reduce(
+            (sum, item) => sum + item.text.length + separator.length,
+            0
+        );
+    }, [items, separator]);
 
     useEffect(() => {
         const container = containerRef.current;
-        // Exit if the container ref isn't attached yet.
         if (!container) return;
 
         let timeoutId: ReturnType<typeof setTimeout> | undefined;
 
         const updateCapacity = () => {
-            // Skip hidden or collapsed containers.
             const width = container.clientWidth;
             if (!width) return;
 
-            // Fall back to 10px if the sample character isn't rendered yet.
             const charWidth =
                 sampleCharRef.current?.getBoundingClientRect().width || 10;
             const count = Math.max(1, Math.floor(width / charWidth));
@@ -106,12 +95,10 @@ export function MarqueeDisplay({
         };
 
         const debouncedUpdate = () => {
-            // Debounce rapid resize events by 100ms.
             clearTimeout(timeoutId);
             timeoutId = setTimeout(updateCapacity, 100);
         };
 
-        // Measure immediately on mount; ResizeObserver handles later changes.
         updateCapacity();
 
         const observer = new ResizeObserver(debouncedUpdate);
@@ -124,30 +111,37 @@ export function MarqueeDisplay({
     }, []);
 
     useEffect(() => {
-        if (!coloredStream.length) {
+        if (!streamLength) {
+            offsetRef.current = 0;
+            setDisplayedChars([]);
             return;
         }
+
+        offsetRef.current = offsetRef.current % streamLength;
         setDisplayedChars(
-            sliceCircularColored(coloredStream, offsetRef.current, visibleChars)
+            sliceCircularColoredStream(items, separator, offsetRef.current, visibleChars)
         );
+
         if (paused || mouseOverPaused) {
             return;
         }
+
         const timer = window.setInterval(() => {
-            offsetRef.current = (offsetRef.current + 1) % coloredStream.length;
+            offsetRef.current = (offsetRef.current + 1) % streamLength;
             setDisplayedChars(
-                sliceCircularColored(coloredStream, offsetRef.current, visibleChars)
+                sliceCircularColoredStream(items, separator, offsetRef.current, visibleChars)
             );
         }, SPEED_MS[speed]);
 
         return () => window.clearInterval(timer);
-    }, [coloredStream, visibleChars, speed, paused, mouseOverPaused]);
+    }, [items, separator, streamLength, visibleChars, speed, paused, mouseOverPaused]);
 
     return (
-        <div ref={containerRef}
-            role="region"  // pairs with aria-label for screen readers "ariaLabel, region"
+        <div
+            ref={containerRef}
+            role="region"
             aria-label={ariaLabel}
-            tabIndex={0}  // Allows tabbing to trigger onFocus
+            tabIndex={0}
             onMouseEnter={() => setMouseOverPaused(true)}
             onMouseLeave={() => setMouseOverPaused(false)}
             onFocus={() => setMouseOverPaused(true)}
@@ -157,33 +151,34 @@ export function MarqueeDisplay({
                 width: "100%",
                 maxWidth: "100vw",
                 overflow: "hidden",
-            }}>
-            <span ref={sampleCharRef}
+                fontFamily: "monospace",
+            }}
+        >
+            <span
+                ref={sampleCharRef}
                 aria-hidden="true"
                 style={{
                     position: "absolute",
                     visibility: "hidden",
                     pointerEvents: "none",
                     whiteSpace: "pre",
-                    fontFamily: "monospace"
-                }}>
+                    fontFamily: "monospace",
+                }}
+            >
                 M
             </span>
-            <span style={{
-                display: "inline-block",
-                whiteSpace: "pre"
-            }}>
-                {
-                    displayedChars.map((entry, idx) => (
-                        <span key={idx}
-                            style={{
-                                color: entry.color,
-                                fontFamily: "monospace"
-                            }}>
-                            {entry.char}
-                        </span>
-                    ))
-                }
+            <span style={{ display: "inline-block", whiteSpace: "pre" }}>
+                {displayedChars.map((entry, idx) => (
+                    <span
+                        key={idx}
+                        style={{
+                            color: entry.color,
+                            fontFamily: "monospace",
+                        }}
+                    >
+                        {entry.char}
+                    </span>
+                ))}
             </span>
         </div>
     );

@@ -3,7 +3,7 @@
 import { useI18n } from "@/components/Providers/I18nProvider";
 import { ExpandableBox } from "../ExpandableBox";
 import { MarqueeSpeedControl } from "./MarqueeSpeedControl";
-import { MarqueeDisplay, SpeedPreset } from "./MarqueeDisplay";
+import { MarqueeItem, MarqueeDisplay, SpeedPreset } from "./MarqueeDisplay";
 import { useRef, useState } from "react";
 import Link from "next/link";
 import styles from "./page.module.css";
@@ -366,6 +366,11 @@ const fullTechStack: TechStackItem[] = [
     },
 ];
 
+const marqueeTexts: MarqueeItem[] = fullTechStack.map((item) => ({
+    color: item.color,
+    text: item.name,
+}));
+
 export const TechStackShowcase = ({ }: {}) => {
 
     const { i18n } = useI18n();
@@ -512,7 +517,7 @@ export const TechStackShowcase = ({ }: {}) => {
                 {/* Marquee Display */}
                 <MarqueeDisplay separator={" • "}
                     ariaLabel={"Marquee of Tech stack"}
-                    items={fullTechStack}
+                    items={marqueeTexts}
                     speed={speed}
                     paused={paused}>
                 </MarqueeDisplay>
