@@ -14,10 +14,10 @@ const componentsCategoryStyle: CSSProperties = {
     flexDirection: "column",
     gap: "1rem",
     width: "100%",
-    paddingLeft: "1rem",
-    paddingRight: "1rem",
+    paddingLeft: "5%",
+    paddingRight: "5%",
     marginBottom: "3rem"
-}
+};
 
 const controlsWrapperStyle: CSSProperties = { display: "flex", flexDirection: "column", gap: "2rem" };
 
@@ -69,8 +69,8 @@ export default function Page() {
                     flexDirection: "column",
                     gap: "1rem",
                     width: "100%",
-                    paddingLeft: "10%",
-                    paddingRight: "10%",
+                    paddingLeft: "5%",
+                    paddingRight: "5%",
                     marginBottom: "3rem"
                 }}>
                 <h2>
@@ -113,6 +113,7 @@ export default function Page() {
                 </section>
                 {/* Clock */}
                 <ComponentShowcase name={"Clock"} id={"datadisplay_clock"}
+                    version={"4.0"}
                     lastUpdated={"Dec 2026"}
                     description={"A clock component that displays local time. This clock updates time accurately by the second. The parent can choose to provide a timezone but it would have to be a valid Intl.supportedValuesOf('timeZone') string value."}
                     controls={
@@ -142,6 +143,7 @@ export default function Page() {
                 </ComponentShowcase>
                 {/* Marquee Display */}
                 <ComponentShowcase name={"MarqueeDisplay"} id={"datadisplay_marqueedisplay"}
+                    version={"5.0"}
                     lastUpdated={"Dec 2026"}
                     description={"A marquee display that allows the parent component to pass in a separator, items (text and color), and override the speed and pause/unpause state. This component by default pauses when moused-over."}
                     controls={

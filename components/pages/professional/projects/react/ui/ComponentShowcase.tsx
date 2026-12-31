@@ -7,6 +7,7 @@ import styles from './componentshowcase.module.css';
 interface ComponentShowcaseProps {
     name: string;
     id: string;
+    version: string;
     lastUpdated: number | string;
     description: string;
     // sourceUrl?: string;
@@ -19,6 +20,7 @@ interface ComponentShowcaseProps {
 export function ComponentShowcase({
     name,
     id,
+    version,
     lastUpdated,
     description,
     // sourceUrl,
@@ -46,8 +48,10 @@ export function ComponentShowcase({
     };
 
     const handlePointerUp = (e: ReactPointerEvent<HTMLButtonElement>) => {
-        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
-            e.currentTarget.releasePointerCapture(e.pointerId);
+        if (e.pointerId) {
+            if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                e.currentTarget.releasePointerCapture(e.pointerId);
+            }
         }
         setIsDragging(false);
     };
@@ -59,7 +63,9 @@ export function ComponentShowcase({
 
                 <div className={styles.metaRow}>
                     <h2 className={styles.title}>{name}</h2>
-                    <span className={styles.year}>Last Updated: {lastUpdated}</span>
+                    <div>
+                        <span className={styles.year}>Version {version}</span>{", "}<span className={styles.year}>{lastUpdated}</span>
+                    </div>
                 </div>
 
                 <p className={styles.description}>{description}</p>
@@ -98,16 +104,23 @@ export function ComponentShowcase({
 
             {/* Bottom half: Draggable RWD preview */}
             <section className={styles.stage} ref={trackRef}>
-                <span className={styles.readout}>
-                    {width !== null ? `${width}px` : '100%'}
-                </span>
+                <p style={{
+                    position: "absolute", top: "0", left: "0",
+                    fontFamily: "monospace",
+                    fontSize: "0.75rem",
+                    color: "white",
+                    backgroundColor: "#0B0F0C",
+                    padding: "5px 10px",
+                }}>Drag to resize component preview</p>
+                <div className={styles.readout}>
+                    {width !== null ? `📐${width}px` : '100%'}
+                </div>
                 <div className={styles.resizableFrame}
                     style={{
                         width: width !== null ? `${width}px` : '100%',
                         maxWidth: '100%',
                     }}>
                     <div className={styles.viewport}>{children}</div>
-
                     <button
                         type="button"
                         aria-label="Drag to resize component preview"

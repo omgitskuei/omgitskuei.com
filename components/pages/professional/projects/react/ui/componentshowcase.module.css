@@ -19,9 +19,10 @@
 
 .metaRow {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
+    flex-direction: column;
+    /* align-items: baseline; */
+    /* justify-content: space-between; */
+    gap: 1rem;
 }
 
 h2.title {
@@ -70,18 +71,22 @@ h3.controls_title {
 }
 
 .readout {
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     font-family: monospace;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.8);
+    padding-bottom: 8px;
 }
 
 /* Bottom half */
 .stage {
     position: relative;
     width: 100%;
-    padding: 20px;
+    padding-top: 30px;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-bottom: 20px;
     background:
-        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+        radial-gradient(rgba(255, 255, 255, 0.3) 1px, transparent 1px);
     background-size: 16px 16px;
     box-sizing: border-box;
     overflow-x: auto;
