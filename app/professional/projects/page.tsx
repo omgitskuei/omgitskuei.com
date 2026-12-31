@@ -99,7 +99,7 @@ export default function Page() {
             <Breadcrumbs separator="/"></Breadcrumbs>
             <h1>Projects</h1>
             <section style={{ display: "flex" }}>
-                <Project imgAlt={"React logo"} imgSrc={"/professional/projects/react.png"}
+                {/* <Project imgAlt={"React logo"} imgSrc={"/professional/projects/react.png"}
                     title={"React"} url={"/professional/projects/react"}
                     quicklinks={[
                         // {
@@ -127,7 +127,9 @@ export default function Page() {
                             url: "/professional/projects/react/webapps/todolist"
                         },
                     ]}>
-                </Project>
+                </Project> */}
+
+                <Link href={"/professional/projects/react"}>React</Link>
             </section>
 
         </>
