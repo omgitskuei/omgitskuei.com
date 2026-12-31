@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from "react";
-import { useI18n } from "@/components/Providers/I18nProvider";
+// import { useI18n } from "@/components/Providers/I18nProvider";
 
 // Constants
 const MINUTE_IN_MS = 60 * 1000;
@@ -25,6 +25,7 @@ function getFormatter(timeZone: string): Intl.DateTimeFormat | null {
         try {
             const formatter = new Intl.DateTimeFormat('en-US', {
                 timeZone,
+                timeZoneName: 'long',
                 day: '2-digit',
                 month: 'short',
                 hour: '2-digit',
@@ -49,6 +50,7 @@ function getFormatter(timeZone: string): Intl.DateTimeFormat | null {
 }
 
 type ClockParts = {
+    timeZoneName: string;
     month: string;
     day: string;
     hour: string;
@@ -70,6 +72,7 @@ function toClockParts(parts: Intl.DateTimeFormatPart[]): ClockParts {
     }
 
     return {
+        timeZoneName: clockPartsMap.get("timeZoneName") ?? "",
         month: clockPartsMap.get("month") ?? "",
         day: clockPartsMap.get("day") ?? "",
         hour: clockPartsMap.get("hour") ?? "",
@@ -98,7 +101,7 @@ export const Clock = ({
     // Try to get a formatter for the given timezone, and fallback to undefined. Undefined will display "Invalid timezone".
     let formatter: Intl.DateTimeFormat | null = getFormatter(timezone);
 
-    const { i18n } = useI18n();
+    // const { i18n } = useI18n();
 
     // Returns a string "[Month(3)] [Day(2)], [Hour(2)]:[Mins(2)] [AM/PM]"
     const time: "Loading..." | "Invalid timezone" | ClockParts = useMemo(() => {
@@ -134,20 +137,20 @@ export const Clock = ({
 
     return (
         // Return the time string, leaving most formatting and layout to the parent component
-        <time aria-label={`${i18n.clock.taipei} clock`}
+        <time aria-label={`International clock`}
             style={{
                 fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace',
                 fontVariantNumeric: "tabular-nums",
                 fontWeight: "bold"
             }}
             dateTime={isoDateTime}>
-            {i18n.clock.taipei}: {
+            {
                 time === 'Loading...' ? time :
                     time === 'Invalid timezone' ? time :
                         (
                             <>
                                 {/* Month Day, HH:MM AM/PM */}
-                                {time.month} {time.day}, {time.hour}<span style={{ animation: "blink 1s step-end infinite" }}>:</span>{time.minute} {time.dayPeriod}
+                                {time.timeZoneName}: {time.month} {time.day}, {time.hour}<span style={{ animation: "blink 1s step-end infinite" }}>:</span>{time.minute} {time.dayPeriod}
                             </>
                         )
             }
