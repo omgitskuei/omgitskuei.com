@@ -2,24 +2,51 @@
 
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Clock } from "@/components/Clock";
-import { InputGroup } from "@/components/InputGroup";
+import { InputGroup, InputGroupWrapperStyle } from "@/components/InputGroup";
 import { MarqueeDisplay, MarqueeItem, SpeedPreset } from "@/components/pages/MarqueeDisplay";
 import { ComponentShowcase } from "@/components/pages/professional/projects/react/ui/ComponentShowcase";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { CSSProperties, useEffect, useState } from "react";
+
+const componentsCategoryStyle: CSSProperties = {
+    display: "flex",
+    flexDirection: "column",
+    gap: "1rem",
+    width: "100%",
+    paddingLeft: "1rem",
+    paddingRight: "1rem",
+    marginBottom: "3rem"
+}
+
+const controlsWrapperStyle: CSSProperties = { display: "flex", flexDirection: "column", gap: "2rem" };
+
+const backToTopWrapperStyle: CSSProperties = { padding: "1rem" };
+
 
 export default function Page() {
     // Constants
-    const PALETTE = ["#ef4444", "#f97316", "#eab308", "#3b82f6", "#a855f7"];
+    const PALETTE = ["#ef4444", "#16f929"];
 
+    // Controls for components
+    // Data display > Clock
+    const [timezone, setTimezone] = useState("Asia/Taipei");
+    const [timezones, setTimezones] = useState<string[]>(["Asia/Taipei"]);
+    useEffect(() => {
+        if (typeof Intl !== "undefined" && "supportedValuesOf" in Intl) {
+            setTimezones(Intl.supportedValuesOf("timeZone"));
+        }
+    }, []);
+
+    // Data display > MarqueeDisplay
     const [separator, setSeparator] = useState(" / ");
     const [items, setItems] = useState<MarqueeItem[]>([
-        { color: "#ef4444", text: "Mon" },
-        { color: "#f97316", text: "Tues" },
-        { color: "#eab308", text: "Wed" },
-        { color: "#3b82f6", text: "Thurs" },
-        { color: "#a855f7", text: "Fri" },
+        { color: "#ef4444", text: "AMD : ▲ 1.05%" },
+        { color: "#16f929", text: "AAPL : ▼ 99.99%" },
+        { color: "#ef4444", text: "TSM : ▲ 2.08%" },
+        { color: "#ef4444", text: "NVDA : ▲ 0.69%" },
+        { color: "#16f929", text: "MSFT : ▼ 4.44%" },
+        { color: "#ef4444", text: "GOOG : ▲ 5.88" },
     ]);
     const [speed, setSpeed] = useState<SpeedPreset>("slow");
     const [pauseOverride, setPauseOverride] = useState(false);
@@ -30,127 +57,169 @@ export default function Page() {
         );
     };
 
-    const addItem = () => {
-        setItems((prev) => [
-            ...prev,
-            {
-                text: `Day ${prev.length + 1}`,
-                color: PALETTE[prev.length % PALETTE.length],
-            },
-        ]);
-    };
-
-    const removeItem = (index: number) => {
-        setItems((prev) => prev.filter((_, i) => i !== index));
-    };
-
     return (
         <>
+            {/* Breadcrumbs */}
             <Breadcrumbs separator="/"></Breadcrumbs>
             <h1>Components</h1>
-
-            <section id="table_of_contents" style={{ display: "flex", flexDirection: "column" }}>
+            {/* Table of contents */}
+            <section id="table_of_contents"
+                style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "1rem",
+                    width: "100%",
+                    paddingLeft: "10%",
+                    paddingRight: "10%",
+                    marginBottom: "3rem"
+                }}>
                 <h2>
                     Table of Contents
                 </h2>
                 <Link href="#inputs">Inputs</Link>
-                <Link href="#data_display">Data display</Link>
+                <Link href="#datadisplay">Data display</Link>
                 <Link href="#feedback">Feedback</Link>
                 <Link href="#surfaces">Surfaces</Link>
                 <Link href="#navigation">Navigation</Link>
                 <Link href="#layout">Layout</Link>
                 <Link href="#utils">Utils</Link>
             </section>
-
-            <article>
+            {/* Inputs */}
+            <article style={componentsCategoryStyle}>
                 <h2 id="inputs">Inputs</h2>
+                {/* Table of contents */}
+                <section id="inputs_table_of_contents" style={{ display: "flex", flexDirection: "column" }}>
+                    <Link href="#inputs_???">???</Link>
+                    {/* Back */}
+                    <div style={backToTopWrapperStyle}>
+                        <Link href={'#table_of_contents'}>Back to Top</Link>
+                    </div>
+                </section>
+
+                {/* ADD COMPONENTSHOWCASE HERE */}
+                <hr />
             </article>
-
-            <article>
-                <h2 id="data_display">Data display</h2>
-                <ComponentShowcase name={"Clock"}
-                    year={"2026"}
-                    description={"A clock component that updates time accurately by the second."}>
-                    <div style={{ width: "min-content" }}>
-
-
-                        {/* <InputGroup id={"clock_input_timezone"}
-                        label={"Timezone"}
-                        type={"text"}
-                        inputWidth={"200px"}
-                        value={timezone}></InputGroup> */}
+            {/* Data display */}
+            <article style={componentsCategoryStyle}>
+                <h2 id="datadisplay">Data display</h2>
+                {/* Table of contents */}
+                <section id="datadisplay_table_of_contents" style={{ display: "flex", flexDirection: "column" }}>
+                    <Link href="#datadisplay_clock">Clock</Link>
+                    <Link href="#datadisplay_marqueedisplay">MarqueeDisplay</Link>
+                    {/* Back */}
+                    <div style={backToTopWrapperStyle}>
+                        <Link href={'#table_of_contents'}>Back to Top</Link>
                     </div>
-                    <Clock></Clock>
-                </ComponentShowcase>
-
-
-
-
-                <ComponentShowcase
-                    name={"MarqueeDisplay"}
-                    year={"2026"}
-                    description={"A marquee"}
-                >
-                    <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-                        <label>
-                            Separator:{" "}
-                            <input
-                                type="text"
-                                placeholder=" / "
-                                value={separator}
-                                onChange={(e) => setSeparator(e.target.value)}
-                            />
-                        </label>
-
-
-                        <div style={{ display: "flex", flexDirection: "column", gap: "0.4rem" }}>
-                            {items.map((item, idx) => (
-                                <div key={idx} style={{ display: "flex", gap: "0.4rem", alignItems: "center" }}>
-                                    <input
-                                        type="color"
-                                        aria-label={`Item ${idx + 1} color`}
-                                        value={item.color.startsWith("#") ? item.color : "#ef4444"}
-                                        onChange={(e) => updateItem(idx, { color: e.target.value })}
-                                    />
-                                    <input
-                                        type="text"
-                                        aria-label={`Item ${idx + 1} text`}
-                                        value={item.text}
-                                        onChange={(e) => updateItem(idx, { text: e.target.value })}
-                                    />
-                                    <button type="button" onClick={() => removeItem(idx)}>
-                                        Remove
-                                    </button>
-                                </div>
-                            ))}
-                            <button type="button" onClick={addItem}>
-                                + Add item
-                            </button>
+                </section>
+                {/* Clock */}
+                <ComponentShowcase name={"Clock"} id={"datadisplay_clock"}
+                    lastUpdated={"Dec 2026"}
+                    description={"A clock component that displays local time. This clock updates time accurately by the second. The parent can choose to provide a timezone but it would have to be a valid Intl.supportedValuesOf('timeZone') string value."}
+                    controls={
+                        <div style={controlsWrapperStyle}>
+                            {/* Timezone */}
+                            <div style={InputGroupWrapperStyle}>
+                                <label>
+                                    Timezone:
+                                </label>
+                                <select value={timezone}
+                                    aria-label="Data Display, Clock, Timezone select"
+                                    onChange={(e) => setTimezone(e.target.value as string)}>
+                                    {
+                                        timezones.map((eachTimezone) => {
+                                            return (
+                                                <option key={`datadisplay_clock_${eachTimezone}`} value={eachTimezone}>
+                                                    {eachTimezone}
+                                                </option>
+                                            );
+                                        })
+                                    }
+                                </select>
+                            </div>
                         </div>
-
-                        <label>
-                            Speed:{" "}
-                            <select
-                                aria-label="Speed"
-                                value={speed}
-                                onChange={(e) => setSpeed(e.target.value as SpeedPreset)}
-                            >
-                                <option value="slow">slow</option>
-                                <option value="normal">normal</option>
-                                <option value="fast">fast</option>
-                            </select>
-                        </label>
-
-                        <button
-                            type="button"
-                            aria-pressed={pauseOverride}
-                            onClick={() => setPauseOverride((prev) => !prev)}
-                        >
-                            Pause Override: {pauseOverride ? "ON" : "OFF"}
-                        </button>
-
-                    </div>
-
+                    }>
+                    <Clock timezone={timezone}></Clock>
+                </ComponentShowcase>
+                {/* Marquee Display */}
+                <ComponentShowcase name={"MarqueeDisplay"} id={"datadisplay_marqueedisplay"}
+                    lastUpdated={"Dec 2026"}
+                    description={"A marquee display that allows the parent component to pass in a separator, items (text and color), and override the speed and pause/unpause state. This component by default pauses when moused-over."}
+                    controls={
+                        <div style={controlsWrapperStyle}>
+                            {/* Separator */}
+                            <InputGroup label={"Separator"} type={"text"}
+                                value={separator}
+                                placeholder=" / "
+                                onChange={(e) => setSeparator(e.target.value)}
+                                maxLength={5}>
+                            </InputGroup>
+                            {/* Items */}
+                            <div style={{ display: "flex", flexDirection: "column", gap: "1rem", width: "min-content" }}>
+                                <label>Items:</label>
+                                {
+                                    items.map((item, idx) => (
+                                        <div key={idx} style={{ display: "flex", gap: "0.6rem", alignItems: "center" }}>
+                                            <input
+                                                type="color"
+                                                aria-label={`Item ${idx + 1} color`}
+                                                value={item.color.startsWith("#") ? item.color : "#ef4444"}
+                                                onChange={(e) => updateItem(idx, { color: e.target.value })}
+                                                style={{
+                                                    height: "1rem",
+                                                    width: "1.6rem",
+                                                    borderRadius: "4px",
+                                                    cursor: "pointer"
+                                                }} />
+                                            <input value={item.text}
+                                                type="text"
+                                                aria-label={`Item ${idx + 1} text`}
+                                                onChange={(e) => updateItem(idx, { text: e.target.value })}
+                                                maxLength={50}
+                                                style={{
+                                                    width: "180px"
+                                                }}
+                                            />
+                                            <button type="button" onClick={() => {
+                                                setItems((prev) => prev.filter((_, i) => i !== idx));
+                                            }}>
+                                                Remove
+                                            </button>
+                                        </div>
+                                    ))
+                                }
+                                <button type="button" onClick={() => {
+                                    setItems((prev) => [
+                                        ...prev,
+                                        {
+                                            text: `New item ${prev.length + 1}`,
+                                            color: PALETTE[prev.length % PALETTE.length],
+                                        },
+                                    ]);
+                                }}>
+                                    + Add item
+                                </button>
+                            </div>
+                            {/* Speed */}
+                            <div style={InputGroupWrapperStyle}>
+                                <label>
+                                    Speed:
+                                </label>
+                                <select value={speed}
+                                    aria-label="Data Display, MarqueeDisplay, Speed select"
+                                    onChange={(e) => setSpeed(e.target.value as SpeedPreset)}>
+                                    <option value="slow">slow</option>
+                                    <option value="normal">normal</option>
+                                    <option value="fast">fast</option>
+                                </select>
+                            </div>
+                            {/* Pause Override */}
+                            <InputGroup label={"Pause Override"} type={"checkbox"}
+                                checked={pauseOverride}
+                                onChange={(e) => setPauseOverride(e.target.checked)}
+                                inputStyle={{ cursor: "pointer" }}>
+                            </InputGroup>
+                        </div>
+                    }>
                     <MarqueeDisplay
                         ariaLabel={"MarqueeDisplay"}
                         separator={separator}
@@ -158,27 +227,86 @@ export default function Page() {
                         speed={speed}
                         paused={pauseOverride}
                     />
-                </ComponentShowcase>
+                </ComponentShowcase >
 
-
-
-            </article>
-
-            <article>
+                {/* ADD COMPONENTSHOWCASE HERE */}
+                <hr />
+            </article >
+            {/* Feedback */}
+            < article style={componentsCategoryStyle} >
                 <h2 id="feedback">Feedback</h2>
-            </article>
-            <article>
+                {/* Table of contents */}
+                <section id="feedback_table_of_contents" style={{ display: "flex", flexDirection: "column" }}>
+                    <Link href="#feedback_???">???</Link>
+                    {/* Back */}
+                    <div style={backToTopWrapperStyle}>
+                        <Link href={'#table_of_contents'}>Back to Top</Link>
+                    </div>
+                </section>
+
+                {/* ADD COMPONENTSHOWCASE HERE */}
+                <hr />
+            </article >
+            {/* Surfaces */}
+            < article style={componentsCategoryStyle} >
                 <h2 id="surfaces">Surfaces</h2>
-            </article>
-            <article>
+                {/* Table of contents */}
+                <section id="surfaces_table_of_contents" style={{ display: "flex", flexDirection: "column" }}>
+                    <Link href="#surfaces_???">???</Link>
+                    {/* Back */}
+                    <div style={backToTopWrapperStyle}>
+                        <Link href={'#table_of_contents'}>Back to Top</Link>
+                    </div>
+                </section>
+
+                {/* ADD COMPONENTSHOWCASE HERE */}
+                <hr />
+            </article >
+            {/* Navigation */}
+            < article style={componentsCategoryStyle} >
                 <h2 id="navigation">Navigation</h2>
-            </article>
-            <article>
+                {/* Table of contents */}
+                <section id="navigation_table_of_contents" style={{ display: "flex", flexDirection: "column" }}>
+                    <Link href="#navigation_???">???</Link>
+                    {/* Back */}
+                    <div style={backToTopWrapperStyle}>
+                        <Link href={'#table_of_contents'}>Back to Top</Link>
+                    </div>
+                </section>
+
+                {/* ADD COMPONENTSHOWCASE HERE */}
+                <hr />
+            </article >
+            {/* Layout */}
+            < article style={componentsCategoryStyle} >
                 <h2 id="layout">Layout</h2>
-            </article>
-            <article>
+                {/* Table of contents */}
+                <section id="layout_table_of_contents" style={{ display: "flex", flexDirection: "column" }}>
+                    <Link href="#layout_???">???</Link>
+                    {/* Back */}
+                    <div style={backToTopWrapperStyle}>
+                        <Link href={'#table_of_contents'}>Back to Top</Link>
+                    </div>
+                </section>
+
+                {/* ADD COMPONENTSHOWCASE HERE */}
+                <hr />
+            </article >
+            {/* Utils */}
+            < article style={componentsCategoryStyle} >
                 <h2 id="utils">Utils</h2>
-            </article>
+                {/* Table of contents */}
+                <section id="utils_table_of_contents" style={{ display: "flex", flexDirection: "column" }}>
+                    <Link href="#utils_???">???</Link>
+                    {/* Back */}
+                    <div style={backToTopWrapperStyle}>
+                        <Link href={'#table_of_contents'}>Back to Top</Link>
+                    </div>
+                </section>
+
+                {/* ADD COMPONENTSHOWCASE HERE */}
+                <hr />
+            </article >
         </>
     );
 }
