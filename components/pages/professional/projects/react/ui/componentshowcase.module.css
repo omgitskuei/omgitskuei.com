@@ -1,130 +1,139 @@
 .card {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 12px;
-  background: rgba(11, 15, 12, 0.78);
-  overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    background: rgba(11, 15, 12, 0.78);
+    overflow: hidden;
 }
 
 /* Top half */
 .info {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 16px 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .metaRow {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
 }
 
-.title {
-  margin: 0;
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: #ffffff;
+h2.title {
+    margin: 0;
+    font-size: 1.2rem;
+    text-decoration: underline;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+h3.controls_title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #ffffff;
 }
 
 .year {
-  font-size: 0.85rem;
-  font-variant-numeric: tabular-nums;
-  color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    color: rgba(255, 255, 255, 0.6);
 }
 
 .description {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.8);
 }
 
 .footerRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
 }
 
 .sourceLink {
-  font-size: 0.85rem;
-  color: #7ee787;
-  text-decoration: none;
+    font-size: 0.85rem;
+    color: #7ee787;
+    text-decoration: none;
 }
 
 .sourceLink:hover {
-  text-decoration: underline;
+    text-decoration: underline;
 }
 
 .readout {
-  font-size: 0.8rem;
-  font-family: monospace;
-  color: rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem;
+    font-family: monospace;
+    color: rgba(255, 255, 255, 0.6);
 }
 
 /* Bottom half */
 .stage {
-  position: relative;
-  width: 100%;
-  padding: 20px;
-  background:
-    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 16px 16px;
-  box-sizing: border-box;
-  overflow-x: auto;
+    position: relative;
+    width: 100%;
+    padding: 20px;
+    background:
+        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 16px 16px;
+    box-sizing: border-box;
+    overflow-x: auto;
 }
 
 .resizableFrame {
-  position: relative;
-  display: flex;
-  min-width: 0;
-  background: rgba(20, 24, 22, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 8px;
-  box-sizing: border-box;
+    position: relative;
+    display: flex;
+    min-width: 0;
+    background: rgba(20, 24, 22, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 8px;
+    box-sizing: border-box;
 }
 
 .viewport {
-  flex: 1 1 auto;
-  min-width: 0;
-  padding: 16px;
-  container-type: inline-size;
-  container-name: showcase;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 16px;
+    container-type: inline-size;
+    container-name: showcase;
 }
 
 /* Drag handle */
 .handle {
-  flex: 0 0 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  border-left: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 0 8px 8px 0;
-  background: rgba(255, 255, 255, 0.04);
-  cursor: ew-resize;
-  touch-action: none;
-  padding: 0;
+    flex: 0 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0 8px 8px 0;
+    background: rgba(255, 255, 255, 0.04);
+    cursor: ew-resize;
+    touch-action: none;
+    padding: 0;
 }
 
 .handle:hover,
 .handleActive {
-  background: rgba(126, 231, 135, 0.18);
+    background: rgba(126, 231, 135, 0.18);
 }
 
 .grip {
-  width: 3px;
-  height: 28px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.45);
+    width: 3px;
+    height: 28px;
+    border-radius: 5px;
+    /* background: rgba(255, 255, 255, 0.45); */
+    background: lime;
 }
 
 .handle:hover .grip,
 .handleActive .grip {
-  background: #7ee787;
+    background: #7ee787;
 }
