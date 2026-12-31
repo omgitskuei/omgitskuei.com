@@ -17,6 +17,20 @@ interface ComponentShowcaseProps {
     children: ReactNode;
 }
 
+function clampToRange(value: number, min: number, max: number): number {
+    if (max <= 0) return Math.round(value);
+    const effectiveMin = Math.min(min, max);
+    return Math.round(Math.max(effectiveMin, Math.min(max, value)));
+}
+
+function getMaxFrameWidth(track: HTMLDivElement, fallback: number): number {
+    const style = window.getComputedStyle(track);
+    const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+    const innerWidth = track.clientWidth - (Number.isNaN(padX) ? 0 : padX);
+    const resolved = innerWidth > 0 ? innerWidth : track.clientWidth;
+    return resolved > 0 ? Math.floor(resolved) : fallback;
+}
+
 export function ComponentShowcase({
     name,
     id,
@@ -36,45 +50,26 @@ export function ComponentShowcase({
     const [width, setWidth] = useState<number>(initialWidth);
     const [isDragging, setIsDragging] = useState(false);
 
-    const getMaxFrameWidth = () => {
-        const track = trackRef.current;
-        if (!track) return initialWidth;
-
-        const style = window.getComputedStyle(track);
-        const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
-        const innerWidth = track.clientWidth - (Number.isNaN(padX) ? 0 : padX);
-        return Math.max(0, Math.floor(innerWidth > 0 ? innerWidth : track.clientWidth));
-    };
-
-    const clampWidth = (nextWidth: number) => {
-        const maxWidth = getMaxFrameWidth();
-        if (maxWidth <= 0) return Math.round(nextWidth);
-        const effectiveMin = Math.min(minWidth, maxWidth);
-        return Math.round(Math.max(effectiveMin, Math.min(maxWidth, nextWidth)));
-    };
-
     useLayoutEffect(() => {
         const track = trackRef.current;
         const frame = frameRef.current;
         if (!track || !frame) return;
 
         const syncWidth = () => {
-            const maxWidth = getMaxFrameWidth();
+            const maxWidth = getMaxFrameWidth(track, initialWidth);
             if (!maxWidth) return;
 
             setWidth((prev) => {
                 if (!hasUserResizedRef.current) {
                     const actualFrameWidth = Math.round(frame.getBoundingClientRect().width);
-                    const clampedInitial = Math.min(initialWidth, maxWidth);
-                    const effectiveMin = Math.min(minWidth, maxWidth);
                     const candidate =
                         actualFrameWidth > 0
-                            ? Math.min(clampedInitial, actualFrameWidth)
-                            : clampedInitial;
-                    return Math.max(effectiveMin, candidate);
+                            ? Math.min(initialWidth, actualFrameWidth)
+                            : initialWidth;
+                    return clampToRange(candidate, minWidth, maxWidth);
                 }
 
-                return clampWidth(prev);
+                return clampToRange(prev, minWidth, maxWidth);
             });
         };
 
@@ -93,18 +88,31 @@ export function ComponentShowcase({
     };
 
     const handlePointerMove = (e: ReactPointerEvent<HTMLButtonElement>) => {
-        if (!isDragging || !trackRef.current) return;
-        const rect = trackRef.current.getBoundingClientRect();
+        const track = trackRef.current;
+        if (!isDragging || !track) {
+            return;
+        }
+
+        const rect = track.getBoundingClientRect();
+        const maxWidth = getMaxFrameWidth(track, initialWidth);
         hasUserResizedRef.current = true;
-        setWidth(clampWidth(e.clientX - rect.left));
+        setWidth(clampToRange(e.clientX - rect.left, minWidth, maxWidth));
     };
 
     const finishDrag = (e: ReactPointerEvent<HTMLButtonElement>) => {
-        if (e.pointerId && e.currentTarget.hasPointerCapture(e.pointerId)) {
-            e.currentTarget.releasePointerCapture(e.pointerId);
+        try {
+            if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+                e.currentTarget.releasePointerCapture(e.pointerId);
+            }
+        } catch {
+            // Browser already released or invalidated capture offscreen.
+            console.log("Browser already released or invalidated capture offscreen.");
         }
         setIsDragging(false);
-        setWidth((prev) => clampWidth(prev));
+
+        const track = trackRef.current;
+        const maxWidth = track ? getMaxFrameWidth(track, initialWidth) : initialWidth;
+        setWidth((prev) => clampToRange(prev, minWidth, maxWidth));
     };
 
     return (
