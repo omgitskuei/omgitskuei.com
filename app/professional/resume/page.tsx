@@ -163,7 +163,7 @@ export default function Page() {
         <>
             <Breadcrumbs separator="/"></Breadcrumbs>
             <h1>Resume</h1>
-            
+
             <article style={{
                 overflowY: showOverlay ? "hidden" : "auto",
                 display: "flex", flexDirection: "column", gap: "20px", paddingLeft: "10%", paddingRight: "10%", alignItems: "center"
@@ -656,11 +656,11 @@ export default function Page() {
                             display: "flex", flexDirection: "column", gap: "5px"
                         }}>
                             <h4>Resume Style</h4>
-                            <InputGroup id={"custom"} name={"style"} label={"Custom"} type={"radio"} inputWidth={"50"} checked={true} onChange={() => {
+                            <InputGroup id={"custom"} name={"style"} label={"Custom"} type={"radio"} inputStyle={{ width: "50px" }} checked={true} onChange={() => {
                                 setHideLang(false);
                                 setHideFile(false);
                             }}></InputGroup>
-                            <InputGroup id={"linkedin"} name={"style"} label={"LinkedIn"} type={"radio"} inputWidth={"50"} onChange={() => {
+                            <InputGroup id={"linkedin"} name={"style"} label={"LinkedIn"} type={"radio"} inputStyle={{ width: "50px" }} onChange={() => {
                                 setHideLang(true);
                                 setHideFile(true);
                             }}>
@@ -670,16 +670,16 @@ export default function Page() {
                                 !hideLang ?
                                     <div style={{ marginLeft: "20px", display: "flex", flexDirection: "column", gap: "5px" }}>
                                         <h4 style={{ marginBottom: "5px" }}>Language</h4>
-                                        <InputGroup id={"enUS"} name={"lang"} label={"English (American)"} type={"radio"} inputWidth={"50"} checked={true}></InputGroup>
-                                        <InputGroup id={"enGB"} name={"lang"} label={"English (British)"} type={"radio"} inputWidth={"50"}></InputGroup>
-                                        {/* <InputGroup id={"zhHant"} name={"lang"} label={"Chinese (Traditional)"} type={"radio"} inputWidth={"50"}></InputGroup> */}
-                                        {/* <InputGroup id={"zhhans"} name={"lang"} label={"Chinese (Simplified)"} type={"radio"} inputWidth={"50"}></InputGroup> */}
+                                        <InputGroup id={"enUS"} name={"lang"} label={"English (American)"} type={"radio"} inputStyle={{ width: "50px" }} checked={true}></InputGroup>
+                                        <InputGroup id={"enGB"} name={"lang"} label={"English (British)"} type={"radio"} inputStyle={{ width: "50px" }}></InputGroup>
+                                        {/* <InputGroup id={"zhHant"} name={"lang"} label={"Chinese (Traditional)"} type={"radio"} inputStyle={{ width: "50px" }}></InputGroup> */}
+                                        {/* <InputGroup id={"zhhans"} name={"lang"} label={"Chinese (Simplified)"} type={"radio"} inputStyle={{ width: "50px" }}></InputGroup> */}
                                         <br />
                                     </div>
                                     :
                                     <div style={{ marginLeft: "20px", display: "flex", flexDirection: "column", gap: "5px" }}>
                                         <h4 style={{ marginBottom: "5px" }}>Language</h4>
-                                        <InputGroup id={"enUS"} name={"lang"} label={"English (American)"} type={"radio"} inputWidth={"50"} checked={true}></InputGroup>
+                                        <InputGroup id={"enUS"} name={"lang"} label={"English (American)"} type={"radio"} inputStyle={{ width: "50px" }} checked={true}></InputGroup>
                                         <br />
                                     </div>
                             }
@@ -687,25 +687,25 @@ export default function Page() {
                                 !hideFile ?
                                     <div style={{ marginLeft: "20px", display: "flex", flexDirection: "column", gap: "5px" }}>
                                         <h4 style={{ marginBottom: "5px" }}>File Format</h4>
-                                        <InputGroup id={"pdf"} name={"file"} label={"PDF (.pdf)"} type={"radio"} inputWidth={"50"} checked={true} onChange={() => {
+                                        <InputGroup id={"pdf"} name={"file"} label={"PDF (.pdf)"} type={"radio"} inputStyle={{ width: "50px" }  } checked={true} onChange={() => {
                                             if (isDisableOpenBtn == true) {
                                                 setIsDisableOpenBtn(false);
                                             }
                                         }}>
                                         </InputGroup>
-                                        <InputGroup id={"docx"} name={"file"} label={"Word (.docx)"} type={"radio"} inputWidth={"50"} onChange={() => {
+                                        <InputGroup id={"docx"} name={"file"} label={"Word (.docx)"} type={"radio"} inputStyle={{ width: "50px" }} onChange={() => {
                                             if (isDisableOpenBtn == true) {
                                                 setIsDisableOpenBtn(false);
                                             }
                                         }}>
                                         </InputGroup>
-                                        <InputGroup id={"txt"} name={"file"} label={"Text file (.txt)"} type={"radio"} inputWidth={"50"} onChange={() => {
+                                        <InputGroup id={"txt"} name={"file"} label={"Text file (.txt)"} type={"radio"} inputStyle={{ width: "50px" }} onChange={() => {
                                             if (isDisableOpenBtn == true) {
                                                 setIsDisableOpenBtn(false);
                                             }
                                         }}>
                                         </InputGroup>
-                                        <InputGroup id={"odt"} name={"file"} label={"OpenDocument Text(.odt)"} type={"radio"} inputWidth={"50"} onChange={() => {
+                                        <InputGroup id={"odt"} name={"file"} label={"OpenDocument Text(.odt)"} type={"radio"} inputStyle={{ width: "50px" }} onChange={() => {
                                             // Get Radios
                                             const input_file = document.querySelector('input[name="file"]:checked') as HTMLInputElement;
                                             // Get Radios value
@@ -721,7 +721,7 @@ export default function Page() {
                                     :
                                     <div style={{ marginLeft: "20px", display: "flex", flexDirection: "column", gap: "5px" }}>
                                         <h4 style={{ marginBottom: "5px" }}>File Format</h4>
-                                        <InputGroup id={"pdf"} name={"file"} label={"PDF (.pdf)"} type={"radio"} inputWidth={"50"} checked={true} onChange={() => {
+                                        <InputGroup id={"pdf"} name={"file"} label={"PDF (.pdf)"} type={"radio"} inputStyle={{ width: "50px" }} checked={true} onChange={() => {
                                             if (isDisableOpenBtn == true) {
                                                 setIsDisableOpenBtn(false);
                                             }
